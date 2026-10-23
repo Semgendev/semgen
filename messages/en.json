@@ -383,6 +383,7 @@
     "format": "Format",
     "formatOriginal": "Original",
     "format916": "Vertical 9:16",
+    "format45": "Portrait 4:5",
     "format11": "Square 1:1",
     "format169": "Horizontal 16:9",
     "fit": "Framing",
@@ -426,7 +427,6 @@
     "recommended": "Recommended",
     "captionsRaw": "Raw video",
     "captionsRawHint": "The video alone, no text",
-    "soon": "Soon",
     "dimensions": "Dimensions",
     "dimensionsValue": "{width} × {height} px",
     "weight": "Estimated size",
@@ -446,7 +446,8 @@
       "limit": "You reached the limit of 30 exports per day. Try again tomorrow.",
       "unknown": "Something went wrong. Try again.",
       "download": "Could not prepare the download. Try again.",
-      "insufficient": "Not enough credits for this export."
+      "insufficient": "Not enough credits for this export.",
+      "plan": "60 fps is part of the Business plan, opening soon."
     }
   }
 }

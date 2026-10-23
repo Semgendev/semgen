@@ -383,6 +383,7 @@
     "format": "Format",
     "formatOriginal": "Original",
     "format916": "Hochformat 9:16",
+    "format45": "Hochformat 4:5",
     "format11": "Quadrat 1:1",
     "format169": "Querformat 16:9",
     "fit": "Bildausschnitt",
@@ -426,7 +427,6 @@
     "recommended": "Empfohlen",
     "captionsRaw": "Rohvideo",
     "captionsRawHint": "Nur das Video, ohne Text",
-    "soon": "Bald",
     "dimensions": "Abmessungen",
     "dimensionsValue": "{width} × {height} px",
     "weight": "Geschätzte Größe",
@@ -446,7 +446,8 @@
       "limit": "Du hast das Limit von 30 Exporten pro Tag erreicht. Versuche es morgen erneut.",
       "unknown": "Etwas ist schiefgelaufen. Versuche es erneut.",
       "download": "Der Download konnte nicht vorbereitet werden. Versuche es erneut.",
-      "insufficient": "Nicht genug Credits für diesen Export."
+      "insufficient": "Nicht genug Credits für diesen Export.",
+      "plan": "60 fps gehören zum Business-Tarif, der bald startet."
     }
   }
 }

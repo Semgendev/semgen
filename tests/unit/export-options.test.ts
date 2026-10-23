@@ -22,6 +22,35 @@ describe("export options", () => {
     expect(
       exportOptionsSchema.safeParse({ format: "1:1", fit: "crop", quality: "8k" }).success,
     ).toBe(false);
+    expect(
+      exportOptionsSchema.safeParse({ format: "4:5", fit: "crop", quality: "1080p", fps: 24 })
+        .success,
+    ).toBe(false);
+    expect(
+      exportOptionsSchema.safeParse({
+        format: "4:5",
+        fit: "crop",
+        quality: "1080p",
+        captions: "subtitles",
+      }).success,
+    ).toBe(false);
+  });
+
+  it("reads a job made before captions / fps existed as burned in, at 30", () => {
+    expect(exportOptionsSchema.parse({ format: "1:1", fit: "blur", quality: "720p" })).toEqual({
+      format: "1:1",
+      fit: "blur",
+      quality: "720p",
+      captions: "burned",
+      fps: 30,
+    });
+  });
+
+  it("sizes the 4:5 portrait", () => {
+    expect(exportSize({ format: "4:5", quality: "1080p" }, portrait)).toEqual({
+      width: 1080,
+      height: 1350,
+    });
   });
 
   it("sizes every format from its short side", () => {
@@ -46,9 +75,9 @@ describe("export options", () => {
       height: 1280,
     });
     // 4:3 source of odd size
-    expect(exportSize({ format: "original", quality: "1080p" }, { width: 1001, height: 750 })).toEqual(
-      { width: 1442, height: 1080 },
-    );
+    expect(
+      exportSize({ format: "original", quality: "1080p" }, { width: 1001, height: 750 }),
+    ).toEqual({ width: 1442, height: 1080 });
   });
 
   it("offers 4K only from a 4K source", () => {

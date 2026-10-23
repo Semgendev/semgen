@@ -15,7 +15,14 @@ export type StartExportResult =
   | { ok: true; jobId: string }
   | {
       ok: false;
-      code: "invalid" | "unauthorized" | "no_transcript" | "already_running" | "limit" | "unknown";
+      code:
+        | "invalid"
+        | "unauthorized"
+        | "no_transcript"
+        | "already_running"
+        | "limit"
+        | "plan"
+        | "unknown";
     };
 
 export async function startExport(projectId: string, options: unknown): Promise<StartExportResult> {
@@ -37,6 +44,7 @@ export async function startExport(projectId: string, options: unknown): Promise<
       return { ok: false, code: "already_running" };
     if (error.message.includes("no_transcript")) return { ok: false, code: "no_transcript" };
     if (error.message.includes("render_limit")) return { ok: false, code: "limit" };
+    if (error.message.includes("plan_required")) return { ok: false, code: "plan" };
     return { ok: false, code: "unknown" };
   }
   const job = z.uuid().parse(jobId);

@@ -60,6 +60,7 @@ const AIR_PX = 20;
 const MIN_VIDEO_PX = 120;
 const TALL_VIDEO = 0.7; // width / height under which the video counts as tall
 const TWO_COLUMNS = "(min-width: 1024px)";
+const NO_PAGES: CaptionPage[] = [];
 
 // The widest picture (in px) that keeps clear of the panels, or null when it has all the room.
 function useVideoClearance(box: RefObject<HTMLDivElement | null>, active: boolean): number | null {
@@ -106,8 +107,10 @@ export function CaptionPlayer({
   editor?: CaptionEditor;
 }) {
   const meta = useVideoMeta(src);
-  // the export panel is open on another shape: the video takes it, live (cropped or blurred)
+  // the export panel is open on another shape: the video takes it, live (cropped or blurred); on the
+  // raw video (no captions), the captions are hidden
   const preview = useExportPreview();
+  const shownPages = preview?.captions === "none" ? NO_PAGES : pages;
   const frame =
     meta && preview && fitMatters(preview.format, meta)
       ? { ...exportSize({ format: preview.format, quality: "1080p" }, meta), fit: preview.fit }
@@ -180,8 +183,8 @@ export function CaptionPlayer({
     [editor, pages],
   );
   const inputProps = useMemo<CaptionedVideoProps>(
-    () => ({ videoSrc: src, pages, style, moves, editor: pausingEditor, fit }),
-    [src, pages, style, moves, pausingEditor, fit],
+    () => ({ videoSrc: src, pages: shownPages, style, moves, editor: pausingEditor, fit }),
+    [src, shownPages, style, moves, pausingEditor, fit],
   );
 
   // The player draws its own buttons with English labels: they are written again in the language of

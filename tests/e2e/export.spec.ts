@@ -57,14 +57,18 @@ test("the panel offers the formats and updates the size", async ({ page }) => {
   await expect(panel.getByRole("button", { name: "Start the export" })).toBeEnabled();
 });
 
-test("a vertical source offers square and landscape under its original shape", async ({ page }) => {
+test("a vertical source offers 4:5, square and landscape under its original shape", async ({
+  page,
+}) => {
   await page.goto("/en/dev/export?src=phone");
   const panel = page.getByRole("dialog");
 
   await panel.getByRole("button", { name: /^Format/ }).click();
   const formats = panel.getByRole("radiogroup", { name: "Format" });
-  await expect(formats.getByRole("radio")).toHaveCount(3);
+  await expect(formats.getByRole("radio")).toHaveCount(4);
   await expect(formats.getByRole("radio", { name: "Original · 9:16" })).toBeVisible();
+  await formats.getByRole("radio", { name: "Portrait 4:5" }).click();
+  await expect(panel.getByText("1080 × 1350 px")).toBeVisible();
   await expect(formats.getByRole("radio", { name: "Square 1:1" })).toBeVisible();
   await expect(formats.getByRole("radio", { name: "Horizontal 16:9" })).toBeVisible();
 });
@@ -98,20 +102,18 @@ test("4K and 60 fps point to the Business plan, and open with it", async ({ page
   await expect(panel.getByText("Included in the Business plan")).toHaveCount(0);
 });
 
-test("the raw video is announced for later and cannot be picked", async ({ page }) => {
+test("the captions are burned in by default, the raw video can be picked", async ({ page }) => {
   await page.goto("/en/dev/export");
   const panel = page.getByRole("dialog");
 
-  await panel.getByRole("button", { name: /^Captions/ }).click();
-  const raw = panel.getByRole("radio", { name: /^Raw video/ });
-  await expect(raw).toHaveAttribute("aria-disabled", "true");
-  // forced: Playwright never clicks what is marked disabled, a person still can
-  await raw.click({ force: true });
-  await expect(raw).toHaveAttribute("aria-checked", "false");
-  await expect(panel.getByRole("radio", { name: /^Burned-in captions/ })).toHaveAttribute(
-    "aria-checked",
-    "true",
-  );
+  const row = panel.getByRole("button", { name: /^Captions/ });
+  await expect(row).toContainText("Burned in");
+  await row.click();
+  const burned = panel.getByRole("radio", { name: /^Burned-in captions/ });
+  await expect(burned).toHaveAttribute("aria-checked", "true");
+  await panel.getByRole("radio", { name: /^Raw video/ }).click();
+  await expect(burned).toHaveAttribute("aria-checked", "false");
+  await expect(row).toContainText("Raw video");
 });
 
 test("the close button closes the panel", async ({ page }) => {

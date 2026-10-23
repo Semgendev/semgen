@@ -41,6 +41,7 @@ import type { RenderJob } from "./queries";
 
 const FORMAT_KEYS = {
   "9:16": "format916",
+  "4:5": "format45",
   "1:1": "format11",
   "16:9": "format169",
 } as const;
@@ -125,12 +126,10 @@ function SettingRow({
   );
 }
 
-// A choice inside a menu. Locked choices stay clickable (they explain what they need); a choice
-// that is "soon" cannot be picked at all.
+// A choice inside a menu. Locked choices stay clickable: they explain what they need.
 function Choice({
   selected,
   muted = false,
-  soon = false,
   onPick,
   label,
   hint,
@@ -141,7 +140,6 @@ function Choice({
 }: {
   selected: boolean;
   muted?: boolean;
-  soon?: boolean;
   onPick?: () => void;
   label: ReactNode;
   hint?: string;
@@ -155,18 +153,15 @@ function Choice({
       type="button"
       role="radio"
       aria-checked={selected}
-      aria-disabled={soon || undefined}
       aria-label={ariaLabel}
-      onClick={soon ? undefined : onPick}
+      onClick={onPick}
       className={cn(
         "focus-visible:ring-focus flex min-h-10 items-center gap-2 rounded-lg border px-2.5 py-2 text-start text-xs font-medium transition-colors outline-none focus-visible:ring-2 max-lg:min-h-11",
         selected
           ? "border-brand bg-surface-2 text-text"
-          : soon
-            ? "border-border text-text-3 cursor-not-allowed"
-            : muted
-              ? "border-border text-text-3 hover:text-text-2"
-              : "border-border text-text-2 hover:border-border-strong hover:text-text",
+          : muted
+            ? "border-border text-text-3 hover:text-text-2"
+            : "border-border text-text-2 hover:border-border-strong hover:text-text",
         className,
       )}
     >
@@ -208,8 +203,10 @@ export function ExportPanel({
     // another shape is cropped unless the user asks for the blurred background
     fit: "crop",
     quality: "1080p",
+    captions: "burned",
+    fps: 30,
   });
-  const [fps, setFps] = useState<ExportFps>(30);
+  const fps = options.fps;
   const [openRow, setOpenRow] = useState<Row | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
   const [error, setError] = useState<string | null>(null);
@@ -235,11 +232,11 @@ export function ExportPanel({
   useEffect(() => {
     if (!onPreview) return;
     onPreview(
-      showForm && options.format !== "original"
-        ? { format: options.format, fit: options.fit }
+      showForm && (options.format !== "original" || options.captions === "none")
+        ? { format: options.format, fit: options.fit, captions: options.captions }
         : null,
     );
-  }, [onPreview, showForm, options.format, options.fit]);
+  }, [onPreview, showForm, options.format, options.fit, options.captions]);
   // the video gets its own shape back when the panel closes
   useEffect(() => () => onPreview?.(null), [onPreview]);
 
@@ -267,7 +264,7 @@ export function ExportPanel({
       setNotice("business");
     } else {
       setNotice(null);
-      setFps(value);
+      setOptions((o) => ({ ...o, fps: value }));
     }
   }
 
@@ -498,11 +495,13 @@ export function ExportPanel({
                 </>
               }
             />
-            {others.map((id) => (
+            {others.map((id, index) => (
               <Choice
                 key={id}
                 // three shapes left (a source of none of them): the last one takes the full line
-                className={others.length === 3 && id === "16:9" ? "col-span-2" : undefined}
+                className={
+                  others.length % 2 === 1 && index === others.length - 1 ? "col-span-2" : undefined
+                }
                 selected={options.format === id}
                 onPick={() => pickFormat(id)}
                 ariaLabel={t(FORMAT_KEYS[id])}
@@ -611,13 +610,14 @@ export function ExportPanel({
 
         <SettingRow
           label={t("captions")}
-          value={t("captionsBurned")}
+          value={t(options.captions === "burned" ? "captionsBurned" : "captionsRaw")}
           open={openRow === "captions"}
           onToggle={() => toggle("captions")}
         >
           <div role="radiogroup" aria-label={t("captions")} className="flex flex-col gap-1.5">
             <Choice
-              selected
+              selected={options.captions === "burned"}
+              onPick={() => setOptions((o) => ({ ...o, captions: "burned" }))}
               label={t("captionsBurnedLong")}
               badge={
                 <span className="text-success text-[10px] font-semibold whitespace-nowrap">
@@ -626,15 +626,10 @@ export function ExportPanel({
               }
             />
             <Choice
-              selected={false}
-              soon
+              selected={options.captions === "none"}
+              onPick={() => setOptions((o) => ({ ...o, captions: "none" }))}
               label={t("captionsRaw")}
               hint={t("captionsRawHint")}
-              badge={
-                <span className="bg-surface-2 text-text-2 rounded px-1 py-px text-[10px] font-medium whitespace-nowrap">
-                  {t("soon")}
-                </span>
-              }
             />
           </div>
         </SettingRow>

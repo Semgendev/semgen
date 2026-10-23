@@ -15,12 +15,13 @@ const phone = { width: 1080, height: 1920 };
 
 describe("otherFormats", () => {
   it("leaves out the format that has the source's shape", () => {
-    expect(otherFormats(phone)).toEqual(["1:1", "16:9"]);
-    expect(otherFormats(hd)).toEqual(["9:16", "1:1"]);
+    expect(otherFormats(phone)).toEqual(["4:5", "1:1", "16:9"]);
+    expect(otherFormats(hd)).toEqual(["9:16", "4:5", "1:1"]);
+    expect(otherFormats({ width: 1080, height: 1350 })).toEqual(["9:16", "1:1", "16:9"]);
   });
 
-  it("offers all three for a shape that is none of them", () => {
-    expect(otherFormats({ width: 1440, height: 1080 })).toEqual(["9:16", "1:1", "16:9"]);
+  it("offers all four for a shape that is none of them", () => {
+    expect(otherFormats({ width: 1440, height: 1080 })).toEqual(["9:16", "4:5", "1:1", "16:9"]);
   });
 });
 

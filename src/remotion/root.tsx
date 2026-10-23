@@ -1,5 +1,10 @@
 import { useMemo } from "react";
-import { AbsoluteFill, Composition, OffthreadVideo, type CalculateMetadataFunction } from "remotion";
+import {
+  AbsoluteFill,
+  Composition,
+  OffthreadVideo,
+  type CalculateMetadataFunction,
+} from "remotion";
 
 import { CaptionLayer } from "../features/captions/remotion/captioned-video";
 import {
@@ -14,7 +19,7 @@ import {
 // The video rendered by the export: the project video with its captions, in the chosen format. When
 // the format differs from the video's own shape, the video is either cut to fill the frame ("crop")
 // or shown whole on a blurred, enlarged copy of itself ("blur"). The captions are laid out on the
-// exported frame, like in the preview.
+// exported frame, like in the preview, unless the user asked for the video alone.
 function ExportVideo(props: ExportProps) {
   const { style, pages, moves } = useMemo(() => exportCaptions(props), [props]);
   const fills = sameShape(props, props.source);
@@ -43,7 +48,9 @@ function ExportVideo(props: ExportProps) {
           style={{ width: "100%", height: "100%", objectFit: blur ? "contain" : "cover" }}
         />
       </AbsoluteFill>
-      <CaptionLayer pages={pages} style={style} moves={moves} />
+      {props.captions === "none" ? null : (
+        <CaptionLayer pages={pages} style={style} moves={moves} />
+      )}
     </AbsoluteFill>
   );
 }
@@ -52,10 +59,10 @@ const calculateMetadata: CalculateMetadataFunction<ExportProps> = ({ props }) =>
   const checked = exportPropsSchema.parse(props);
   return {
     props: checked,
-    fps: EXPORT_FPS,
+    fps: checked.fps,
     width: checked.width,
     height: checked.height,
-    durationInFrames: Math.max(1, Math.ceil(checked.durationS * EXPORT_FPS)),
+    durationInFrames: Math.max(1, Math.ceil(checked.durationS * checked.fps)),
   };
 };
 

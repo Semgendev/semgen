@@ -6,7 +6,7 @@ import { exportSize, type ExportOptions } from "./options";
 // The copy is used only when it has at least as many pixels as the video will show in the
 // export, so the exported picture is never softer than the original would give.
 export function chooseRenderSource(
-  options: ExportOptions,
+  options: Pick<ExportOptions, "format" | "fit" | "quality">,
   source: { width: number; height: number },
   hasWorkingCopy: boolean,
 ): "working" | "original" {

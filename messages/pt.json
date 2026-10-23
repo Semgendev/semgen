@@ -383,6 +383,7 @@
     "format": "Formato",
     "formatOriginal": "Original",
     "format916": "Vertical 9:16",
+    "format45": "Retrato 4:5",
     "format11": "Quadrado 1:1",
     "format169": "Horizontal 16:9",
     "fit": "Enquadramento",
@@ -426,7 +427,6 @@
     "recommended": "Recomendado",
     "captionsRaw": "Vídeo bruto",
     "captionsRawHint": "Só o vídeo, sem texto",
-    "soon": "Em breve",
     "dimensions": "Dimensões",
     "dimensionsValue": "{width} × {height} px",
     "weight": "Tamanho estimado",
@@ -446,7 +446,8 @@
       "limit": "Você atingiu o limite de 30 exportações por dia. Tente amanhã.",
       "unknown": "Algo deu errado. Tente novamente.",
       "download": "Não foi possível preparar o download. Tente novamente.",
-      "insufficient": "Créditos insuficientes para esta exportação."
+      "insufficient": "Créditos insuficientes para esta exportação.",
+      "plan": "60 fps faz parte do plano Business, que chega em breve."
     }
   }
 }

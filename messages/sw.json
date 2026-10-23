@@ -383,6 +383,7 @@
     "format": "Muundo",
     "formatOriginal": "Asili",
     "format916": "Wima 9:16",
+    "format45": "Wima 4:5",
     "format11": "Mraba 1:1",
     "format169": "Mlalo 16:9",
     "fit": "Fremu",
@@ -426,7 +427,6 @@
     "recommended": "Inapendekezwa",
     "captionsRaw": "Video ghafi",
     "captionsRawHint": "Video pekee, bila maandishi",
-    "soon": "Hivi karibuni",
     "dimensions": "Vipimo",
     "dimensionsValue": "{width} × {height} px",
     "weight": "Ukubwa unaokadiriwa",
@@ -446,7 +446,8 @@
       "limit": "Umefikia kikomo cha uhamishaji 30 kwa siku. Jaribu kesho.",
       "unknown": "Kuna tatizo lililotokea. Jaribu tena.",
       "download": "Imeshindwa kuandaa upakuaji. Jaribu tena.",
-      "insufficient": "Kredit hazitoshi kwa uhamishaji huu."
+      "insufficient": "Kredit hazitoshi kwa uhamishaji huu.",
+      "plan": "fps 60 ni sehemu ya mpango wa Business, unaokuja hivi karibuni."
     }
   }
 }

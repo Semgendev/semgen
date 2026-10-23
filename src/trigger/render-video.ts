@@ -125,6 +125,8 @@ export const renderVideo = task({
       const source = { width: project.width, height: project.height };
       if (job.options.quality === "4k" && !canExport4k(source))
         throw new JobError("quality_unavailable");
+      // refused by request_render too: 60 fps belongs to a plan that is not sold yet (D21)
+      if (job.options.fps !== 30) throw new JobError("plan_required");
 
       const { data: transcript, error: transcriptError } = await supabase
         .from("transcripts")
@@ -186,6 +188,8 @@ export const renderVideo = task({
           height: size.height,
           source,
           fit: job.options.fit,
+          captions: job.options.captions,
+          fps: job.options.fps,
           durationS: project.duration_s,
         },
         codec: "h264",

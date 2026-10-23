@@ -1,11 +1,13 @@
 import { z } from "zod";
 
-import { planAllows, type PlanId } from "@/features/billing/plans";
+// relative: this file is also bundled by Remotion for the export, which does not know the "@/" alias
+import { planAllows, type PlanId } from "../billing/plans";
 
 // What the user picks when exporting. 4K (and 60 images per second) belong to the Business plan
 // (docs/DECISIONS.md D21), and 4K is only offered when the source video really is 4K.
 
-export const EXPORT_FORMATS = ["original", "9:16", "1:1", "16:9"] as const;
+// 4:5 is the portrait of Instagram and Facebook feeds.
+export const EXPORT_FORMATS = ["original", "9:16", "4:5", "1:1", "16:9"] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
 // How a video is put in a frame of another shape: cut its edges, or show it whole on a blurred
@@ -19,16 +21,29 @@ export type ExportQuality = (typeof EXPORT_QUALITIES)[number];
 
 const SHORT_SIDE: Record<ExportQuality, number> = { "720p": 720, "1080p": 1080, "4k": 2160 };
 
+// The captions drawn into the picture, or the video alone (to edit elsewhere, or with an SRT file).
+export const EXPORT_CAPTIONS = ["burned", "none"] as const;
+export type ExportCaptions = (typeof EXPORT_CAPTIONS)[number];
+
+// Images per second of the exported video. 60 is a Business option, refused by the server until
+// subscriptions are sold.
+export const EXPORT_FPS_CHOICES = [30, 60] as const;
+export type ExportFps = (typeof EXPORT_FPS_CHOICES)[number];
+
+// Jobs made before captions / fps existed have neither: they were burned in, at 30.
 export const exportOptionsSchema = z.object({
   format: z.enum(EXPORT_FORMATS),
   fit: z.enum(EXPORT_FITS),
   quality: z.enum(EXPORT_QUALITIES),
+  captions: z.enum(EXPORT_CAPTIONS).default("burned"),
+  fps: z.union([z.literal(30), z.literal(60)]).default(30),
 });
 export type ExportOptions = z.infer<typeof exportOptionsSchema>;
 
 // Width / height of a format, as a ratio (null = the source's own shape).
 const RATIOS: Record<Exclude<ExportFormat, "original">, [number, number]> = {
   "9:16": [9, 16],
+  "4:5": [4, 5],
   "1:1": [1, 1],
   "16:9": [16, 9],
 };
@@ -86,7 +101,6 @@ export function otherFormats(source: {
 const COMMON_RATIOS: [number, number][] = [
   [4, 3],
   [3, 4],
-  [4, 5],
   [5, 4],
   [3, 2],
   [2, 3],
@@ -115,10 +129,6 @@ export function qualityState(
   if (!canExport4k(source)) return "no_4k_source";
   return planAllows(plan, "4k") ? "ok" : "locked";
 }
-
-// Images per second of the exported video. 60 is a Business option, not wired to the render yet.
-export const EXPORT_FPS_CHOICES = [30, 60] as const;
-export type ExportFps = (typeof EXPORT_FPS_CHOICES)[number];
 
 // Measured on 2026-10-22: 1 minute in 1080×1920 at 30 images per second ≈ 41 MB (docs/COSTS.md).
 const MB_PER_PIXEL_MINUTE = 41 / (1080 * 1920);

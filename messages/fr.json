@@ -383,6 +383,7 @@
     "format": "Format",
     "formatOriginal": "Original",
     "format916": "Vertical 9:16",
+    "format45": "Portrait 4:5",
     "format11": "Carré 1:1",
     "format169": "Horizontal 16:9",
     "fit": "Cadrage",
@@ -426,7 +427,6 @@
     "recommended": "Recommandé",
     "captionsRaw": "Vidéo brute",
     "captionsRawHint": "La vidéo seule, sans texte",
-    "soon": "Bientôt",
     "dimensions": "Dimensions",
     "dimensionsValue": "{width} × {height} px",
     "weight": "Poids estimé",
@@ -446,7 +446,8 @@
       "limit": "Tu as atteint la limite de 30 exports par jour. Réessaie demain.",
       "unknown": "Quelque chose s’est mal passé. Réessaie.",
       "download": "Impossible de préparer le téléchargement. Réessaie.",
-      "insufficient": "Pas assez de crédits pour cet export."
+      "insufficient": "Pas assez de crédits pour cet export.",
+      "plan": "Le 60 i/s fait partie de l’offre Business, qui ouvre bientôt."
     }
   }
 }
