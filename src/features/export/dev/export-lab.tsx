@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -13,7 +13,11 @@ import type { RenderJob } from "../queries";
 const SOURCES = {
   hd: { width: 1920, height: 1080 },
   uhd: { width: 3840, height: 2160 },
+  phone: { width: 1080, height: 1920 },
+  "4x3": { width: 1440, height: 1080 },
 } as const;
+type SourceId = keyof typeof SOURCES;
+const isSource = (id: string | null): id is SourceId => id !== null && id in SOURCES;
 
 const JOB_ID = "b28f9644-c3c7-4a31-8225-017f8b8bad2a";
 
@@ -45,13 +49,23 @@ function jobFromParams(state: string | null, quality: string | null): RenderJob 
 
 export function ExportLab() {
   const params = useSearchParams();
-  const source = SOURCES[params.get("src") === "uhd" ? "uhd" : "hd"];
+  const asSource = params.get("src");
+  const source = SOURCES[isSource(asSource) ? asSource : "hd"];
   const asked = params.get("plan");
   const plan: PlanId = PLAN_IDS.find((id) => id === asked) ?? "free";
   const [open, setOpen] = useState(true);
-  const [job, setJob] = useState<RenderJob | null>(
-    jobFromParams(params.get("job"), params.get("q")),
-  );
+  // ?stale=1: the job ended before the panel was opened. Otherwise it reaches its state right after
+  // the panel opens, like a job that ends while it is open.
+  const stale = params.get("stale") === "1";
+  const askedJob = jobFromParams(params.get("job"), params.get("q"));
+  const [job, setJob] = useState<RenderJob | null>(stale ? askedJob : null);
+  useEffect(() => {
+    if (stale) return;
+    const timer = setTimeout(() => setJob(askedJob), 0);
+    return () => clearTimeout(timer);
+    // once, on arrival: the URL does not change while the lab is open
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="flex justify-end">
@@ -63,6 +77,7 @@ export function ExportLab() {
             source={source}
             durationSeconds={90}
             plan={plan}
+            credits={9}
             job={job}
             onJob={setJob}
           />

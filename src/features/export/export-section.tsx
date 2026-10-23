@@ -11,6 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import type { PlanId } from "@/features/billing/plans";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
+import { useSetExportPreview } from "./export-preview";
 import { RENDER_JOB_COLUMNS, renderJobSchema, type RenderJob } from "./queries";
 
 // The panel is only fetched when needed (fetched early on hover): the project page stays light.
@@ -25,6 +26,7 @@ export function ExportSection({
   source,
   durationSeconds,
   plan,
+  credits,
   hasText,
   initialJob,
 }: {
@@ -33,6 +35,7 @@ export function ExportSection({
   source: { width: number; height: number } | null;
   durationSeconds: number | null;
   plan: PlanId;
+  credits: number;
   hasText: boolean;
   initialJob: RenderJob | null;
 }) {
@@ -40,6 +43,7 @@ export function ExportSection({
   const router = useRouter();
   const [job, setJob] = useState<RenderJob | null>(initialJob);
   const [open, setOpen] = useState(false);
+  const setPreview = useSetExportPreview();
 
   const active = job?.status === "queued" || job?.status === "running";
   const jobId = job?.id;
@@ -72,7 +76,14 @@ export function ExportSection({
   const percent = Math.min(100, Math.max(0, job?.progress ?? 0));
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        // the video takes its own shape back as soon as the panel starts closing
+        if (!next) setPreview?.(null);
+      }}
+    >
       <PopoverTrigger
         disabled={!hasText}
         title={hasText ? undefined : t("needsText")}
@@ -93,8 +104,10 @@ export function ExportSection({
           source={source}
           durationSeconds={durationSeconds}
           plan={plan}
+          credits={credits}
           job={job}
           onJob={setJob}
+          onPreview={setPreview}
         />
       </PopoverContent>
     </Popover>

@@ -54,4 +54,8 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   );
 }
 
-export { Popover, PopoverContent, PopoverTitle, PopoverTrigger };
+function PopoverClose({ ...props }: PopoverPrimitive.Close.Props) {
+  return <PopoverPrimitive.Close data-slot="popover-close" {...props} />;
+}
+
+export { Popover, PopoverClose, PopoverContent, PopoverTitle, PopoverTrigger };

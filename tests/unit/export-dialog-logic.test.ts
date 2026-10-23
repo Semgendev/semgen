@@ -1,10 +1,43 @@
 import { describe, expect, it } from "vitest";
 
 import { planAllows } from "@/features/billing/plans";
-import { estimateSizeMb, fitMatters, qualityState } from "@/features/export/options";
+import {
+  estimateSizeMb,
+  fitMatters,
+  otherFormats,
+  qualityState,
+  ratioLabel,
+} from "@/features/export/options";
 
 const hd = { width: 1920, height: 1080 };
 const uhd = { width: 3840, height: 2160 };
+const phone = { width: 1080, height: 1920 };
+
+describe("otherFormats", () => {
+  it("leaves out the format that has the source's shape", () => {
+    expect(otherFormats(phone)).toEqual(["1:1", "16:9"]);
+    expect(otherFormats(hd)).toEqual(["9:16", "1:1"]);
+  });
+
+  it("offers all three for a shape that is none of them", () => {
+    expect(otherFormats({ width: 1440, height: 1080 })).toEqual(["9:16", "1:1", "16:9"]);
+  });
+});
+
+describe("ratioLabel", () => {
+  it("names the usual shapes, even a few pixels off", () => {
+    expect(ratioLabel(phone)).toBe("9:16");
+    expect(ratioLabel(hd)).toBe("16:9");
+    expect(ratioLabel({ width: 1080, height: 1080 })).toBe("1:1");
+    expect(ratioLabel({ width: 1440, height: 1080 })).toBe("4:3");
+    expect(ratioLabel({ width: 1078, height: 1920 })).toBe("9:16");
+  });
+
+  it("writes an unusual shape against 1", () => {
+    expect(ratioLabel({ width: 2000, height: 1000 })).toBe("2:1");
+    expect(ratioLabel({ width: 1000, height: 1700 })).toBe("1:1.7");
+  });
+});
 
 describe("fitMatters", () => {
   it("is false for the original format and for the same shape", () => {

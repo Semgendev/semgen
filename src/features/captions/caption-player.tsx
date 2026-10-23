@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { useExportPreview } from "@/features/export/export-preview";
+import { exportSize, fitMatters } from "@/features/export/options";
 
 import { MIN_TIME_STEP_MS, usePlayerBridge, type PlayerController } from "../projects/player";
 import { PlayerControls } from "./player-controls";
@@ -104,6 +106,15 @@ export function CaptionPlayer({
   editor?: CaptionEditor;
 }) {
   const meta = useVideoMeta(src);
+  // the export panel is open on another shape: the video takes it, live (cropped or blurred)
+  const preview = useExportPreview();
+  const frame =
+    meta && preview && fitMatters(preview.format, meta)
+      ? { ...exportSize({ format: preview.format, quality: "1080p" }, meta), fit: preview.fit }
+      : null;
+  const fit = frame?.fit;
+  const width = frame?.width ?? meta?.width ?? 0;
+  const height = frame?.height ?? meta?.height ?? 0;
   const player = useRef<PlayerRef>(null);
   // the player's own controls only show in full screen (the timeline below does the rest)
   const [fullscreen, setFullscreen] = useState(false);
@@ -169,15 +180,15 @@ export function CaptionPlayer({
     [editor, pages],
   );
   const inputProps = useMemo<CaptionedVideoProps>(
-    () => ({ videoSrc: src, pages, style, moves, editor: pausingEditor }),
-    [src, pages, style, moves, pausingEditor],
+    () => ({ videoSrc: src, pages, style, moves, editor: pausingEditor, fit }),
+    [src, pages, style, moves, pausingEditor, fit],
   );
 
   // The player draws its own buttons with English labels: they are written again in the language of
   // the page (now, and each time the player changes one, e.g. "Play" becoming "Pause").
   const t = useTranslations("captions.player");
   const box = useRef<HTMLDivElement>(null);
-  const clearance = useVideoClearance(box, meta !== null && meta.width / meta.height < TALL_VIDEO);
+  const clearance = useVideoClearance(box, meta !== null && width / height < TALL_VIDEO);
 
   useEffect(() => {
     const current = player.current;
@@ -250,7 +261,7 @@ export function CaptionPlayer({
         className="w-full"
         style={{
           // height kept for the rest of the page (--player-room, more on a phone while a text is moved)
-          maxWidth: `min(calc((100dvh - var(--player-room, 14.82rem)) * ${meta.width / meta.height}), ${
+          maxWidth: `min(calc((100dvh - var(--player-room, 14.82rem)) * ${width / height}), ${
             clearance ? `${clearance}px` : "100%"
           })`,
         }}
@@ -260,8 +271,8 @@ export function CaptionPlayer({
           component={CaptionedVideo}
           inputProps={inputProps}
           durationInFrames={durationInFrames}
-          compositionWidth={meta.width}
-          compositionHeight={meta.height}
+          compositionWidth={width}
+          compositionHeight={height}
           fps={CAPTION_FPS}
           controls={fullscreen}
           clickToPlay
@@ -275,7 +286,7 @@ export function CaptionPlayer({
             // video controls stay left to right, also on Arabic pages
             direction: "ltr",
             width: "100%",
-            aspectRatio: `${meta.width} / ${meta.height}`,
+            aspectRatio: `${width} / ${height}`,
           }}
         />
       </div>

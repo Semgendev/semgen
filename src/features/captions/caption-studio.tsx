@@ -626,10 +626,11 @@ export function CaptionStudio({
 
   // the page does not scroll on a desktop: both cards end at the bottom of the window.
   // --studio-offset: header (3.8rem) + back link + paddings.
+  // The video card takes 6/13 of the width plus 30 px, for a wider timeline.
   return (
     <div
       data-moving={picked ? "true" : undefined}
-      className="grid gap-5 [--studio-offset:5.6rem] max-lg:data-[moving=true]:pb-[20rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)] lg:items-start"
+      className="grid gap-5 [--studio-offset:5.6rem] max-lg:data-[moving=true]:pb-[20rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,calc((100%_-_1.25rem)*6/13_+_30px))] lg:items-start"
     >
       <div className="order-2 lg:sticky lg:top-[4.75rem] lg:order-1 lg:h-[calc(100dvh-var(--studio-offset))]">
         <div className={PANEL_CARD}>

@@ -87,6 +87,9 @@ export type CaptionedVideoProps = {
   // texts moved by hand for this style
   moves?: StyleMoves;
   editor?: CaptionEditor;
+  // the frame has another shape than the video (export format previewed): the video is cut to fill
+  // it, or shown whole on a blurred copy of itself, as in the export (src/remotion/root.tsx)
+  fit?: "crop" | "blur";
 };
 
 // Look of a text the user can touch. The cursor stays an arrow until the text is selected: only
@@ -1593,12 +1596,48 @@ export function CaptionLayer({
   );
 }
 
-export function CaptionedVideo({ videoSrc, pages, style, moves, editor }: CaptionedVideoProps) {
+export function CaptionedVideo({
+  videoSrc,
+  pages,
+  style,
+  moves,
+  editor,
+  fit,
+}: CaptionedVideoProps) {
+  // Same layers and values as the export, so that the preview is what will be downloaded. The main
+  // video keeps its place in the tree whatever the format: switching it never reloads the video.
   return (
     <AbsoluteFill>
-      {/* In the preview, wait for the video when it buffers instead of letting the captions run
-          ahead of the sound. Ignored at export, where every frame is rendered exactly. */}
-      {videoSrc ? <OffthreadVideo src={videoSrc} pauseWhenBuffering /> : null}
+      {videoSrc && fit === "blur" ? (
+        <AbsoluteFill>
+          <OffthreadVideo
+            src={videoSrc}
+            muted
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              filter: "blur(40px) brightness(0.7)",
+              transform: "scale(1.15)",
+            }}
+          />
+        </AbsoluteFill>
+      ) : null}
+      {videoSrc ? (
+        <AbsoluteFill>
+          {/* in the preview, wait for the video when it buffers instead of letting the captions run
+              ahead of the sound (ignored at export, where every frame is rendered exactly) */}
+          <OffthreadVideo
+            src={videoSrc}
+            pauseWhenBuffering
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: fit === "blur" ? "contain" : "cover",
+            }}
+          />
+        </AbsoluteFill>
+      ) : null}
       <CaptionLayer pages={pages} style={style} moves={moves} editor={editor} />
     </AbsoluteFill>
   );

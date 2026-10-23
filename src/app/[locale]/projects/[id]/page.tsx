@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCreditBalance } from "@/features/credits/queries";
 import { ExportSection } from "@/features/export/export-section";
+import { ExportPreviewProvider } from "@/features/export/export-preview";
 import { getLatestRenderJob } from "@/features/export/queries";
 import { CaptionFontPreload } from "@/features/captions/font-preload";
 import { CaptionStudio } from "@/features/captions/caption-studio";
@@ -59,59 +60,63 @@ async function ProjectContent({ params }: { params: Promise<{ locale: string; id
 
   return (
     <PlayerProvider>
-      <CaptionFontPreload selected={resolveCaptionStyle(project.caption_style).presetId} />
-      {/* Remounts when the transcript arrives, so the captions start from its words. */}
-      <CaptionWordsProvider
-        key={transcript?.id ?? "none"}
-        initialWords={transcript?.words ?? []}
-        initialPresetId={resolveCaptionStyle(project.caption_style).presetId}
-      >
-        {/* Share and export are drawn in the header, on the first line of the page. */}
-        <ToolbarPortal slot="share">
-          <ShareButton />
-        </ToolbarPortal>
-        {videoUrl ? (
-          <ToolbarPortal slot="export">
-            <ExportSection
-              projectId={project.id}
-              source={
-                project.width && project.height
-                  ? { width: project.width, height: project.height }
-                  : null
-              }
-              durationSeconds={project.duration_s}
-              // no subscription is sold yet (docs/DECISIONS.md D21)
-              plan="free"
-              hasText={(transcript?.words.length ?? 0) > 0}
-              initialJob={renderJob}
-            />
+      {/* the format picked in the export panel, shown live on the video */}
+      <ExportPreviewProvider>
+        <CaptionFontPreload selected={resolveCaptionStyle(project.caption_style).presetId} />
+        {/* Remounts when the transcript arrives, so the captions start from its words. */}
+        <CaptionWordsProvider
+          key={transcript?.id ?? "none"}
+          initialWords={transcript?.words ?? []}
+          initialPresetId={resolveCaptionStyle(project.caption_style).presetId}
+        >
+          {/* Share and export are drawn in the header, on the first line of the page. */}
+          <ToolbarPortal slot="share">
+            <ShareButton />
           </ToolbarPortal>
-        ) : null}
+          {videoUrl ? (
+            <ToolbarPortal slot="export">
+              <ExportSection
+                projectId={project.id}
+                source={
+                  project.width && project.height
+                    ? { width: project.width, height: project.height }
+                    : null
+                }
+                durationSeconds={project.duration_s}
+                // no subscription is sold yet (docs/DECISIONS.md D21)
+                plan="free"
+                credits={balance}
+                hasText={(transcript?.words.length ?? 0) > 0}
+                initialJob={renderJob}
+              />
+            </ToolbarPortal>
+          ) : null}
 
-        {videoUrl ? (
-          <CaptionStudio
-            projectId={project.id}
-            src={videoUrl}
-            initialPreset={resolveCaptionStyle(project.caption_style).presetId}
-            initialColors={resolveCaptionStyle(project.caption_style).colors}
-            initialTweaks={resolveCaptionStyle(project.caption_style).tweaks}
-            initialMoves={resolveCaptionStyle(project.caption_style).moves}
-            initialCustomColors={customColors}
-            titleSlot={title}
-            transcriptionSlot={transcription}
-          />
-        ) : (
-          <div className="flex flex-col gap-6">
-            {title}
-            {project.source_video_key && project.preview_status !== "ready" ? (
-              <PreviewStatusPanel projectId={project.id} status={project.preview_status} />
-            ) : (
-              <p className="text-muted-foreground">{t("noVideo")}</p>
-            )}
-            {transcription}
-          </div>
-        )}
-      </CaptionWordsProvider>
+          {videoUrl ? (
+            <CaptionStudio
+              projectId={project.id}
+              src={videoUrl}
+              initialPreset={resolveCaptionStyle(project.caption_style).presetId}
+              initialColors={resolveCaptionStyle(project.caption_style).colors}
+              initialTweaks={resolveCaptionStyle(project.caption_style).tweaks}
+              initialMoves={resolveCaptionStyle(project.caption_style).moves}
+              initialCustomColors={customColors}
+              titleSlot={title}
+              transcriptionSlot={transcription}
+            />
+          ) : (
+            <div className="flex flex-col gap-6">
+              {title}
+              {project.source_video_key && project.preview_status !== "ready" ? (
+                <PreviewStatusPanel projectId={project.id} status={project.preview_status} />
+              ) : (
+                <p className="text-muted-foreground">{t("noVideo")}</p>
+              )}
+              {transcription}
+            </div>
+          )}
+        </CaptionWordsProvider>
+      </ExportPreviewProvider>
     </PlayerProvider>
   );
 }

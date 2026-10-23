@@ -29,20 +29,52 @@ test("the panel offers the formats and updates the size", async ({ page }) => {
   await page.goto("/en/dev/export");
 
   const panel = page.getByRole("dialog");
-  await expect(panel.getByText("1920×1080 · 30 fps")).toBeVisible();
-  await expect(panel.getByRole("radiogroup", { name: "Framing" })).toHaveCount(0);
+  await expect(panel.getByText("1920 × 1080 · 30 fps · MP4")).toBeVisible();
 
-  await panel.getByRole("radio", { name: "Vertical 9:16" }).click();
-  await expect(panel.getByText("1080×1920 · 30 fps")).toBeVisible();
-  await expect(panel.getByRole("radiogroup", { name: "Framing" })).toBeVisible();
+  // each setting opens its own menu, one at a time
+  await panel.getByRole("button", { name: /^Format/ }).click();
+  const formats = panel.getByRole("radiogroup", { name: "Format" });
+  await expect(formats.getByRole("radio", { name: "Original · 16:9" })).toBeVisible();
+  // the source's own shape is not offered twice
+  await expect(formats.getByRole("radio", { name: "Horizontal 16:9" })).toHaveCount(0);
+
+  await formats.getByRole("radio", { name: "Vertical 9:16" }).click();
+  await expect(panel.getByText("1080 × 1920 · 30 fps · MP4")).toBeVisible();
+  await expect(panel.getByText("1080 × 1920 px")).toBeVisible();
+
+  // the framing comes with the format, cropped unless asked otherwise
+  const framing = panel.getByRole("radiogroup", { name: "Framing" });
+  await expect(framing.getByRole("radio", { name: /^Crop/ })).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
+  await framing.getByRole("radio", { name: /^Blurred background/ }).click();
+  await expect(panel.getByRole("button", { name: /^Format/ })).toContainText("9:16 · Blurred");
+
+  // closing the format closes its framing too
+  await panel.getByRole("button", { name: /^Format/ }).click();
+  await expect(framing).toHaveCount(0);
   await expect(panel.getByRole("button", { name: "Start the export" })).toBeEnabled();
+});
+
+test("a vertical source offers square and landscape under its original shape", async ({ page }) => {
+  await page.goto("/en/dev/export?src=phone");
+  const panel = page.getByRole("dialog");
+
+  await panel.getByRole("button", { name: /^Format/ }).click();
+  const formats = panel.getByRole("radiogroup", { name: "Format" });
+  await expect(formats.getByRole("radio")).toHaveCount(3);
+  await expect(formats.getByRole("radio", { name: "Original · 9:16" })).toBeVisible();
+  await expect(formats.getByRole("radio", { name: "Square 1:1" })).toBeVisible();
+  await expect(formats.getByRole("radio", { name: "Horizontal 16:9" })).toBeVisible();
 });
 
 test("4K from a smaller video is explained, not sold", async ({ page }) => {
   await page.goto("/en/dev/export");
   const panel = page.getByRole("dialog");
 
-  await panel.getByRole("radio", { name: "4K" }).click();
+  await panel.getByRole("button", { name: /^Resolution/ }).click();
+  await panel.getByRole("radio", { name: /^4K/ }).click();
   await expect(panel.locator("p", { hasText: "Your video is not 4K" })).toBeVisible();
   await expect(panel.getByRole("radio", { name: "1080p" })).toHaveAttribute("aria-checked", "true");
 });
@@ -51,16 +83,50 @@ test("4K and 60 fps point to the Business plan, and open with it", async ({ page
   await page.goto("/en/dev/export?src=uhd");
   let panel = page.getByRole("dialog");
 
+  await panel.getByRole("button", { name: /^Frame rate/ }).click();
   await panel.getByRole("radio", { name: /^60/ }).click();
   await expect(panel.getByText("Included in the Business plan")).toBeVisible();
   await expect(panel.getByRole("radio", { name: /^30/ })).toHaveAttribute("aria-checked", "true");
 
   await page.goto("/en/dev/export?src=uhd&plan=business");
   panel = page.getByRole("dialog");
-  await panel.getByRole("radio", { name: "4K" }).click();
+  await panel.getByRole("button", { name: /^Resolution/ }).click();
+  await panel.getByRole("radio", { name: /^4K/ }).click();
+  await panel.getByRole("button", { name: /^Frame rate/ }).click();
   await panel.getByRole("radio", { name: /^60/ }).click();
-  await expect(panel.getByText("3840×2160 · 60 fps")).toBeVisible();
+  await expect(panel.getByText("3840 × 2160 · 60 fps · MP4")).toBeVisible();
   await expect(panel.getByText("Included in the Business plan")).toHaveCount(0);
+});
+
+test("the raw video is announced for later and cannot be picked", async ({ page }) => {
+  await page.goto("/en/dev/export");
+  const panel = page.getByRole("dialog");
+
+  await panel.getByRole("button", { name: /^Captions/ }).click();
+  const raw = panel.getByRole("radio", { name: /^Raw video/ });
+  await expect(raw).toHaveAttribute("aria-disabled", "true");
+  // forced: Playwright never clicks what is marked disabled, a person still can
+  await raw.click({ force: true });
+  await expect(raw).toHaveAttribute("aria-checked", "false");
+  await expect(panel.getByRole("radio", { name: /^Burned-in captions/ })).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
+});
+
+test("the close button closes the panel", async ({ page }) => {
+  await page.goto("/en/dev/export");
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("an export that ended earlier opens on the settings, with its download", async ({ page }) => {
+  await page.goto("/en/dev/export?job=done&stale=1");
+  const panel = page.getByRole("dialog");
+
+  await expect(panel.getByText("Your last export is ready")).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Download" })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Start the export" })).toBeVisible();
 });
 
 test("a running export shows its progress, a finished one offers the download", async ({

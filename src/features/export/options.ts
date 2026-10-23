@@ -71,6 +71,39 @@ export function fitMatters(
   return Math.abs(source.width / source.height - ratioW / ratioH) > 0.02;
 }
 
+// The formats offered under "Original": the others, without the one that has the source's shape.
+export function otherFormats(source: {
+  width: number;
+  height: number;
+}): Exclude<ExportFormat, "original">[] {
+  return EXPORT_FORMATS.filter(
+    (format): format is Exclude<ExportFormat, "original"> =>
+      format !== "original" && fitMatters(format, source),
+  );
+}
+
+// Shapes worth naming besides the export formats (phones, old cameras, cinema).
+const COMMON_RATIOS: [number, number][] = [
+  [4, 3],
+  [3, 4],
+  [4, 5],
+  [5, 4],
+  [3, 2],
+  [2, 3],
+  [21, 9],
+];
+
+// The source's shape written as a ratio ("9:16"), the nearest common one when within a hair.
+export function ratioLabel(source: { width: number; height: number }): string {
+  const ratio = source.width / source.height;
+  const known: [number, number][] = [...Object.values(RATIOS), ...COMMON_RATIOS];
+  const near = known.find(([w, h]) => Math.abs(ratio - w / h) <= 0.02);
+  if (near) return `${near[0]}:${near[1]}`;
+  return ratio >= 1
+    ? `${(Math.round(ratio * 100) / 100).toString()}:1`
+    : `1:${(Math.round(100 / ratio) / 100).toString()}`;
+}
+
 // What the panel offers for a given source and plan. A source too small for 4K comes first: a
 // subscription would not change it, so it is never sold as an upgrade.
 export function qualityState(
