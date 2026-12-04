@@ -1,7 +1,7 @@
 import { LOCALE_PATTERN, defaultLocale, locales, type Locale } from "@/i18n/config";
 
 const LOCALE_PREFIX = new RegExp(`^/(${LOCALE_PATTERN})(?=/|$)`);
-const CALLBACK_PATH = new RegExp(`^/(${LOCALE_PATTERN})/auth/callback$`);
+const CALLBACK_PATH = new RegExp(`^/(${LOCALE_PATTERN})/auth/(callback|confirm)$`);
 
 function isLocale(value: string | undefined): value is Locale {
   return locales.some((locale) => locale === value);

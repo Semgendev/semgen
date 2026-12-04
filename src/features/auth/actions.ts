@@ -36,14 +36,15 @@ export async function sendMagicLink(
   const origin = (await headers()).get("origin");
   if (!origin) return { status: "error", code: "unknown" };
 
-  const callback = new URL(withBasePath(`/${locale}/auth/callback`), origin);
-  callback.searchParams.set("next", safeNextPath(next, locale));
+  // The email template appends &token_hash=…&type=email to this address (docs/email-templates).
+  const confirm = new URL(withBasePath(`/${locale}/auth/confirm`), origin);
+  confirm.searchParams.set("next", safeNextPath(next, locale));
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: {
-      emailRedirectTo: callback.toString(),
+      emailRedirectTo: confirm.toString(),
       captchaToken,
       shouldCreateUser: true,
       data: { locale },

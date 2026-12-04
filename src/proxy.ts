@@ -13,7 +13,7 @@ const intlMiddleware = createMiddleware({ locales, defaultLocale });
 const PROTECTED_PATH = new RegExp(`^/(${LOCALE_PATTERN})/(account|projects)(/|$)`);
 // The sign-in link callback opens the session itself: refreshing an old, expired session here
 // would delete the PKCE verifier cookie it needs (see lib/supabase/callback.ts).
-const CALLBACK_PATH = new RegExp(`^/(${LOCALE_PATTERN})/auth/callback$`);
+const CALLBACK_PATH = new RegExp(`^/(${LOCALE_PATTERN})/auth/(callback|confirm)$`);
 
 export default async function proxy(request: NextRequest) {
   const callbackPath = strayAuthCallbackPath(
