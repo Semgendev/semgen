@@ -51,6 +51,7 @@
 - Tests unitaires : parfois tous en échec « Cannot read properties of undefined (reading 'config') » juste après un `prettier --write` → relancer, ça passe (souci de l'outil, pas du code).
 
 ## Pour reprendre (ordre)
+- **⭐ PROCHAIN CHAT (2026-12-04 soir)** : site en ligne sur **https://likolight.com/semgen** (captcha OK, Supabase PROD Site URL + Redirect URL faits par Ashanti). L'e-mail de connexion n'arrive plus (limite ~2/h du SMTP Supabase) → **brancher Resend** avec le domaine likolight.com (compte à créer par Ashanti, DNS dans Cloudflare, SMTP dans Supabase PROD, test de connexion). Ensuite : bouton de langue sous /semgen, variables Trigger.dev Production, essai complet en prod. Détails : mémoire `project_domaine-likolight`.
 0. Lot B commité (`c6db7f9`) + avertissement « déplacement perdu » commité ; pas encore poussé sur GitHub (accord d’Ashanti).
 1. Lancer `npm run dev` (terminal 1) et `npx trigger.dev@4.9.3 dev` (terminal 2 ; **même version que `@trigger.dev/sdk` dans package.json**, `@latest` installe une version plus récente et le worker ne prend plus les tâches).
 2. **Ashanti regarde les 9 styles** sur http://localhost:3000/fr/dev/animations (sa vidéo en fond) et sur une vraie page projet ; il choisit parmi les 8 nouvelles propositions de la planche.
