@@ -10,17 +10,21 @@ function isLocale(value: string | undefined): value is Locale {
 // When Supabase refuses the requested return address (or a template uses the Site URL), the
 // sign-in link lands on another page with ?code=… and the code is silently ignored: the visitor
 // ends up signed out. This finds such a stray code and returns the callback address that can use
-// it (without the basePath), or null when there is nothing to fix.
+// it (without the basePath), the login page for a failed link, or null when there is nothing to fix.
 export function strayAuthCallbackPath(
   pathname: string,
   searchParams: URLSearchParams,
   cookieLocale: string | undefined,
 ): string | null {
   const code = searchParams.get("code");
-  if (!code || CALLBACK_PATH.test(pathname)) return null;
+  const failed = searchParams.has("error_code");
+  if ((!code && !failed) || CALLBACK_PATH.test(pathname)) return null;
 
   const fromPath = LOCALE_PREFIX.exec(pathname)?.[1];
   const locale = isLocale(fromPath) ? fromPath : isLocale(cookieLocale) ? cookieLocale : defaultLocale;
+
+  // An expired or already used link: show the login page with "ask for a new link".
+  if (!code) return `/${locale}/login?error=link`;
 
   const params = new URLSearchParams({ code, next: `/${locale}/projects` });
   return `/${locale}/auth/callback?${params.toString()}`;

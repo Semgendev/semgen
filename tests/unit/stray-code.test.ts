@@ -25,6 +25,12 @@ describe("strayAuthCallbackPath", () => {
     );
   });
 
+  it("sends an expired link to the login page with its error message", () => {
+    expect(
+      strayAuthCallbackPath("/en", params("error=access_denied&error_code=otp_expired"), "fr"),
+    ).toBe("/en/login?error=link");
+  });
+
   it("falls back to the default language for an unknown cookie", () => {
     expect(strayAuthCallbackPath("/", params("code=abc"), "xx")).toBe(
       "/en/auth/callback?code=abc&next=%2Fen%2Fprojects",
