@@ -93,6 +93,7 @@
 - Architecture et données : `docs/ARCHITECTURE.md`
 - Tâches dans l'ordre : `docs/ROADMAP.md`
 - État d'avancement : `docs/PROGRESS.md` ← **à tenir à jour à chaque fin de tâche**
+- Comptes (quel compte pour quel service) : `docs/ACCOUNTS.md`
 - Spécifications détaillées : `docs/features/*.md`
 - Coûts et crédits : `docs/COSTS.md`
 - Décisions prises : `docs/DECISIONS.md`
