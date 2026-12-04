@@ -201,7 +201,8 @@
       "failed": "Fallido"
     },
     "share": "Compartir",
-    "shareSoon": "Muy pronto: envía el enlace de tu proyecto a alguien."
+    "shareSoon": "Muy pronto: envía el enlace de tu proyecto a alguien.",
+    "translationReadOnly": "Estás viendo una traducción: el vídeo y la exportación usan este texto. Pronto podrás corregir una traducción a mano."
   },
   "appearance": {
     "breadcrumb": "Ajustes",
@@ -451,6 +452,33 @@
       "download": "No se pudo preparar la descarga. Inténtalo de nuevo.",
       "insufficient": "No hay créditos suficientes para esta exportación.",
       "plan": "Los 60 fps forman parte del plan Business, que llega pronto."
+    }
+  },
+  "translation": {
+    "title": "Idiomas de los subtítulos",
+    "switchLabel": "Idioma mostrado",
+    "original": "Original · {language}",
+    "translate": "Traducir",
+    "progress": "Traduciendo… {progress} %",
+    "pickIntro": "Elige hasta {max} idiomas: el texto mantiene exactamente el mismo ritmo y la misma posición.",
+    "alreadyDone": "Ya traducido: volver a hacerlo reemplaza la traducción",
+    "cost": "Coste: {count, plural, one {# crédito} other {# créditos}}",
+    "pickOne": "Elige al menos un idioma",
+    "balance": "te {count, plural, one {queda # crédito} other {quedan # créditos}}",
+    "notEnoughCredits": "No tienes suficientes créditos para estos idiomas.",
+    "start": "{count, plural, one {Traducir a # idioma} other {Traducir a # idiomas}}",
+    "errors": {
+      "insufficient_credits": "No hay suficientes créditos.",
+      "provider_failed": "La traducción falló. Te hemos devuelto los créditos, inténtalo de nuevo.",
+      "provider_not_configured": "La traducción aún no está disponible.",
+      "queue_unavailable": "El servicio no está disponible por un momento, inténtalo enseguida.",
+      "no_transcript": "Primero transcribe el vídeo.",
+      "same_language": "Elige un idioma distinto al del vídeo.",
+      "already_running": "Ya hay una traducción en curso.",
+      "limit": "Has alcanzado el límite de traducciones de hoy.",
+      "invalid": "Elección de idiomas no válida.",
+      "unauthorized": "Vuelve a iniciar sesión para continuar.",
+      "unknown": "Ha ocurrido un error, inténtalo de nuevo."
     }
   }
 }

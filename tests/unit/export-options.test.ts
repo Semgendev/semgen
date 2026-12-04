@@ -35,14 +35,14 @@ describe("export options", () => {
       }).success,
     ).toBe(false);
   });
-
-  it("reads a job made before captions / fps existed as burned in, at 30", () => {
+  it("reads a job made before captions / fps / language existed as burned in, at 30, original", () => {
     expect(exportOptionsSchema.parse({ format: "1:1", fit: "blur", quality: "720p" })).toEqual({
       format: "1:1",
       fit: "blur",
       quality: "720p",
       captions: "burned",
       fps: 30,
+      language: null,
     });
   });
 

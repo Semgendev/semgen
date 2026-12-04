@@ -201,7 +201,8 @@
       "failed": "Falhou"
     },
     "share": "Compartilhar",
-    "shareSoon": "Em breve: envie o link do seu projeto para alguém."
+    "shareSoon": "Em breve: envie o link do seu projeto para alguém.",
+    "translationReadOnly": "Você está vendo uma tradução: o vídeo e a exportação usam este texto. Em breve será possível corrigir uma tradução à mão."
   },
   "appearance": {
     "breadcrumb": "Configurações",
@@ -451,6 +452,33 @@
       "download": "Não foi possível preparar o download. Tente novamente.",
       "insufficient": "Créditos insuficientes para esta exportação.",
       "plan": "60 fps faz parte do plano Business, que chega em breve."
+    }
+  },
+  "translation": {
+    "title": "Idiomas das legendas",
+    "switchLabel": "Idioma exibido",
+    "original": "Original · {language}",
+    "translate": "Traduzir",
+    "progress": "Traduzindo… {progress}%",
+    "pickIntro": "Escolha até {max} idiomas: o texto mantém exatamente o mesmo ritmo e a mesma posição.",
+    "alreadyDone": "Já traduzido: fazer de novo substitui a tradução",
+    "cost": "Custo: {count, plural, one {# crédito} other {# créditos}}",
+    "pickOne": "Escolha pelo menos um idioma",
+    "balance": "{count, plural, one {resta # crédito} other {restam # créditos}}",
+    "notEnoughCredits": "Você não tem créditos suficientes para esses idiomas.",
+    "start": "{count, plural, one {Traduzir para # idioma} other {Traduzir para # idiomas}}",
+    "errors": {
+      "insufficient_credits": "Créditos insuficientes.",
+      "provider_failed": "A tradução falhou. Seus créditos foram devolvidos, tente de novo.",
+      "provider_not_configured": "A tradução ainda não está disponível.",
+      "queue_unavailable": "O serviço está indisponível no momento, tente daqui a pouco.",
+      "no_transcript": "Transcreva o vídeo primeiro.",
+      "same_language": "Escolha um idioma diferente do vídeo.",
+      "already_running": "Já há uma tradução em andamento.",
+      "limit": "Limite diário de traduções atingido.",
+      "invalid": "Escolha de idiomas inválida.",
+      "unauthorized": "Entre novamente para continuar.",
+      "unknown": "Algo deu errado, tente de novo."
     }
   }
 }

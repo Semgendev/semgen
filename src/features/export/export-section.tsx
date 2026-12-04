@@ -29,6 +29,7 @@ export function ExportSection({
   credits,
   hasText,
   initialJob,
+  language = null,
 }: {
   projectId: string;
   // null when the video was never measured (the preview/transcription measures it)
@@ -38,6 +39,7 @@ export function ExportSection({
   credits: number;
   hasText: boolean;
   initialJob: RenderJob | null;
+  language?: string | null;
 }) {
   const t = useTranslations("export");
   const router = useRouter();
@@ -108,6 +110,7 @@ export function ExportSection({
           job={job}
           onJob={setJob}
           onPreview={setPreview}
+          language={language}
         />
       </PopoverContent>
     </Popover>

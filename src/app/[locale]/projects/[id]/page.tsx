@@ -21,12 +21,21 @@ import { getProject, getVideoUrls } from "@/features/projects/service";
 import { getCustomColors } from "@/features/preferences/queries";
 import { getLatestTranscriptionJob, getTranscript } from "@/features/transcription/queries";
 import { TranscriptionSection } from "@/features/transcription/transcription-section";
+import { getLatestTranslationJob, getTranslationTracks } from "@/features/translation/queries";
+import { TranslationBar } from "@/features/translation/translation-bar";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-async function ProjectContent({ params }: { params: Promise<{ locale: string; id: string }> }) {
+async function ProjectContent({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ lang?: string | string[] }>;
+}) {
   // Per-user page: rendered on every request, never prerendered (libraries below read the clock).
   await connection();
   const { locale, id } = await params;
+  const { lang } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("projects");
   const supabase = await createSupabaseServerClient();
@@ -34,20 +43,37 @@ async function ProjectContent({ params }: { params: Promise<{ locale: string; id
   if (!data?.claims) redirect(`/${locale}/login?next=/${locale}/projects`);
 
   // everything is asked at once: row-level security hides what is not the user's own
-  const [project, transcript, job, balance, customColors, renderJob] = await Promise.all([
-    getProject(supabase, id),
-    getTranscript(supabase, id),
-    getLatestTranscriptionJob(supabase, id),
-    getCreditBalance(supabase),
-    getCustomColors(supabase),
-    getLatestRenderJob(supabase, id),
-  ]);
+  const [project, transcript, job, balance, customColors, renderJob, translations, translationJob] =
+    await Promise.all([
+      getProject(supabase, id),
+      getTranscript(supabase, id),
+      getLatestTranscriptionJob(supabase, id),
+      getCreditBalance(supabase),
+      getCustomColors(supabase),
+      getLatestRenderJob(supabase, id),
+      getTranslationTracks(supabase, id),
+      getLatestTranslationJob(supabase, id),
+    ]);
   if (!project) notFound();
   const urls = await getVideoUrls(supabase, [project]);
   const videoUrl = urls[project.id];
 
   const title = <ProjectTitle projectId={project.id} title={project.title} />;
-  const transcription = project.source_video_key ? (
+  // ?lang=xx shows (and exports) a translated track instead of the original one.
+  const translation = translations.find((track) => track.language === lang) ?? null;
+  const words = translation?.words ?? transcript?.words ?? [];
+  const translationBar = transcript ? (
+    <TranslationBar
+      projectId={project.id}
+      sourceLanguage={transcript.language}
+      languages={translations.map((track) => track.language)}
+      current={translation?.language ?? null}
+      durationSeconds={project.duration_s}
+      balance={balance}
+      initialJob={translationJob}
+    />
+  ) : null;
+  const transcriptionSection = project.source_video_key ? (
     <TranscriptionSection
       projectId={project.id}
       title={project.title}
@@ -57,6 +83,19 @@ async function ProjectContent({ params }: { params: Promise<{ locale: string; id
       transcript={transcript}
     />
   ) : null;
+  // A translation is shown read-only for now: editing it by hand comes with T5.2.
+  const transcription = (
+    <div className="flex flex-col gap-6">
+      {translationBar}
+      {translation ? (
+        <p className="text-muted-foreground bg-card rounded-xl border p-4 text-sm">
+          {t("translationReadOnly")}
+        </p>
+      ) : (
+        transcriptionSection
+      )}
+    </div>
+  );
 
   return (
     <PlayerProvider>
@@ -65,8 +104,8 @@ async function ProjectContent({ params }: { params: Promise<{ locale: string; id
         <CaptionFontPreload selected={resolveCaptionStyle(project.caption_style).presetId} />
         {/* Remounts when the transcript arrives, so the captions start from its words. */}
         <CaptionWordsProvider
-          key={transcript?.id ?? "none"}
-          initialWords={transcript?.words ?? []}
+          key={translation?.id ?? transcript?.id ?? "none"}
+          initialWords={words}
           initialPresetId={resolveCaptionStyle(project.caption_style).presetId}
         >
           {/* Share and export are drawn in the header, on the first line of the page. */}
@@ -86,8 +125,9 @@ async function ProjectContent({ params }: { params: Promise<{ locale: string; id
                 // no subscription is sold yet (docs/DECISIONS.md D21)
                 plan="free"
                 credits={balance}
-                hasText={(transcript?.words.length ?? 0) > 0}
+                hasText={words.length > 0}
                 initialJob={renderJob}
+                language={translation?.language ?? null}
               />
             </ToolbarPortal>
           ) : null}
@@ -124,13 +164,15 @@ async function ProjectContent({ params }: { params: Promise<{ locale: string; id
 // The dynamic id must be read inside <Suspense>, otherwise the page cannot be prerendered.
 export default function ProjectPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ lang?: string | string[] }>;
 }) {
   return (
     <main className="mx-auto flex w-full max-w-[70rem] flex-1 flex-col gap-6 p-4 sm:px-6 sm:pt-3 sm:pb-4 lg:gap-3">
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <ProjectContent params={params} />
+        <ProjectContent params={params} searchParams={searchParams} />
       </Suspense>
     </main>
   );

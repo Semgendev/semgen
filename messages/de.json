@@ -201,7 +201,8 @@
       "failed": "Fehlgeschlagen"
     },
     "share": "Teilen",
-    "shareSoon": "Bald verfügbar: Schicke den Link deines Projekts an jemanden."
+    "shareSoon": "Bald verfügbar: Schicke den Link deines Projekts an jemanden.",
+    "translationReadOnly": "Du siehst eine Übersetzung: Video und Export verwenden diesen Text. Übersetzungen von Hand zu bearbeiten kommt bald."
   },
   "appearance": {
     "breadcrumb": "Einstellungen",
@@ -451,6 +452,33 @@
       "download": "Der Download konnte nicht vorbereitet werden. Versuche es erneut.",
       "insufficient": "Nicht genug Credits für diesen Export.",
       "plan": "60 fps gehören zum Business-Tarif, der bald startet."
+    }
+  },
+  "translation": {
+    "title": "Untertitelsprachen",
+    "switchLabel": "Angezeigte Sprache",
+    "original": "Original · {language}",
+    "translate": "Übersetzen",
+    "progress": "Wird übersetzt… {progress} %",
+    "pickIntro": "Wähle bis zu {max} Sprachen: Der Text behält genau denselben Rhythmus und dieselbe Position.",
+    "alreadyDone": "Bereits übersetzt: Ein neuer Durchgang ersetzt die Übersetzung",
+    "cost": "Kosten: {count, plural, one {# Credit} other {# Credits}}",
+    "pickOne": "Wähle mindestens eine Sprache",
+    "balance": "noch {count, plural, one {# Credit} other {# Credits}}",
+    "notEnoughCredits": "Du hast nicht genug Credits für diese Sprachen.",
+    "start": "{count, plural, one {In # Sprache übersetzen} other {In # Sprachen übersetzen}}",
+    "errors": {
+      "insufficient_credits": "Nicht genug Credits.",
+      "provider_failed": "Die Übersetzung ist fehlgeschlagen. Deine Credits wurden erstattet, bitte versuche es erneut.",
+      "provider_not_configured": "Übersetzung ist noch nicht verfügbar.",
+      "queue_unavailable": "Der Dienst ist kurz nicht erreichbar, versuche es gleich noch einmal.",
+      "no_transcript": "Transkribiere zuerst das Video.",
+      "same_language": "Wähle eine andere Sprache als die des Videos.",
+      "already_running": "Es läuft bereits eine Übersetzung.",
+      "limit": "Tageslimit für Übersetzungen erreicht.",
+      "invalid": "Ungültige Sprachauswahl.",
+      "unauthorized": "Melde dich erneut an, um fortzufahren.",
+      "unknown": "Etwas ist schiefgelaufen, bitte versuche es erneut."
     }
   }
 }

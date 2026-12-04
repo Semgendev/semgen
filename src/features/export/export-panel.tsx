@@ -186,6 +186,7 @@ export function ExportPanel({
   job,
   onJob,
   onPreview,
+  language = null,
 }: {
   projectId: string;
   source: { width: number; height: number };
@@ -196,6 +197,8 @@ export function ExportPanel({
   onJob: (job: RenderJob | null) => void;
   // the format being picked, shown live on the video (only while the settings are on screen)
   onPreview?: (preview: ExportPreview | null) => void;
+  // the captions language shown in the editor (null = original)
+  language?: string | null;
 }) {
   const t = useTranslations("export");
   const noticeId = useId();
@@ -206,6 +209,7 @@ export function ExportPanel({
     quality: "1080p",
     captions: "burned",
     fps: 30,
+    language: null,
   });
   const fps = options.fps;
   const [openRow, setOpenRow] = useState<Row | null>(null);
@@ -272,7 +276,7 @@ export function ExportPanel({
   function start() {
     setError(null);
     startTransition(async () => {
-      const result = await startExport(projectId, options);
+      const result = await startExport(projectId, { ...options, language });
       if (result.ok) {
         setAgain(false);
         setExpired(false);

@@ -201,7 +201,8 @@
       "failed": "Imeshindwa"
     },
     "share": "Shiriki",
-    "shareSoon": "Hivi karibuni: tuma kiungo cha mradi wako kwa mtu."
+    "shareSoon": "Hivi karibuni: tuma kiungo cha mradi wako kwa mtu.",
+    "translationReadOnly": "Unaangalia tafsiri: video na usafirishaji vinatumia maandishi haya. Kurekebisha tafsiri kwa mkono kunakuja hivi karibuni."
   },
   "appearance": {
     "breadcrumb": "Mipangilio",
@@ -451,6 +452,33 @@
       "download": "Imeshindwa kuandaa upakuaji. Jaribu tena.",
       "insufficient": "Kredit hazitoshi kwa uhamishaji huu.",
       "plan": "fps 60 ni sehemu ya mpango wa Business, unaokuja hivi karibuni."
+    }
+  },
+  "translation": {
+    "title": "Lugha za manukuu",
+    "switchLabel": "Lugha inayoonyeshwa",
+    "original": "Asili · {language}",
+    "translate": "Tafsiri",
+    "progress": "Inatafsiri… {progress}%",
+    "pickIntro": "Chagua hadi lugha {max}: maandishi yanabaki na mdundo na mahali pale pale.",
+    "alreadyDone": "Tayari imetafsiriwa: kutafsiri tena kunabadilisha tafsiri",
+    "cost": "Gharama: {count, plural, one {salio #} other {salio #}}",
+    "pickOne": "Chagua angalau lugha moja",
+    "balance": "umebakiwa na {count, plural, one {salio #} other {salio #}}",
+    "notEnoughCredits": "Huna salio la kutosha kwa lugha hizi.",
+    "start": "{count, plural, one {Tafsiri kwa lugha #} other {Tafsiri kwa lugha #}}",
+    "errors": {
+      "insufficient_credits": "Salio halitoshi.",
+      "provider_failed": "Tafsiri imeshindwa. Salio lako limerudishwa, jaribu tena.",
+      "provider_not_configured": "Tafsiri bado haipatikani.",
+      "queue_unavailable": "Huduma haipatikani kwa muda, jaribu tena baada ya muda mfupi.",
+      "no_transcript": "Kwanza nukuu video.",
+      "same_language": "Chagua lugha tofauti na ya video.",
+      "already_running": "Tafsiri tayari inaendelea.",
+      "limit": "Kikomo cha tafsiri cha leo kimefikiwa.",
+      "invalid": "Chaguo la lugha si sahihi.",
+      "unauthorized": "Ingia tena ili kuendelea.",
+      "unknown": "Hitilafu imetokea, jaribu tena."
     }
   }
 }

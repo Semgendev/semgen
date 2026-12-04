@@ -201,7 +201,8 @@
       "failed": "Başarısız"
     },
     "share": "Paylaş",
-    "shareSoon": "Çok yakında: projenin bağlantısını birine gönder."
+    "shareSoon": "Çok yakında: projenin bağlantısını birine gönder.",
+    "translationReadOnly": "Bir çeviriyi görüntülüyorsun: video ve dışa aktarma bu metni kullanır. Çeviriyi elle düzenleme yakında geliyor."
   },
   "appearance": {
     "breadcrumb": "Ayarlar",
@@ -451,6 +452,33 @@
       "download": "İndirme hazırlanamadı. Tekrar dene.",
       "insufficient": "Bu dışa aktarma için yeterli kredi yok.",
       "plan": "60 fps, yakında açılacak Business planına dahildir."
+    }
+  },
+  "translation": {
+    "title": "Altyazı dilleri",
+    "switchLabel": "Gösterilen dil",
+    "original": "Orijinal · {language}",
+    "translate": "Çevir",
+    "progress": "Çevriliyor… %{progress}",
+    "pickIntro": "En fazla {max} dil seç: metin tam olarak aynı ritmi ve konumu korur.",
+    "alreadyDone": "Zaten çevrildi: yeniden yapmak çeviriyi değiştirir",
+    "cost": "Maliyet: {count, plural, one {# kredi} other {# kredi}}",
+    "pickOne": "En az bir dil seç",
+    "balance": "{count, plural, one {# kredi} other {# kredi}} kaldı",
+    "notEnoughCredits": "Bu diller için yeterli kredin yok.",
+    "start": "{count, plural, one {# dile çevir} other {# dile çevir}}",
+    "errors": {
+      "insufficient_credits": "Yeterli kredi yok.",
+      "provider_failed": "Çeviri başarısız oldu. Kredilerin iade edildi, tekrar dene.",
+      "provider_not_configured": "Çeviri henüz kullanılamıyor.",
+      "queue_unavailable": "Hizmet kısa süreliğine kullanılamıyor, birazdan tekrar dene.",
+      "no_transcript": "Önce videoyu yazıya dök.",
+      "same_language": "Videonun dilinden farklı bir dil seç.",
+      "already_running": "Zaten devam eden bir çeviri var.",
+      "limit": "Günlük çeviri sınırına ulaşıldı.",
+      "invalid": "Geçersiz dil seçimi.",
+      "unauthorized": "Devam etmek için tekrar giriş yap.",
+      "unknown": "Bir şeyler ters gitti, tekrar dene."
     }
   }
 }

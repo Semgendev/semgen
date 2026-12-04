@@ -201,7 +201,8 @@
       "failed": "Failed"
     },
     "share": "Share",
-    "shareSoon": "Coming soon: send your project’s link to someone."
+    "shareSoon": "Coming soon: send your project’s link to someone.",
+    "translationReadOnly": "You are viewing a translation: the video and the export use this text. Editing a translation by hand is coming soon."
   },
   "appearance": {
     "breadcrumb": "Settings",
@@ -451,6 +452,33 @@
       "download": "Could not prepare the download. Try again.",
       "insufficient": "Not enough credits for this export.",
       "plan": "60 fps is part of the Business plan, opening soon."
+    }
+  },
+  "translation": {
+    "title": "Caption languages",
+    "switchLabel": "Language shown",
+    "original": "Original · {language}",
+    "translate": "Translate",
+    "progress": "Translating… {progress}%",
+    "pickIntro": "Pick up to {max} languages: the text keeps exactly the same rhythm and position.",
+    "alreadyDone": "Already translated: doing it again replaces the translation",
+    "cost": "Cost: {count, plural, one {# credit} other {# credits}}",
+    "pickOne": "Pick at least one language",
+    "balance": "{count, plural, one {# credit} other {# credits}} left",
+    "notEnoughCredits": "You don’t have enough credits for these languages.",
+    "start": "{count, plural, one {Translate into # language} other {Translate into # languages}}",
+    "errors": {
+      "insufficient_credits": "Not enough credits.",
+      "provider_failed": "The translation failed. Your credits were refunded, please try again.",
+      "provider_not_configured": "Translation is not available yet.",
+      "queue_unavailable": "The service is briefly unavailable, try again in a moment.",
+      "no_transcript": "Transcribe the video first.",
+      "same_language": "Pick a language different from the video’s.",
+      "already_running": "A translation is already running.",
+      "limit": "Daily translation limit reached.",
+      "invalid": "Invalid language choice.",
+      "unauthorized": "Sign in again to continue.",
+      "unknown": "Something went wrong, please try again."
     }
   }
 }

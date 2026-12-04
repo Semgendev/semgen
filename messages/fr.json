@@ -201,7 +201,8 @@
       "failed": "Échec"
     },
     "share": "Partager",
-    "shareSoon": "Bientôt : envoie le lien de ton projet à quelqu’un."
+    "shareSoon": "Bientôt : envoie le lien de ton projet à quelqu’un.",
+    "translationReadOnly": "Tu regardes une traduction : la vidéo et l’export utilisent ce texte. La correction à la main d’une traduction arrive bientôt."
   },
   "appearance": {
     "breadcrumb": "Paramètres",
@@ -451,6 +452,33 @@
       "download": "Impossible de préparer le téléchargement. Réessaie.",
       "insufficient": "Pas assez de crédits pour cet export.",
       "plan": "Le 60 i/s fait partie de l’offre Business, qui ouvre bientôt."
+    }
+  },
+  "translation": {
+    "title": "Langues des sous-titres",
+    "switchLabel": "Langue affichée",
+    "original": "Original · {language}",
+    "translate": "Traduire",
+    "progress": "Traduction en cours… {progress} %",
+    "pickIntro": "Choisis jusqu’à {max} langues : le texte garde exactement le même rythme et la même position.",
+    "alreadyDone": "Déjà traduit : recommencer remplace la traduction",
+    "cost": "Coût : {count, plural, one {# crédit} other {# crédits}}",
+    "pickOne": "Choisis au moins une langue",
+    "balance": "il te reste {count, plural, one {# crédit} other {# crédits}}",
+    "notEnoughCredits": "Tu n’as pas assez de crédits pour ces langues.",
+    "start": "{count, plural, one {Traduire en # langue} other {Traduire en # langues}}",
+    "errors": {
+      "insufficient_credits": "Pas assez de crédits.",
+      "provider_failed": "La traduction a échoué. Tes crédits ont été remboursés, réessaie.",
+      "provider_not_configured": "La traduction n’est pas encore disponible.",
+      "queue_unavailable": "Le service est momentanément indisponible, réessaie dans un instant.",
+      "no_transcript": "Transcris d’abord la vidéo.",
+      "same_language": "Choisis une langue différente de celle de la vidéo.",
+      "already_running": "Une traduction est déjà en cours.",
+      "limit": "Limite de traductions atteinte pour aujourd’hui.",
+      "invalid": "Choix de langues invalide.",
+      "unauthorized": "Reconnecte-toi pour continuer.",
+      "unknown": "Une erreur est survenue, réessaie."
     }
   }
 }

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { languageCodeSchema } from "../transcription/types";
+
 // relative: this file is also bundled by Remotion for the export, which does not know the "@/" alias
 import { planAllows, type PlanId } from "../billing/plans";
 
@@ -37,6 +39,8 @@ export const exportOptionsSchema = z.object({
   quality: z.enum(EXPORT_QUALITIES),
   captions: z.enum(EXPORT_CAPTIONS).default("burned"),
   fps: z.union([z.literal(30), z.literal(60)]).default(30),
+  // captions in this translated language (null = the original transcript)
+  language: languageCodeSchema.nullable().default(null),
 });
 export type ExportOptions = z.infer<typeof exportOptionsSchema>;
 

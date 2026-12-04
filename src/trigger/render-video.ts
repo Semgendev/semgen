@@ -133,7 +133,11 @@ export const renderVideo = task({
         .from("transcripts")
         .select("words")
         .eq("project_id", job.project_id)
-        .eq("is_original", true)
+        .match(
+          job.options.language
+            ? { is_original: false, language: job.options.language }
+            : { is_original: true },
+        )
         .single();
       if (transcriptError) throw new JobError("no_transcript");
       const words = z.array(transcriptWordSchema).parse(transcript.words);
