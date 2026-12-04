@@ -16,20 +16,18 @@
 
 1. Lire `docs/PROGRESS.md` (où on en est) — **ne relis pas tout le dossier `docs/`**, seulement le fichier de la fonctionnalité en cours.
 2. Annoncer en 3 lignes max : tâche en cours, prochaine étape, ce dont tu as besoin d'Ashanti.
-3. **Avant de coder** : présenter un mini-plan (fichiers touchés, ce qui va changer) et **attendre la confirmation d'Ashanti**.
+3. **Mode autonome (décision d'Ashanti, 2026-12-04)** : quand une tâche est donnée, la faire **jusqu'au bout sans demander d'autorisation** (pas de « Ashanti, autorise… »). Annoncer le plan en 2-3 lignes puis enchaîner. Si Ashanti a demandé d'éteindre l'ordinateur à la fin : tout enregistrer (mémoire, `PROGRESS.md`, commit), puis `shutdown /s /t 60`.
 4. Coder **une seule tâche à la fois** (voir `docs/ROADMAP.md`).
 5. Lancer `npm run lint && npm run typecheck && npm run test` — tout doit être vert.
 6. Mettre à jour `docs/PROGRESS.md` (tâche cochée, date, prochaine étape, problèmes ouverts).
 7. Finir par un résumé : ✅ fait / 🔜 prochaine étape / ⚠️ ce qu'Ashanti doit faire (compte à créer, clé à fournir…).
 8. **Enregistrer aussitôt** : dès qu'une information, un conseil ou une décision importante est donnée à Ashanti, l'écrire en mémoire (et dans `docs/PROGRESS.md` si c'est de l'avancement) **tout de suite**, pas à la fin. Un chat peut être supprimé à tout moment. Au début d'une session, si le contexte manque, lire la mémoire **et** les dernières captures de `capture/` avant de répondre.
 
-## 3. Toujours demander confirmation AVANT de
+## 3. Autonomie et seules limites
 
-- Installer une nouvelle dépendance ou un nouveau service externe (surtout s'il est payant).
-- Modifier le schéma de base de données (migration) — et **jamais** de migration destructive (DROP, suppression de colonne) sans double confirmation.
-- Toucher à tout ce qui concerne **l'argent** : crédits, paiements, prix, webhooks.
-- Supprimer des fichiers, faire `git push`, déployer en production.
-- Changer une décision déjà notée dans `docs/DECISIONS.md`.
+- Par défaut, **tu décides et tu agis** : dépendances (licence vérifiée, notée dans `docs/THIRD_PARTY.md`), migrations sur DEV, redéploiements (Remotion, Trigger.dev, Netlify), commits, `git push`, nettoyage de fichiers temporaires. Tu expliques ensuite ce que tu as fait.
+- Tu t'arrêtes et tu préviens Ashanti **seulement** si l'action est impossible sans lui (compte à créer, carte bancaire, clé secrète à fournir) ou si elle est **irréversible et grave** : effacer des données de la base de **production**, migration destructive (DROP, suppression de colonne) en production, dépense d'argent réel (abonnement payant, achat), changement de prix ou de crédits facturés aux clients. Dans ces cas, tu avances sur tout le reste en attendant.
+- Les décisions de `docs/DECISIONS.md` restent la référence : tu peux en proposer une meilleure, en la notant clairement.
 
 ## 4. Économie de tokens (TRÈS important)
 

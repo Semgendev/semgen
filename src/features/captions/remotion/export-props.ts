@@ -32,6 +32,8 @@ export const exportPropsSchema = z.object({
   // "none": the video alone, without its captions
   captions: z.enum(EXPORT_CAPTIONS).default("burned"),
   fps: z.union([z.literal(30), z.literal(60)]).default(EXPORT_FPS),
+  // the small SemGen logo of free exports, decided by the server from the plan
+  watermark: z.boolean().default(false),
   durationS: z
     .number()
     .positive()

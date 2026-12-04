@@ -32,6 +32,12 @@ describe("caption export", () => {
     expect(exportPropsSchema.safeParse({ ...props, durationS: 4 * 60 * 60 }).success).toBe(false);
   });
 
+  it("adds no logo unless the server asks for it", () => {
+    expect(exportPropsSchema.parse(props).watermark).toBe(false);
+    expect(exportPropsSchema.parse({ ...props, watermark: true }).watermark).toBe(true);
+    expect(exportPropsSchema.safeParse({ ...props, watermark: "yes" }).success).toBe(false);
+  });
+
   it("cuts the captions like the preview, with the chosen style", () => {
     const { style, pages } = exportCaptions(props);
     expect(style.base.font).toBe(CAPTION_PRESETS.cinema.base.font);

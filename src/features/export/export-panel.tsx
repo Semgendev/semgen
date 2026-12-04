@@ -28,6 +28,7 @@ import {
   estimateSizeMb,
   exportCost,
   exportSize,
+  exportWatermark,
   fitMatters,
   otherFormats,
   qualityState,
@@ -648,6 +649,10 @@ export function ExportPanel({
           <dt className="text-text-2">{t("cost")}</dt>
           <dd className="text-text text-end">
             {cost > 0 ? t("costCredits", { count: cost }) : t("costIncluded")}
+          </dd>
+          <dt className="text-text-2">{t("watermark")}</dt>
+          <dd className="text-text text-end">
+            {exportWatermark(plan) ? t("watermarkOn") : t("watermarkOff")}
           </dd>
           <dt className="text-text-2">{t("creditsLeft")}</dt>
           <dd className="text-text text-end font-mono tabular-nums">{credits}</dd>

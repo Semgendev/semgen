@@ -8,6 +8,7 @@ import {
   exportCost,
   exportOptionsSchema,
   exportSize,
+  exportWatermark,
 } from "@/features/export/options";
 import { chooseRenderSource } from "@/features/export/render-source";
 import { transcriptWordSchema } from "@/features/transcription/types";
@@ -190,6 +191,8 @@ export const renderVideo = task({
           fit: job.options.fit,
           captions: job.options.captions,
           fps: job.options.fps,
+          // every account is on "free" until subscriptions are sold (D21)
+          watermark: exportWatermark("free"),
           durationS: project.duration_s,
         },
         codec: "h264",

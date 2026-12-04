@@ -15,6 +15,7 @@ import {
   sameShape,
   type ExportProps,
 } from "../features/captions/remotion/export-props";
+import { Watermark } from "../features/captions/remotion/watermark";
 
 // The video rendered by the export: the project video with its captions, in the chosen format. When
 // the format differs from the video's own shape, the video is either cut to fill the frame ("crop")
@@ -51,6 +52,7 @@ function ExportVideo(props: ExportProps) {
       {props.captions === "none" ? null : (
         <CaptionLayer pages={pages} style={style} moves={moves} />
       )}
+      {props.watermark ? <Watermark width={props.width} height={props.height} /> : null}
     </AbsoluteFill>
   );
 }

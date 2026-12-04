@@ -4,14 +4,14 @@
 export const PLAN_IDS = ["free", "starter", "pro", "business"] as const;
 export type PlanId = (typeof PLAN_IDS)[number];
 
-// Export options reserved to some plans.
-export type PlanFeature = "4k" | "60fps";
+// Export options reserved to some plans. Free exports carry a small SemGen logo.
+export type PlanFeature = "4k" | "60fps" | "no-watermark";
 
 const FEATURES: Record<PlanId, readonly PlanFeature[]> = {
   free: [],
-  starter: [],
-  pro: [],
-  business: ["4k", "60fps"],
+  starter: ["no-watermark"],
+  pro: ["no-watermark"],
+  business: ["4k", "60fps", "no-watermark"],
 };
 
 export function planAllows(plan: PlanId, feature: PlanFeature): boolean {

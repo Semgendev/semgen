@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { planAllows } from "@/features/billing/plans";
 import {
   estimateSizeMb,
+  exportWatermark,
   fitMatters,
   otherFormats,
   qualityState,
@@ -96,5 +97,14 @@ describe("estimateSizeMb", () => {
 
   it("never shows zero", () => {
     expect(estimateSizeMb({ width: 16, height: 16 }, 1, 30)).toBe(0.1);
+  });
+});
+
+describe("exportWatermark", () => {
+  it("marks free exports only", () => {
+    expect(exportWatermark("free")).toBe(true);
+    expect(exportWatermark("starter")).toBe(false);
+    expect(exportWatermark("pro")).toBe(false);
+    expect(exportWatermark("business")).toBe(false);
   });
 });

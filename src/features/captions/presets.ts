@@ -1487,6 +1487,10 @@ export const MIX_BLACK = "#000000";
 // Shade of the darkened edges of the video (vignette of the neon styles).
 export const VIGNETTE_COLOR = "#000000";
 
+// Small SemGen logo of free exports (watermark.tsx): drawn on the video, so its colors are fixed.
+export const WATERMARK_TEXT_COLOR = "rgba(255, 255, 255, 0.78)";
+export const WATERMARK_SHADOW = "0 0 0.35em rgba(0, 0, 0, 0.45)";
+
 // Neutral backdrop of the animation lab when no video is loaded (video content, like the styles).
 export const LAB_BACKDROP = "linear-gradient(160deg, #23262E 0%, #101216 55%, #1B1420 100%)";
 

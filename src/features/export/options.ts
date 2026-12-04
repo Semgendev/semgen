@@ -130,6 +130,11 @@ export function qualityState(
   return planAllows(plan, "4k") ? "ok" : "locked";
 }
 
+// Free exports carry the small SemGen logo, the video alone included (or it would be a way around it).
+export function exportWatermark(plan: PlanId): boolean {
+  return !planAllows(plan, "no-watermark");
+}
+
 // Measured on 2026-10-22: 1 minute in 1080×1920 at 30 images per second ≈ 41 MB (docs/COSTS.md).
 const MB_PER_PIXEL_MINUTE = 41 / (1080 * 1920);
 

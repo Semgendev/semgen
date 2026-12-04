@@ -22,21 +22,31 @@
       "Bash(git init)",
       "Read(./capture/**)",
       "Bash(ls -lt capture*)",
-      "Bash(cd D:/Semgen-studio && ls -lt capture*)"
-    ],
-    "ask": [
-      "Bash(npm install:*)",
-      "Bash(npm i:*)",
-      "Bash(npx supabase db:*)",
-      "Bash(git push:*)",
-      "Bash(rm:*)",
-      "Bash(netlify deploy:*)"
+      "Bash(cd D:/Semgen-studio && ls -lt capture*)",
+      "Bash",
+      "Edit",
+      "Write",
+      "Read",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "NotebookEdit",
+      "mcp__claude-artifacts",
+      "mcp__claude_ai_Claude_Docs",
+      "mcp__claude-vscode",
+      "Bash(shutdown *)"
     ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
       "Bash(git push --force:*)",
-      "Bash(npx supabase db reset:*)"
-    ]
+      "Bash(npx supabase db reset:*)",
+      "Bash(git push -f:*)",
+      "Bash(rm -rf /:*)",
+      "Bash(rm -rf ~:*)",
+      "Bash(format *)"
+    ],
+    "defaultMode": "bypassPermissions"
   }
 }
