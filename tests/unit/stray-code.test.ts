@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+
+import { strayAuthCallbackPath } from "@/features/auth/stray-code";
+
+const params = (query: string) => new URLSearchParams(query);
+
+describe("strayAuthCallbackPath", () => {
+  it("ignores pages without a code", () => {
+    expect(strayAuthCallbackPath("/fr", params(""), undefined)).toBeNull();
+  });
+
+  it("leaves the real callback alone", () => {
+    expect(strayAuthCallbackPath("/fr/auth/callback", params("code=abc"), undefined)).toBeNull();
+  });
+
+  it("sends a code that landed on a page to that language's callback", () => {
+    expect(strayAuthCallbackPath("/fr", params("code=abc"), undefined)).toBe(
+      "/fr/auth/callback?code=abc&next=%2Ffr%2Fprojects",
+    );
+  });
+
+  it("uses the chosen language when the address has none (Site URL)", () => {
+    expect(strayAuthCallbackPath("/", params("code=abc"), "fr")).toBe(
+      "/fr/auth/callback?code=abc&next=%2Ffr%2Fprojects",
+    );
+  });
+
+  it("falls back to the default language for an unknown cookie", () => {
+    expect(strayAuthCallbackPath("/", params("code=abc"), "xx")).toBe(
+      "/en/auth/callback?code=abc&next=%2Fen%2Fprojects",
+    );
+  });
+});

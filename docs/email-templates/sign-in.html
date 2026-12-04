@@ -1,0 +1,23 @@
+<!--
+  SemGen sign-in email (Supabase PROD -> Authentication -> Emails -> Templates).
+  Paste the SAME body into both "Confirm signup" and "Magic Link".
+  Subject (both): Ton lien de connexion SemGen · Your SemGen sign-in link
+  Language: user_metadata.locale is saved at sign-up (features/auth/actions.ts) -> French for "fr",
+  English for every other language. printf avoids an error when locale is missing.
+  Colours are inline on purpose: email clients ignore CSS variables.
+-->
+{{ if eq (printf "%v" .Data.locale) "fr" }}
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2937">
+  <h1 style="font-size:22px;margin:0 0 16px">Connexion à SemGen</h1>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 24px">Clique sur le bouton ci-dessous pour te connecter. Pas de mot de passe à retenir.</p>
+  <p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:8px">Me connecter</a></p>
+  <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0">Ce lien expire dans 1 heure et ne marche qu’une fois. Ouvre-le dans le navigateur où tu l’as demandé.<br>Tu n’as rien demandé ? Ignore cet e-mail, ton compte reste protégé.</p>
+</div>
+{{ else }}
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2937">
+  <h1 style="font-size:22px;margin:0 0 16px">Sign in to SemGen</h1>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 24px">Click the button below to sign in. No password to remember.</p>
+  <p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:8px">Sign in</a></p>
+  <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0">This link expires in 1 hour and works once. Open it in the browser where you requested it.<br>Didn't ask for this? Ignore this email, your account stays safe.</p>
+</div>
+{{ end }}

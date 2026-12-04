@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { strayAuthCallbackPath } from "@/features/auth/stray-code";
 import { LOCALE_PATTERN, defaultLocale, locales } from "@/i18n/config";
 import { withBasePath } from "@/lib/base-path";
 import { refreshSession } from "@/lib/supabase/proxy";
@@ -12,6 +13,13 @@ const intlMiddleware = createMiddleware({ locales, defaultLocale });
 const PROTECTED_PATH = new RegExp(`^/(${LOCALE_PATTERN})/(account|projects)(/|$)`);
 
 export default async function proxy(request: NextRequest) {
+  const callbackPath = strayAuthCallbackPath(
+    request.nextUrl.pathname,
+    request.nextUrl.searchParams,
+    request.cookies.get("NEXT_LOCALE")?.value,
+  );
+  if (callbackPath) return NextResponse.redirect(new URL(withBasePath(callbackPath), request.url));
+
   const response = intlMiddleware(request);
   const { isSignedIn } = await refreshSession(request, response);
 
