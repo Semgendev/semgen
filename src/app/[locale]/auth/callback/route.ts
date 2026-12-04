@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { localeSchema, safeNextPath } from "@/features/auth/schemas";
 import { withBasePath } from "@/lib/base-path";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseCallbackClient } from "@/lib/supabase/callback";
 
 export async function GET(request: NextRequest, context: { params: Promise<{ locale: string }> }) {
   const locale = localeSchema.parse((await context.params).locale);
@@ -11,7 +11,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ loc
   let reason = code ? "unknown" : "no_code";
 
   if (code) {
-    const supabase = await createSupabaseServerClient();
+    const supabase = await createSupabaseCallbackClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       const next = safeNextPath(request.nextUrl.searchParams.get("next"), locale);

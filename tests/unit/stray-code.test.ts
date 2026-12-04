@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { strayAuthCallbackPath } from "@/features/auth/stray-code";
+import { isStaleSessionCookie } from "@/lib/supabase/callback";
 
 const params = (query: string) => new URLSearchParams(query);
 
@@ -35,5 +36,22 @@ describe("strayAuthCallbackPath", () => {
     expect(strayAuthCallbackPath("/", params("code=abc"), "xx")).toBe(
       "/en/auth/callback?code=abc&next=%2Fen%2Fprojects",
     );
+  });
+});
+
+describe("isStaleSessionCookie", () => {
+  const key = "sb-abcdefghijklmnopqrst-auth-token";
+
+  it("hides the session cookie and its chunks", () => {
+    expect(isStaleSessionCookie(key)).toBe(true);
+    expect(isStaleSessionCookie(`${key}.0`)).toBe(true);
+    expect(isStaleSessionCookie(`${key}.12`)).toBe(true);
+  });
+
+  it("keeps the PKCE verifier cookies and everything else", () => {
+    expect(isStaleSessionCookie(`${key}-code-verifier`)).toBe(false);
+    expect(isStaleSessionCookie(`${key}-flows-code-verifier`)).toBe(false);
+    expect(isStaleSessionCookie(`${key}-flow-abc123-code-verifier`)).toBe(false);
+    expect(isStaleSessionCookie("NEXT_LOCALE")).toBe(false);
   });
 });

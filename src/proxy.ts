@@ -11,6 +11,9 @@ import { refreshSession } from "@/lib/supabase/proxy";
 const intlMiddleware = createMiddleware({ locales, defaultLocale });
 
 const PROTECTED_PATH = new RegExp(`^/(${LOCALE_PATTERN})/(account|projects)(/|$)`);
+// The sign-in link callback opens the session itself: refreshing an old, expired session here
+// would delete the PKCE verifier cookie it needs (see lib/supabase/callback.ts).
+const CALLBACK_PATH = new RegExp(`^/(${LOCALE_PATTERN})/auth/callback$`);
 
 export default async function proxy(request: NextRequest) {
   const callbackPath = strayAuthCallbackPath(
@@ -21,6 +24,8 @@ export default async function proxy(request: NextRequest) {
   if (callbackPath) return NextResponse.redirect(new URL(withBasePath(callbackPath), request.url));
 
   const response = intlMiddleware(request);
+  if (CALLBACK_PATH.test(request.nextUrl.pathname)) return response;
+
   const { isSignedIn } = await refreshSession(request, response);
 
   const match = PROTECTED_PATH.exec(request.nextUrl.pathname);
