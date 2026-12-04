@@ -17,11 +17,24 @@ export function strayAuthCallbackPath(
   cookieLocale: string | undefined,
 ): string | null {
   const code = searchParams.get("code");
+  const tokenHash = searchParams.get("token_hash");
   const failed = searchParams.has("error_code");
-  if ((!code && !failed) || CALLBACK_PATH.test(pathname)) return null;
+  if ((!code && !tokenHash && !failed) || CALLBACK_PATH.test(pathname)) return null;
 
   const fromPath = LOCALE_PREFIX.exec(pathname)?.[1];
   const locale = isLocale(fromPath) ? fromPath : isLocale(cookieLocale) ? cookieLocale : defaultLocale;
+
+  // A token_hash link that landed on a page (long address with the token left in it): check it on
+  // the confirm page, which then opens that page with a short, clean address.
+  if (tokenHash) {
+    const target = fromPath && pathname !== `/${fromPath}` ? pathname : `/${locale}/projects`;
+    const params = new URLSearchParams({
+      token_hash: tokenHash,
+      type: searchParams.get("type") ?? "email",
+      next: target,
+    });
+    return `/${locale}/auth/confirm?${params.toString()}`;
+  }
 
   // An expired or already used link: show the login page with "ask for a new link".
   if (!code) return `/${locale}/login?error=link`;

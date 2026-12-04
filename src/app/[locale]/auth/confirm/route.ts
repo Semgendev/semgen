@@ -4,6 +4,7 @@ import { z } from "zod";
 import { localeSchema, safeNextPath } from "@/features/auth/schemas";
 import { withBasePath } from "@/lib/base-path";
 import { createSupabaseCallbackClient } from "@/lib/supabase/callback";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 // Sign-in link landing page (Supabase's recommended server-side flow). The email carries a
 // one-time token_hash that is checked here, so the link works in any browser or device: unlike the
@@ -29,16 +30,18 @@ export async function GET(request: NextRequest, context: { params: Promise<{ loc
     type: params.get("type"),
   });
   let reason = "no_token";
+  const next = safeNextPath(params.get("next"), locale);
 
   if (parsed.success) {
     const supabase = await createSupabaseCallbackClient();
     const { error } = await supabase.auth.verifyOtp(parsed.data);
-    if (!error) {
-      const next = safeNextPath(params.get("next"), locale);
-      return NextResponse.redirect(new URL(withBasePath(next), request.url));
-    }
+    if (!error) return NextResponse.redirect(new URL(withBasePath(next), request.url));
     reason = (error.code ?? error.name).replace(/[^a-z0-9_]/gi, "").slice(0, 40) || "unknown";
   }
+
+  // A link used twice (reload, old tab) while already signed in: just open the page.
+  const { data } = await (await createSupabaseServerClient()).auth.getUser();
+  if (data.user) return NextResponse.redirect(new URL(withBasePath(next), request.url));
 
   const loginUrl = new URL(withBasePath(`/${locale}/login`), request.url);
   loginUrl.searchParams.set("error", "link");

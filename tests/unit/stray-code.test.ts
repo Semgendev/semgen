@@ -32,6 +32,22 @@ describe("strayAuthCallbackPath", () => {
     ).toBe("/en/login?error=link");
   });
 
+  it("sends a token_hash left on a page to the confirm page, back to that page", () => {
+    expect(
+      strayAuthCallbackPath(
+        "/fr/account",
+        params("next=%2Ffr%2Faccount&token_hash=pkce_abc&type=email"),
+        undefined,
+      ),
+    ).toBe("/fr/auth/confirm?token_hash=pkce_abc&type=email&next=%2Ffr%2Faccount");
+  });
+
+  it("sends a token_hash on the home page to the projects", () => {
+    expect(strayAuthCallbackPath("/", params("token_hash=abc&type=email"), "fr")).toBe(
+      "/fr/auth/confirm?token_hash=abc&type=email&next=%2Ffr%2Fprojects",
+    );
+  });
+
   it("falls back to the default language for an unknown cookie", () => {
     expect(strayAuthCallbackPath("/", params("code=abc"), "xx")).toBe(
       "/en/auth/callback?code=abc&next=%2Fen%2Fprojects",
