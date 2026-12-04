@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { LOCALE_PATTERN, locales, type Locale } from "@/i18n/config";
 import { useRouter } from "@/i18n/routing";
+import { BASE_PATH } from "@/lib/base-path";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -36,7 +37,9 @@ export function useLanguages() {
   // rendering (usePathname) would stop Next.js from preparing the page in advance.
   const changeLanguage = (newLocale: Locale) => {
     const pathname =
-      window.location.pathname.replace(new RegExp(`^/(${LOCALE_PATTERN})(?=/|$)`), "") || "/";
+      window.location.pathname
+        .slice(BASE_PATH.length)
+        .replace(new RegExp(`^/(${LOCALE_PATTERN})(?=/|$)`), "") || "/";
     router.replace(pathname, { locale: newLocale });
   };
 

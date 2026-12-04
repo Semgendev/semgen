@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { withBasePath } from "@/lib/base-path";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 import { isDisposableEmail } from "./disposable-domains";
@@ -35,7 +36,7 @@ export async function sendMagicLink(
   const origin = (await headers()).get("origin");
   if (!origin) return { status: "error", code: "unknown" };
 
-  const callback = new URL(`/${locale}/auth/callback`, origin);
+  const callback = new URL(withBasePath(`/${locale}/auth/callback`), origin);
   callback.searchParams.set("next", safeNextPath(next, locale));
 
   const supabase = await createSupabaseServerClient();
@@ -69,7 +70,7 @@ export async function signInWithGoogle(formData: FormData) {
   const origin = (await headers()).get("origin");
   if (!origin) redirect(`/${locale}/login?error=link`);
 
-  const callback = new URL(`/${locale}/auth/callback`, origin);
+  const callback = new URL(withBasePath(`/${locale}/auth/callback`), origin);
   callback.searchParams.set("next", next);
 
   const supabase = await createSupabaseServerClient();

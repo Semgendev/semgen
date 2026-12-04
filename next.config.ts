@@ -7,7 +7,12 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   // a second build folder lets a production build run next to `npm run dev` (speed checks)
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
-  /* config options here */
+  // online the app lives at likolight.com/semgen (see netlify.toml and docs/DECISIONS.md D23)
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  experimental: {
+    // likolight.com forwards /semgen to Netlify: Server Actions must accept that origin
+    serverActions: { allowedOrigins: ["likolight.com", "www.likolight.com"] },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // caption fonts never change under the same name: cache them for a year

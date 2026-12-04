@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { LOCALE_PATTERN, defaultLocale, locales } from "@/i18n/config";
+import { withBasePath } from "@/lib/base-path";
 import { refreshSession } from "@/lib/supabase/proxy";
 
 // Picks the language: the one chosen before (NEXT_LOCALE cookie), else the device's
@@ -16,7 +17,7 @@ export default async function proxy(request: NextRequest) {
 
   const match = PROTECTED_PATH.exec(request.nextUrl.pathname);
   if (match && !isSignedIn) {
-    const loginUrl = new URL(`/${match[1]}/login`, request.url);
+    const loginUrl = new URL(withBasePath(`/${match[1]}/login`), request.url);
     loginUrl.searchParams.set("next", request.nextUrl.pathname);
     const redirect = NextResponse.redirect(loginUrl);
     for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
@@ -28,5 +29,6 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   // every page except Next internals, monitoring and files (the matcher must stay static)
-  matcher: ["/((?!api|_next|_vercel|monitoring|.*\\..*).*)"],
+  // "/" alone is listed too: under a basePath (/semgen online) the second pattern misses the bare root
+  matcher: ["/", "/((?!api|_next|_vercel|monitoring|.*\\..*).*)"],
 };

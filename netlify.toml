@@ -4,3 +4,12 @@
 [build.environment]
   NODE_VERSION = "22"
   NPM_FLAGS = "--legacy-peer-deps"
+  # the app is served at likolight.com/semgen (Cloudflare Worker "liko-site" forwards to Netlify)
+  NEXT_PUBLIC_BASE_PATH = "/semgen"
+
+# the Netlify address itself is not shown to visitors: send them to the real one
+[[redirects]]
+  from = "/"
+  to = "https://likolight.com/semgen"
+  status = 301
+  force = true

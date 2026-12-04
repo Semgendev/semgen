@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { continueRender, delayRender, getRemotionEnvironment, staticFile } from "remotion";
 
+import { withBasePath } from "@/lib/base-path";
+
 import { FONT_FACES, type FontFaceData } from "./fonts-data";
 import type { FontId } from "./style";
 
@@ -20,6 +22,15 @@ const DEVANAGARI_FAMILY = "Noto Sans Devanagari";
 export const DEVANAGARI_TEXT = /[ऀ-ॿ]/;
 let devanagariLoaded = false;
 
+// In a render (Lambda, Studio) the file comes from the Remotion bundle; in the app's player it is
+// served by Next.js, under the app's folder (/semgen online).
+function fontUrl(file: string): string {
+  const env = getRemotionEnvironment();
+  return env.isRendering || env.isStudio
+    ? staticFile(`fonts/captions/${file}`)
+    : withBasePath(`/fonts/captions/${file}`);
+}
+
 // Faces already asked for (a face = one weight of one font in one script range).
 const requestedFaces = new Set<string>();
 
@@ -28,7 +39,7 @@ function loadFace(
   awaitIt: boolean,
   handle: ReturnType<typeof delayRender>,
 ): Promise<void> {
-  const source = new FontFace(face.family, `url(${staticFile(`fonts/captions/${face.file}`)})`, {
+  const source = new FontFace(face.family, `url(${fontUrl(face.file)})`, {
     style: face.style,
     weight: face.weight,
     unicodeRange: face.unicodeRange,
@@ -135,7 +146,7 @@ export function loadPreviewFont(id: FontId): void {
     (a, b) => Math.abs(Number(a.weight) - 700) - Math.abs(Number(b.weight) - 700),
   )[0];
   if (!face) return;
-  const source = new FontFace(face.family, `url(${staticFile(`fonts/captions/${face.file}`)})`, {
+  const source = new FontFace(face.family, `url(${fontUrl(face.file)})`, {
     style: "normal",
     weight: face.weight,
     unicodeRange: face.unicodeRange,

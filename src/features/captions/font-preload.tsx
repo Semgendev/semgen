@@ -1,5 +1,7 @@
 import { preload } from "react-dom";
 
+import { withBasePath } from "@/lib/base-path";
+
 import { FONT_FACES } from "./fonts-data";
 import { CAPTION_PRESETS, PRESET_IDS, type PresetId } from "./presets";
 
@@ -36,7 +38,7 @@ export function CaptionFontPreload({ selected }: { selected?: PresetId }) {
     ...new Set([...(selected ? [selected] : []), ...PRESET_IDS.slice(0, CARDS_IN_VIEW)]),
   ];
   for (const file of filesFor(ids)) {
-    preload(`/fonts/captions/${file}`, {
+    preload(withBasePath(`/fonts/captions/${file}`), {
       as: "font",
       type: "font/woff2",
       crossOrigin: "anonymous",
