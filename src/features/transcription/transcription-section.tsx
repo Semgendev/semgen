@@ -171,9 +171,10 @@ export function TranscriptionSection({
   }
 
   const failedCode = job?.status === "failed" ? (job.error_code ?? "unknown") : null;
-  const errorCode = startError ?? failedCode;
+  // "queue_unavailable:401": known message, plus the short detail for support
+  const [errorCode, errorDetail] = (startError ?? failedCode ?? "").split(":");
   const errorMessage = errorCode
-    ? t(`errors.${KNOWN_ERRORS.has(errorCode) ? errorCode : "unknown"}`)
+    ? `${t(`errors.${KNOWN_ERRORS.has(errorCode) ? errorCode : "unknown"}`)}${errorDetail ? ` (${errorDetail})` : ""}`
     : null;
 
   return (

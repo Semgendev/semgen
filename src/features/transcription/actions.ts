@@ -181,18 +181,28 @@ export async function startTranscription(
       .trigger("create-working-copy", { projectId: parsed.data.projectId })
       .catch(() => undefined);
     return { ok: true, jobId: job };
-  } catch {
+  } catch (cause) {
     // The worker never started: release the job so the user can try again (no credits were taken).
     const admin = createSupabaseAdminClient();
     await admin
       .from("jobs")
       .update({
         status: "failed",
-        error_code: "queue_unavailable",
+        error_code: `queue_unavailable:${queueErrorDetail(cause)}`,
         finished_at: new Date().toISOString(),
       })
       .eq("id", job);
     await admin.from("projects").update({ status: "uploaded" }).eq("id", parsed.data.projectId);
     return { ok: false, code: "unknown" };
   }
+}
+
+// Short, secret-free reason the queue refused the job: HTTP status (401 = wrong key) or error name.
+function queueErrorDetail(cause: unknown): string {
+  if (typeof cause === "object" && cause !== null && "status" in cause) {
+    const status = (cause as { status: unknown }).status;
+    if (typeof status === "number") return String(status);
+  }
+  const name = cause instanceof Error ? cause.name : "error";
+  return name.replace(/[^a-z0-9_]/gi, "").slice(0, 30) || "error";
 }
