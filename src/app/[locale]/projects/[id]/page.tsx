@@ -17,6 +17,7 @@ import { PlayerProvider } from "@/features/projects/player";
 import { PreviewStatusPanel } from "@/features/projects/preview-status";
 import { ProjectTitle } from "@/features/projects/project-title";
 import { ShareButton } from "@/features/projects/share-button";
+import { isPreviewStale } from "@/features/projects/preview-stale";
 import { getProject, getVideoUrls } from "@/features/projects/service";
 import { getCustomColors } from "@/features/preferences/queries";
 import { getLatestTranscriptionJob, getTranscript } from "@/features/transcription/queries";
@@ -148,7 +149,10 @@ async function ProjectContent({
             <div className="flex flex-col gap-6">
               {title}
               {project.source_video_key && project.preview_status !== "ready" ? (
-                <PreviewStatusPanel projectId={project.id} status={project.preview_status} />
+                <PreviewStatusPanel
+                  projectId={project.id}
+                  status={isPreviewStale(project) ? "failed" : project.preview_status}
+                />
               ) : (
                 <p className="text-muted-foreground">{t("noVideo")}</p>
               )}

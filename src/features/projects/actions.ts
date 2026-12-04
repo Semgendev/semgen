@@ -6,6 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSessionUserId } from "@/lib/supabase/session";
 
 import { projectIdSchema, projectTitleSchema } from "./schemas";
+import { isPreviewStale } from "./preview-stale";
 import { deleteProjectWithFiles, renameProject, type MutationResult } from "./service";
 
 export type CreateProjectResult =
@@ -66,11 +67,14 @@ export async function requestPreview(projectId: string): Promise<RequestPreviewR
   // Ownership check through RLS: a foreign or missing project returns nothing.
   const { data: project } = await supabase
     .from("projects")
-    .select("id, preview_status")
+    .select("id, preview_status, updated_at")
     .eq("id", parsed.data)
     .maybeSingle();
   if (!project) return { ok: false, code: "unknown" };
-  if (project.preview_status === "ready" || project.preview_status === "processing") {
+  if (
+    project.preview_status === "ready" ||
+    (project.preview_status === "processing" && !isPreviewStale(project))
+  ) {
     return { ok: true };
   }
 

@@ -8,6 +8,7 @@ import { z } from "zod";
 import { runFfmpeg } from "@/features/media/ffmpeg";
 import { buildPreviewArgs, isBrowserSafe } from "@/features/media/preview";
 import { probeMedia } from "@/features/media/probe";
+import { PREVIEW_STALE_MS } from "@/features/projects/preview-stale";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const payloadSchema = z.object({ projectId: z.uuid() });
@@ -25,16 +26,30 @@ export const createVideoPreview = task({
   id: "create-video-preview",
   maxDuration: 60 * 15,
   retry: { maxAttempts: 1 },
+  // Timeout or crash: the catch below never ran, so the page would spin forever.
+  onFailure: async ({ payload }) => {
+    const parsed = payloadSchema.safeParse(payload);
+    if (!parsed.success) return;
+    await createSupabaseAdminClient()
+      .from("projects")
+      .update({ preview_status: "failed" })
+      .eq("id", parsed.data.projectId)
+      .eq("preview_status", "processing");
+  },
   run: async (payload: unknown) => {
     const { projectId } = payloadSchema.parse(payload);
     const supabase = createSupabaseAdminClient();
 
     // Atomic claim: a second trigger (double click, page reload) finds nothing to claim and stops.
+    // A "processing" left by a run that was cut off long ago can be claimed again.
+    const staleBefore = new Date(Date.now() - PREVIEW_STALE_MS).toISOString();
     const { data: claimed, error: claimError } = await supabase
       .from("projects")
       .update({ preview_status: "processing" })
       .eq("id", projectId)
-      .in("preview_status", ["pending", "failed"])
+      .or(
+        `preview_status.in.(pending,failed),and(preview_status.eq.processing,updated_at.lt.${staleBefore})`,
+      )
       .not("source_video_key", "is", null)
       .select("user_id, source_video_key");
     if (claimError) throw claimError;
