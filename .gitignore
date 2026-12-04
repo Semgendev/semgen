@@ -22,3 +22,7 @@ npm-debug.log*
 
 # Trigger.dev local build output
 .trigger/
+
+# Cloudflare (OpenNext) build output
+.open-next/
+.wrangler/
