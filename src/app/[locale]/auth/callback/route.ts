@@ -7,6 +7,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export async function GET(request: NextRequest, context: { params: Promise<{ locale: string }> }) {
   const locale = localeSchema.parse((await context.params).locale);
   const code = request.nextUrl.searchParams.get("code");
+  // A short error code (e.g. pkce_code_verifier_not_found) in the address helps diagnose failed links.
+  let reason = code ? "unknown" : "no_code";
 
   if (code) {
     const supabase = await createSupabaseServerClient();
@@ -15,7 +17,11 @@ export async function GET(request: NextRequest, context: { params: Promise<{ loc
       const next = safeNextPath(request.nextUrl.searchParams.get("next"), locale);
       return NextResponse.redirect(new URL(withBasePath(next), request.url));
     }
+    reason = (error.code ?? error.name).replace(/[^a-z0-9_]/gi, "").slice(0, 40) || "unknown";
   }
 
-  return NextResponse.redirect(new URL(withBasePath(`/${locale}/login?error=link`), request.url));
+  const loginUrl = new URL(withBasePath(`/${locale}/login`), request.url);
+  loginUrl.searchParams.set("error", "link");
+  loginUrl.searchParams.set("reason", reason);
+  return NextResponse.redirect(loginUrl);
 }
