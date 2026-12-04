@@ -1,9 +1,28 @@
+// SemGen on Cloudflare Workers (docs/DECISIONS.md D24). Secrets (SUPABASE_SECRET_KEY,
+// TRIGGER_SECRET_KEY, REMOTION_AWS_ACCESS_KEY_ID, REMOTION_AWS_SECRET_ACCESS_KEY) are set with
+// `wrangler secret put`, never here. likolight.com/semgen reaches it through liko-site (service binding).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "semgen",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "observability": { "enabled": true }
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "REMOTION_AWS_REGION": "eu-north-1",
+    "REMOTION_FUNCTION_NAME": "remotion-render-4-0-536-mem3008mb-disk4096mb-300sec",
+    "REMOTION_SERVE_URL": "https://remotionlambda-eunorth1-kcccer5x3i.s3.eu-north-1.amazonaws.com/sites/semgen-captions/index.html",
+    "WORKING_COPY_BUCKET": "semgen-working-copies"
+  }
 }
