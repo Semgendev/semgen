@@ -26,3 +26,6 @@ npm-debug.log*
 # Cloudflare (OpenNext) build output
 .open-next/
 .wrangler/
+
+# Result videos for Ashanti (local only)
+/VIDEOS-RESULTATS/
