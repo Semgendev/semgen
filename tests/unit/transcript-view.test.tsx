@@ -34,7 +34,7 @@ const transcript: Transcript = {
   ],
 };
 
-function renderView(override: Partial<Transcript> = {}) {
+function renderView(override: Partial<Transcript> = {}, language: string | null = null) {
   return render(
     <NextIntlClientProvider locale="en" messages={en}>
       <PlayerProvider>
@@ -46,6 +46,7 @@ function renderView(override: Partial<Transcript> = {}) {
             transcript={{ ...transcript, ...override }}
             title="My video"
             projectId="3f1c2a9e-5b7d-4e21-8a43-9c0d6b1e7f52"
+            language={language}
           />
         </>
       </PlayerProvider>
@@ -116,6 +117,16 @@ describe("TranscriptView", () => {
       expect.arrayContaining([expect.objectContaining({ text: "Allons" })]),
     );
     expect(screen.queryByRole("button", { name: "Save" })).not.toBeInTheDocument();
+  });
+
+  it("saves a corrected translation on its own track, not on the original", async () => {
+    renderView({ language: "en" }, "en");
+    await userEvent.click(screen.getByRole("button", { name: "Allez" }));
+    const field = screen.getByRole("textbox", { name: "Word to fix" });
+    await userEvent.clear(field);
+    await userEvent.type(field, "Let's go{Enter}");
+    expect(await screen.findByText("Saved", {}, { timeout: 3000 })).toBeInTheDocument();
+    expect(vi.mocked(saveTranscript).mock.calls[0]?.[3]).toBe("en");
   });
 
   it("shows a clear error with a Try again button when saving fails", async () => {

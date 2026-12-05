@@ -61,6 +61,8 @@ type Props = {
   balance: number;
   initialJob: TranscriptionJob | null;
   transcript: Transcript | null;
+  // set when the transcript shown is a translation (its corrections are saved on that track)
+  trackLanguage?: string | null;
 };
 
 export function TranscriptionSection({
@@ -70,6 +72,7 @@ export function TranscriptionSection({
   balance,
   initialJob,
   transcript,
+  trackLanguage = null,
 }: Props) {
   const t = useTranslations("transcription");
   const locale = useLocale();
@@ -135,7 +138,12 @@ export function TranscriptionSection({
         <h2 id="transcript-title" className="text-lg font-semibold">
           {t("title")}
         </h2>
-        <TranscriptView transcript={transcript} title={title} projectId={projectId} />
+        <TranscriptView
+          transcript={transcript}
+          title={title}
+          projectId={projectId}
+          language={trackLanguage}
+        />
       </section>
     );
   }

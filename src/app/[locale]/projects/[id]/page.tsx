@@ -74,27 +74,23 @@ async function ProjectContent({
       initialJob={translationJob}
     />
   ) : null;
+  // a translation is corrected in the same editor; its own key gives it its own undo history
   const transcriptionSection = project.source_video_key ? (
     <TranscriptionSection
+      key={translation?.id ?? "original"}
+      trackLanguage={translation?.language ?? null}
       projectId={project.id}
       title={project.title}
       durationSeconds={project.duration_s}
       balance={balance}
       initialJob={job}
-      transcript={transcript}
+      transcript={translation ?? transcript}
     />
   ) : null;
-  // A translation is shown read-only for now: editing it by hand comes with T5.2.
   const transcription = (
     <div className="flex flex-col gap-6">
       {translationBar}
-      {translation ? (
-        <p className="text-muted-foreground bg-card rounded-xl border p-4 text-sm">
-          {t("translationReadOnly")}
-        </p>
-      ) : (
-        transcriptionSection
-      )}
+      {transcriptionSection}
     </div>
   );
 

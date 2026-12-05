@@ -188,10 +188,13 @@ export function TranscriptView({
   transcript,
   title,
   projectId,
+  language = null,
 }: {
   transcript: Transcript;
   title: string;
   projectId: string;
+  // null: the original; a code: the translation being corrected
+  language?: string | null;
 }) {
   const t = useTranslations("transcription");
   const locale = useLocale();
@@ -406,7 +409,7 @@ export function TranscriptView({
   const save = useCallback(() => {
     const draft = history.present;
     startSaving(async () => {
-      const result = await saveTranscript(projectId, draft.words, draft.segments);
+      const result = await saveTranscript(projectId, draft.words, draft.segments, language);
       if (result.ok) {
         setSaved(draft);
         setIsEdited(true);
@@ -415,7 +418,7 @@ export function TranscriptView({
         setSaveState("error");
       }
     });
-  }, [history.present, projectId]);
+  }, [history.present, projectId, language]);
 
   // Automatic saving: shortly after the last change (no button). After a failure it waits for the
   // next change or the "Try again" button instead of hammering the server.
@@ -526,7 +529,7 @@ export function TranscriptView({
   // Puts the provider's original text back (asked to confirm first, corrections are lost).
   function revertToOriginal() {
     startReverting(async () => {
-      const result = await revertTranscript(projectId);
+      const result = await revertTranscript(projectId, language);
       if (result.ok) {
         const restored: TranscriptDraft = { words: result.words, segments: result.segments };
         setSaved(restored);

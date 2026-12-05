@@ -1,20 +1,18 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
-import { transcriptWordSchema } from "../transcription/types";
 import {
   JOB_COLUMNS,
+  transcriptSchema,
   transcriptionJobSchema,
+  type Transcript,
   type TranscriptionJob,
 } from "../transcription/queries";
 
-const translationSchema = z.object({
-  id: z.uuid(),
-  language: z.string(),
-  words: z.array(transcriptWordSchema),
-});
+// A translated track has the same shape as the original transcript: the same editor corrects it.
+const translationSchema = transcriptSchema;
 
-export type Translation = z.infer<typeof translationSchema>;
+export type Translation = Transcript;
 
 // The project's translated tracks (RLS: only the owner's rows come back).
 export async function getTranslationTracks(
@@ -23,7 +21,7 @@ export async function getTranslationTracks(
 ): Promise<Translation[]> {
   const { data, error } = await supabase
     .from("transcripts")
-    .select("id, language, words")
+    .select("id, language, language_confidence, provider, is_edited, words, segments")
     .eq("project_id", projectId)
     .eq("is_original", false)
     .order("language");

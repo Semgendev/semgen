@@ -16,8 +16,24 @@ import {
   type TranscriptWord,
 } from "./types";
 
+// The user's own track: the original (language null) or the translation into that language.
+function ownTrack(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  projectId: string,
+  language: string | null,
+) {
+  const query = supabase.from("transcripts").select("id").eq("project_id", projectId);
+  return (
+    language === null
+      ? query.eq("is_original", true)
+      : query.eq("is_original", false).eq("language", language)
+  ).maybeSingle();
+}
+
 const saveSchema = z.object({
   projectId: z.uuid(),
+  // null: the original transcript; a code: that translation of it
+  language: languageCodeSchema.nullable(),
   words: z.array(transcriptWordSchema).min(1).max(MAX_WORDS),
   segments: z.array(transcriptSegmentSchema).min(1).max(MAX_WORDS),
 });
@@ -30,8 +46,9 @@ export async function saveTranscript(
   projectId: string,
   words: unknown,
   segments: unknown,
+  language: string | null = null,
 ): Promise<SaveTranscriptResult> {
-  const parsed = saveSchema.safeParse({ projectId, words, segments });
+  const parsed = saveSchema.safeParse({ projectId, words, segments, language });
   if (!parsed.success || !isValidDraft(parsed.data)) return { ok: false, code: "invalid" };
 
   const supabase = await createSupabaseServerClient();
@@ -39,12 +56,11 @@ export async function saveTranscript(
   if (!userId) return { ok: false, code: "unauthorized" };
 
   // Read as the user: RLS returns the row only if it belongs to them.
-  const { data: owned, error: readError } = await supabase
-    .from("transcripts")
-    .select("id")
-    .eq("project_id", parsed.data.projectId)
-    .eq("is_original", true)
-    .maybeSingle();
+  const { data: owned, error: readError } = await ownTrack(
+    supabase,
+    parsed.data.projectId,
+    parsed.data.language,
+  );
   if (readError) return { ok: false, code: "unknown" };
   if (!owned) return { ok: false, code: "not_found" };
 
@@ -87,20 +103,23 @@ export type RevertTranscriptResult =
   | { ok: false; code: "invalid" | "unauthorized" | "not_found" | "nothing_to_revert" | "unknown" };
 
 // Puts the provider's original text back (the user's corrections are dropped, after a confirmation in the UI).
-export async function revertTranscript(projectId: string): Promise<RevertTranscriptResult> {
+export async function revertTranscript(
+  projectId: string,
+  language: string | null = null,
+): Promise<RevertTranscriptResult> {
   const parsedId = z.uuid().safeParse(projectId);
-  if (!parsedId.success) return { ok: false, code: "invalid" };
+  const parsedLanguage = languageCodeSchema.nullable().safeParse(language);
+  if (!parsedId.success || !parsedLanguage.success) return { ok: false, code: "invalid" };
 
   const supabase = await createSupabaseServerClient();
   const userId = await getSessionUserId(supabase);
   if (!userId) return { ok: false, code: "unauthorized" };
 
-  const { data: owned, error: readError } = await supabase
-    .from("transcripts")
-    .select("id")
-    .eq("project_id", parsedId.data)
-    .eq("is_original", true)
-    .maybeSingle();
+  const { data: owned, error: readError } = await ownTrack(
+    supabase,
+    parsedId.data,
+    parsedLanguage.data,
+  );
   if (readError) return { ok: false, code: "unknown" };
   if (!owned) return { ok: false, code: "not_found" };
 
