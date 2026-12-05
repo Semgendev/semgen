@@ -1,0 +1,88 @@
+{
+  "updated": "Last updated: December 5, 2026",
+  "back": "Back to SemGen",
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "SemGen Studio (\"SemGen\") is an online tool that adds animated captions to videos, translates, dubs and edits them. This page explains which data we use, why, and how you control it.",
+    "sections": [
+      {
+        "h": "Who is responsible",
+        "p": "SemGen is operated from Benin. For any question about your data: semgen.dev@gmail.com."
+      },
+      {
+        "h": "The data we use",
+        "p": "Your e-mail address (to sign you in). If you sign in with Google: your name, e-mail address and Google profile picture, nothing else. The videos you upload, their transcripts, translations and your project settings. Your credit balance and payment history (the payment itself is handled by our payment provider; we never see your card number). Technical information (errors, pages visited) to fix bugs."
+      },
+      {
+        "h": "Why",
+        "p": "Only to run SemGen: create your account, process your videos, bill you, secure and improve the service. We never sell your data and never use it for advertising."
+      },
+      {
+        "h": "Google data",
+        "p": "Information received from Google (name, e-mail, picture) is used only to create and identify your account. It is not sold, not shared for advertising and not used to train AI models. SemGen's use of this information adheres to the Google API Services User Data Policy, including the Limited Use requirements."
+      },
+      {
+        "h": "Our providers",
+        "p": "To process your videos we use specialised services that act only on our behalf: Supabase (account and database), Cloudflare (hosting and video storage), AssemblyAI (transcription), Anthropic (translation), ElevenLabs (dubbing), Amazon Web Services and Trigger.dev (video rendering), Resend (e-mails), Sentry and PostHog (errors and statistics), FedaPay (payments). Some are located outside Benin."
+      },
+      {
+        "h": "How long",
+        "p": "Your videos and projects are kept while your account exists or until you delete them. If you delete your account, your data is erased within 30 days, except what the law requires us to keep (invoices)."
+      },
+      {
+        "h": "Your rights",
+        "p": "You can ask to access, correct, export or delete your data, or remove Google access at any time (in your Google Account, \"Security\"). Write to semgen.dev@gmail.com. You can also contact Benin's personal data protection authority (APDP)."
+      },
+      {
+        "h": "Security",
+        "p": "Encrypted connections, access limited to your own data, temporary video links. No system is perfect: if a serious incident happens, we will tell you."
+      },
+      {
+        "h": "Changes",
+        "p": "If this policy changes, the date at the top will be updated, and we will e-mail you about any important change."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of use",
+    "intro": "By using SemGen you accept these terms. They are written in plain words on purpose.",
+    "sections": [
+      {
+        "h": "The service",
+        "p": "SemGen helps you caption, translate, dub and edit your videos. Some features use credits, shown before each action."
+      },
+      {
+        "h": "Your account",
+        "p": "You must be at least 13 (or the minimum age in your country). You are responsible for what happens on your account."
+      },
+      {
+        "h": "Your videos are yours",
+        "p": "You keep all rights to your videos and what you create. You only allow us to process them to provide the service."
+      },
+      {
+        "h": "What is not allowed",
+        "p": "Uploading illegal or hateful content, or content you have no rights to; imitating a real person's voice or face without their consent; trying to get around credits, security or service limits."
+      },
+      {
+        "h": "Credits and payments",
+        "p": "Purchased credits are used in SemGen and cannot be exchanged for money. If an action fails on our side, the credits used are returned."
+      },
+      {
+        "h": "Artificial intelligence",
+        "p": "Transcription, translation and dubbing are done by AI and may contain mistakes. Review before publishing."
+      },
+      {
+        "h": "Liability",
+        "p": "We do our best to keep SemGen working well, but the service is provided as is. Keep a copy of your original videos."
+      },
+      {
+        "h": "Ending your account",
+        "p": "You can stop at any time. We may suspend an account that breaks these terms."
+      },
+      {
+        "h": "Contact",
+        "p": "semgen.dev@gmail.com. These terms are governed by the laws of Benin."
+      }
+    ]
+  }
+}

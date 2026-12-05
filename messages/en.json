@@ -40,7 +40,9 @@
       "languages": "118 languages",
       "captions": "Animated captions",
       "edit": "One-click editing"
-    }
+    },
+    "privacy": "Privacy",
+    "terms": "Terms"
   },
   "account": {
     "title": "My account",

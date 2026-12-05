@@ -40,7 +40,9 @@
       "languages": "118 Sprachen",
       "captions": "Animierte Untertitel",
       "edit": "Schnitt mit 1 Klick"
-    }
+    },
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen"
   },
   "account": {
     "title": "Mein Konto",

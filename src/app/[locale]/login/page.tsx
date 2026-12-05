@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { LoginForm } from "@/features/auth/login-form";
 import { LoginShowcase } from "@/features/auth/login-showcase";
+import { Link } from "@/i18n/routing";
 import { safeNextPath } from "@/features/auth/schemas";
 
 // The display serif of the login title (OFL 1.1, self-hosted by Next). Loaded on this page only.
@@ -80,6 +81,17 @@ export default async function LoginPage({
                 <LoginContent locale={locale} searchParams={searchParams} />
               </Suspense>
             </div>
+            <p className="text-text-3 mt-8 flex gap-4 text-xs">
+              <Link
+                href="/privacy"
+                className="hover:text-text-2 underline-offset-4 hover:underline"
+              >
+                {t("privacy")}
+              </Link>
+              <Link href="/terms" className="hover:text-text-2 underline-offset-4 hover:underline">
+                {t("terms")}
+              </Link>
+            </p>
           </div>
 
           <LoginShowcase />

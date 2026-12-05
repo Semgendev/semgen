@@ -1,0 +1,88 @@
+{
+  "updated": "Dernière mise à jour : 5 décembre 2026",
+  "back": "Retour à SemGen",
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "intro": "SemGen Studio (« SemGen ») est un outil en ligne qui ajoute des sous-titres animés, traduit, double et monte des vidéos. Cette page explique quelles données nous utilisons, pourquoi, et comment tu peux les contrôler.",
+    "sections": [
+      {
+        "h": "Qui est responsable",
+        "p": "SemGen est édité depuis le Bénin. Pour toute question sur tes données : semgen.dev@gmail.com."
+      },
+      {
+        "h": "Les données que nous utilisons",
+        "p": "Ton adresse e-mail (pour te connecter). Si tu te connectes avec Google : ton nom, ton adresse e-mail et ta photo de profil Google, rien d'autre. Les vidéos que tu envoies, leur transcription, leurs traductions et les réglages de tes projets. Ton solde de crédits et l'historique de tes paiements (le paiement lui-même est traité par notre prestataire, nous ne voyons jamais ton numéro de carte). Des informations techniques (erreurs, pages visitées) pour corriger les bugs."
+      },
+      {
+        "h": "Pourquoi",
+        "p": "Uniquement pour faire fonctionner SemGen : créer ton compte, traiter tes vidéos, te facturer, sécuriser le service et l'améliorer. Nous ne vendons jamais tes données et nous ne les utilisons pas pour de la publicité."
+      },
+      {
+        "h": "Données Google",
+        "p": "Les informations reçues de Google (nom, e-mail, photo) servent seulement à créer et identifier ton compte. Elles ne sont ni vendues, ni partagées pour de la publicité, ni utilisées pour entraîner des modèles d'IA. L'usage de ces informations respecte la politique « Google API Services User Data Policy », y compris ses exigences d'usage limité (Limited Use)."
+      },
+      {
+        "h": "Nos prestataires",
+        "p": "Pour traiter tes vidéos, nous utilisons des services spécialisés qui n'agissent que pour nous : Supabase (compte et base de données), Cloudflare (hébergement et stockage des vidéos), AssemblyAI (transcription), Anthropic (traduction), ElevenLabs (doublage), Amazon Web Services et Trigger.dev (rendu vidéo), Resend (e-mails), Sentry et PostHog (erreurs et statistiques), FedaPay (paiements). Certains sont situés hors du Bénin."
+      },
+      {
+        "h": "Combien de temps",
+        "p": "Tes vidéos et projets restent tant que ton compte existe ou jusqu'à ce que tu les supprimes. Si tu supprimes ton compte, tes données sont effacées sous 30 jours, sauf ce que la loi nous oblige à garder (factures)."
+      },
+      {
+        "h": "Tes droits",
+        "p": "Tu peux demander à voir, corriger, exporter ou supprimer tes données, ou retirer l'accès Google à tout moment (dans ton compte Google, rubrique « Sécurité »). Écris-nous à semgen.dev@gmail.com. Tu peux aussi saisir l'Autorité de protection des données personnelles (APDP) du Bénin."
+      },
+      {
+        "h": "Sécurité",
+        "p": "Connexions chiffrées, accès limité à tes seules données, liens de vidéo temporaires. Aucun système n'est parfait : en cas d'incident grave, nous te préviendrons."
+      },
+      {
+        "h": "Changements",
+        "p": "Si cette politique change, la date en haut de la page sera mise à jour, et nous te préviendrons par e-mail pour tout changement important."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "intro": "En utilisant SemGen, tu acceptes ces conditions. Elles sont écrites simplement exprès.",
+    "sections": [
+      {
+        "h": "Le service",
+        "p": "SemGen t'aide à sous-titrer, traduire, doubler et monter tes vidéos. Certaines fonctions consomment des crédits, affichés avant chaque action."
+      },
+      {
+        "h": "Ton compte",
+        "p": "Tu dois avoir au moins 13 ans (ou l'âge minimum de ton pays). Tu es responsable de ce qui se passe sur ton compte."
+      },
+      {
+        "h": "Tes vidéos t'appartiennent",
+        "p": "Tu gardes tous les droits sur tes vidéos et ce que tu crées. Tu nous autorises seulement à les traiter pour te rendre le service."
+      },
+      {
+        "h": "Ce qui est interdit",
+        "p": "Envoyer des contenus illégaux, haineux ou dont tu n'as pas les droits ; imiter la voix ou le visage d'une vraie personne sans son accord ; essayer de contourner les crédits, la sécurité ou les limites du service."
+      },
+      {
+        "h": "Crédits et paiements",
+        "p": "Les crédits achetés servent dans SemGen et ne sont pas échangeables contre de l'argent. Si une action échoue de notre côté, les crédits utilisés te sont rendus."
+      },
+      {
+        "h": "Intelligence artificielle",
+        "p": "La transcription, la traduction et le doublage sont faits par IA : ils peuvent contenir des erreurs. Relis avant de publier."
+      },
+      {
+        "h": "Responsabilité",
+        "p": "Nous faisons de notre mieux pour que SemGen fonctionne bien, mais le service est fourni tel quel. Garde une copie de tes vidéos originales."
+      },
+      {
+        "h": "Fin du compte",
+        "p": "Tu peux arrêter à tout moment. Nous pouvons suspendre un compte qui enfreint ces conditions."
+      },
+      {
+        "h": "Contact",
+        "p": "semgen.dev@gmail.com. Ces conditions sont régies par le droit béninois."
+      }
+    ]
+  }
+}
