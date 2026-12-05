@@ -69,6 +69,8 @@ export async function startExport(projectId: string, options: unknown): Promise<
 const resultSchema = z.object({ bucketName: z.string().min(1), outKey: z.string().min(1) });
 
 const DOWNLOAD_LINK_SECONDS = 60 * 60;
+// renders are saved with `deleteAfter: "7-days"` (src/trigger/render-video.ts)
+const OUTPUT_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
 export type ExportDownloadResult =
   | { ok: true; url: string }
@@ -86,7 +88,7 @@ export async function getExportDownloadUrl(jobId: string): Promise<ExportDownloa
   // Read as the user: RLS returns the job only if it belongs to them.
   const { data: job, error } = await supabase
     .from("jobs")
-    .select("status, result")
+    .select("status, result, finished_at")
     .eq("id", id.data)
     .eq("type", "render")
     .maybeSingle();
@@ -104,18 +106,25 @@ export async function getExportDownloadUrl(jobId: string): Promise<ExportDownloa
     return { ok: false, code: "not_found" };
   }
 
+  // S3 removes the file after a week: no need to ask S3 (and no network call on this path, which
+  // failed on Cloudflare Workers the first time after a render)
+  const finishedAt = job.finished_at ? Date.parse(job.finished_at) : Number.NaN;
+  if (Number.isFinite(finishedAt) && Date.now() - finishedAt > OUTPUT_KEPT_MS) {
+    return { ok: false, code: "expired" };
+  }
+
   const region = process.env.REMOTION_AWS_REGION;
   if (!region) return { ok: false, code: "unknown" };
   try {
+    // signing is computed locally: no request is sent to S3 here
     const url = await presignUrl({
       region: region as AwsRegion,
       bucketName: result.data.bucketName,
       objectKey: result.data.outKey,
       expiresInSeconds: DOWNLOAD_LINK_SECONDS,
-      checkIfObjectExists: true,
+      checkIfObjectExists: false,
     });
-    // removed from S3 after a week
-    return url ? { ok: true, url } : { ok: false, code: "expired" };
+    return { ok: true, url };
   } catch (cause) {
     console.error("export download: presign failed", String(cause));
     return { ok: false, code: "unknown" };
