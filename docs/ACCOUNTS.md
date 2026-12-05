@@ -15,6 +15,7 @@
 | Cloudflare (captcha) | « Default account » | Turnstile → widget **Semgen** | captcha de la page de connexion |
 | Resend | **semgen.dev** | équipe « semgen.dev » ; domaine **mail.likolight.com** (Irlande) | e-mails de connexion (expéditeur `noreply@mail.likolight.com`) |
 | AWS | compte « Do the Thing » (semgen.dev) | région **Stockholm (eu-north-1)** | export vidéo (Remotion Lambda) + copies de travail |
+| Google Cloud (connexion Google) | compte Google **semgen.dev@gmail.com** | projet **SemGen** (ID semgen-516813), sans organisation, PAS d’essai payant | identifiant OAuth « Continuer avec Google » (secret collé dans Supabase DEV + PROD, jamais dans le code) |
 | Anthropic (Claude API) | **Perso** | « Ashanti's Individual Org » | traduction |
 | AssemblyAI, Sentry, PostHog | à confirmer | — | transcription, erreurs, statistiques |
 
