@@ -9,20 +9,17 @@ export const PRESET_IDS = [
   "cinema",
   "elegance",
   "editorial",
+  "mix",
   "vogue",
   "cover",
   "script",
-  "column",
   "kiosk",
   "dare",
   "chip",
   "shot",
   "ghost",
-  "decode",
   "balloon",
-  "bubble",
   "marker",
-  "comic",
   "signature",
   "minimal",
   "pop",
@@ -1586,53 +1583,6 @@ const SCRIPT: CaptionStyle = {
   },
 };
 
-// Column: set from the left like a magazine column, small words on their lines and the key word
-// huge in a high contrast italic serif, coral.
-const COLUMN: CaptionStyle = {
-  version: 1,
-  layout: "stack",
-  align: "left",
-  grouping: "phrase",
-  maxWordsPerPage: 5,
-  maxCharsPerLine: 16,
-  textCase: "none",
-  position: { x: 50, y: 64 },
-  maxWidthPct: 82,
-  lineGapEm: -0.18,
-  lineBox: null,
-  base: {
-    ...plain,
-    font: "inter",
-    weight: 500,
-    sizePct: 3,
-    letterSpacingEm: -0.02,
-    fill: { type: "solid", color: "#FFFFFF" },
-    shadow: softShadow,
-  },
-  emphasis: {
-    ...plain,
-    font: "dm-serif",
-    weight: 400,
-    italic: true,
-    sizePct: 10,
-    letterSpacingEm: -0.03,
-    fill: { type: "solid", color: "#FF7A6B" },
-    shadow: { color: "#00000066", blurEm: 0.12, offsetYEm: 0.03 },
-  },
-  reveal: "word",
-  upcomingOpacity: 1,
-  active: null,
-  animation: {
-    in: "fly",
-    inMs: 420,
-    staggerMs: 0,
-    out: "blur",
-    outMs: 220,
-    emphasis: { in: "whip", inMs: 440 },
-    motionBlur: true,
-  },
-};
-
 // Newsstand: a clean sans sentence, the key word in a heavy italic Bodoni, a new accent for each
 // idea (yellow, red, orange, pink), like the colour headlines of a newsstand.
 const KIOSK: CaptionStyle = {
@@ -1738,8 +1688,9 @@ const CHIP: CaptionStyle = {
   version: 1,
   layout: "line",
   grouping: "phrase",
-  maxWordsPerPage: 6,
-  maxCharsPerLine: 24,
+  // one line only (Ashanti, 2026-12-05): a short phrase in one dark chip reads best
+  maxWordsPerPage: 5,
+  maxCharsPerLine: 40,
   textCase: "none",
   position: { x: 50, y: 72 },
   maxWidthPct: 84,
@@ -1862,47 +1813,6 @@ const GHOST: CaptionStyle = {
   },
 };
 
-// Decoding: the letters arrive scrambled and fall into place one after the other, like a code being
-// cracked; the key word in cyan capitals with a soft glow.
-const DECODE: CaptionStyle = {
-  version: 1,
-  layout: "line",
-  grouping: "phrase",
-  maxWordsPerPage: 5,
-  maxCharsPerLine: 18,
-  textCase: "none",
-  position: { x: 50, y: 66 },
-  maxWidthPct: 86,
-  lineGapEm: -0.05,
-  lineBox: null,
-  base: {
-    ...plain,
-    font: "manrope",
-    weight: 600,
-    sizePct: 3.2,
-    letterSpacingEm: -0.01,
-    fill: { type: "solid", color: "#FFFFFF" },
-    shadow: softShadow,
-    decode: true,
-  },
-  emphasis: {
-    ...plain,
-    font: "sora",
-    weight: 800,
-    sizePct: 4.4,
-    letterSpacingEm: 0.02,
-    textCase: "upper",
-    fill: { type: "solid", color: "#5EE7FF" },
-    shadow: softShadow,
-    glow: { color: "#5EE7FF66", blurEm: 0.2 },
-    decode: true,
-  },
-  reveal: "word",
-  upcomingOpacity: 1,
-  active: null,
-  animation: { in: "fade", inMs: 120, staggerMs: 0, out: "blur", outMs: 200 },
-};
-
 // Balloon: small clean words, and the key word blown up like a glossy pink balloon: a candy
 // gradient, a white rim, a deep pink body behind it and a gleam crossing it.
 const BALLOON: CaptionStyle = {
@@ -1963,48 +1873,6 @@ const BALLOON: CaptionStyle = {
   },
 };
 
-// Chat bubble: the caption pops up in a white rounded bubble, like a message; dark text, the key
-// word a little bigger in red.
-const BUBBLE: CaptionStyle = {
-  version: 1,
-  layout: "line",
-  grouping: "phrase",
-  maxWordsPerPage: 6,
-  maxCharsPerLine: 20,
-  textCase: "none",
-  position: { x: 50, y: 68 },
-  maxWidthPct: 84,
-  lineGapEm: 0.22,
-  lineBox: { color: "#FFFFFF", radiusEm: 0.62, paddingXEm: 0.6, paddingYEm: 0.26 },
-  base: {
-    ...plain,
-    font: "inter",
-    weight: 700,
-    sizePct: 3.1,
-    letterSpacingEm: -0.02,
-    fill: { type: "solid", color: "#141414" },
-  },
-  emphasis: {
-    ...plain,
-    font: "inter",
-    weight: 900,
-    sizePct: 3.6,
-    letterSpacingEm: -0.03,
-    fill: { type: "solid", color: "#FF2D2D" },
-  },
-  reveal: "page",
-  upcomingOpacity: 1,
-  active: null,
-  animation: {
-    in: "pop",
-    inMs: 320,
-    staggerMs: 35,
-    out: "fade",
-    outMs: 160,
-    spring: { stiffness: 300, damping: 15, mass: 0.5 },
-  },
-};
-
 // Marker: clean white words, and a wavy yellow marker line drawn under the key word as it is said,
 // like someone underlining it by hand.
 const MARKER: CaptionStyle = {
@@ -2043,70 +1911,98 @@ const MARKER: CaptionStyle = {
   animation: { in: "rise", inMs: 240, staggerMs: 0, out: "fade", outMs: 180 },
 };
 
-// Comic: punchy capitals with a black outline, and the key word bursting out of a red comic-book
-// star, in yellow with a black block behind it ("BOOM!").
-const COMIC: CaptionStyle = {
+// Mix (Ashanti's reference, 2026-12-05): no fixed template. Each caption gets its own layout from
+// what is said (compose.ts): a plain line with the key word in blue, the key word in bold white on a
+// black band with the rest in an italic serif, or the sentence in a large italic serif with the key
+// word in blue. The key words come from the AI.
+const MIX_BLUE = "#4DA3FF";
+const MIX: CaptionStyle = {
   version: 1,
-  layout: "stack",
+  layout: "line",
   grouping: "phrase",
-  maxWordsPerPage: 4,
-  maxCharsPerLine: 14,
-  textCase: "upper",
-  position: { x: 50, y: 64 },
-  maxWidthPct: 84,
-  // room for the star above and below the key word, so it never hides the line next to it
-  lineGapEm: 0.9,
+  maxWordsPerPage: 6,
+  maxCharsPerLine: 20,
+  textCase: "none",
+  position: { x: 50, y: 66 },
+  maxWidthPct: 86,
+  lineGapEm: 0.06,
   lineBox: null,
   base: {
     ...plain,
-    font: "anton",
-    weight: 400,
-    sizePct: 3.6,
-    letterSpacingEm: 0.01,
+    font: "inter",
+    weight: 700,
+    sizePct: 3.2,
+    letterSpacingEm: -0.025,
     fill: { type: "solid", color: "#FFFFFF" },
-    stroke: { color: "#111111", widthEm: 0.07 },
+    shadow: softShadow,
   },
   emphasis: {
     ...plain,
-    font: "anton",
-    weight: 400,
-    sizePct: 7,
-    letterSpacingEm: 0.01,
-    fill: { type: "solid", color: "#FFE600" },
-    stroke: { color: "#111111", widthEm: 0.06 },
-    extrude: { color: "#111111", depthEm: 0.05 },
-    burst: { color: "#FF2D2D", edge: "#111111", spikes: 14 },
+    font: "inter",
+    weight: 700,
+    sizePct: 3.2,
+    letterSpacingEm: -0.025,
+    fill: { type: "solid", color: MIX_BLUE },
+    shadow: softShadow,
   },
   reveal: "word",
   upcomingOpacity: 1,
   active: null,
-  animation: {
-    in: "pop",
-    inMs: 260,
-    staggerMs: 0,
-    out: "fade",
-    outMs: 160,
-    emphasis: { in: "pop", inMs: 420 },
-    spring: { stiffness: 320, damping: 12, mass: 0.6 },
+  animation: { in: "blurRise", inMs: 300, staggerMs: 0, out: "blur", outMs: 200 },
+  compose: {
+    // one calm line, never cut
+    line: { layout: "line", maxCharsPerLine: 44 },
+    band: {
+      layout: "stack",
+      maxCharsPerLine: 22,
+      lineGapEm: 0.14,
+      base: {
+        font: "instrument",
+        weight: 400,
+        italic: true,
+        sizePct: 3.8,
+        letterSpacingEm: -0.01,
+      },
+      emphasis: {
+        font: "inter",
+        weight: 800,
+        sizePct: 4.6,
+        letterSpacingEm: -0.03,
+        fill: { type: "solid", color: "#FFFFFF" },
+        shadow: null,
+        box: { color: "#0B0B0B", radiusEm: 0.06, paddingXEm: 0.28, paddingYEm: 0.04 },
+      },
+      emphasisIn: { in: "mask", inMs: 380 },
+    },
+    serif: {
+      layout: "line",
+      maxCharsPerLine: 20,
+      base: {
+        font: "instrument",
+        weight: 400,
+        italic: true,
+        sizePct: 4.2,
+        letterSpacingEm: -0.015,
+      },
+      emphasis: { font: "inter", weight: 600, sizePct: 3.6 },
+      emphasisIn: { in: "rise", inMs: 320 },
+    },
   },
 };
 
 // The magazine wave, from Ashanti's validated plan (2026-12-05).
 const MAGAZINE_PRESETS = {
+  mix: MIX,
   vogue: VOGUE,
   cover: COVER,
   script: SCRIPT,
-  column: COLUMN,
   kiosk: KIOSK,
   dare: DARE,
   chip: CHIP,
   shot: SHOT,
   ghost: GHOST,
-  decode: DECODE,
   balloon: BALLOON,
-  bubble: BUBBLE,
   marker: MARKER,
-  comic: COMIC,
 } satisfies Record<string, CaptionStyle>;
 
 export const NEW_PRESETS: Record<NewPresetId, CaptionStyle> = {};
@@ -2173,20 +2069,17 @@ export const LAB_BACKDROP = "linear-gradient(160deg, #23262E 0%, #101216 55%, #1
 
 // Light that sets the mood of each style card in the gallery (its key colour, softened).
 export const CARD_LIGHTS: Record<LabPresetId, string> = {
+  mix: "#4DA3FF",
   vogue: "#FFD43B",
   cover: "#FF5A36",
   script: "#FF9F1C",
-  column: "#FF7A6B",
   kiosk: "#FF3B30",
   dare: "#FF2D2D",
   chip: "#FFD86B",
   shot: "#E8E3DA",
   ghost: "#DDE3EC",
-  decode: "#5EE7FF",
   balloon: "#FF8CC6",
-  bubble: "#FFFFFF",
   marker: "#FFD43B",
-  comic: "#FF2D2D",
   acid: "#B6FF00",
   circle: "#F03FD6",
   blend: "#F2C4CB",

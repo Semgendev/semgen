@@ -1,7 +1,8 @@
 import type { TranscriptWord } from "../transcription/types";
 
 import { bestCut, gluePunctuation } from "./breaks";
-import type { CaptionStyle } from "./style";
+import { composeKinds } from "./compose";
+import type { CaptionStyle, ComposeKind } from "./style";
 
 // Times are in milliseconds, like the transcript.
 export type CaptionWord = { text: string; start: number; end: number; emphasis: boolean };
@@ -14,6 +15,8 @@ export type CaptionPage = {
   speechEnd: number;
   firstWord: number;
   words: CaptionWord[];
+  // its own layout, in a composed style (compose.ts)
+  compose?: ComposeKind;
 };
 
 // A moment where the whole block is on screen, entry animations done: a little after its last word
@@ -157,7 +160,13 @@ export function paginate(
   words: TranscriptWord[],
   style: Pick<
     CaptionStyle,
-    "maxWordsPerPage" | "maxCharsPerLine" | "layout" | "grouping" | "keyWord" | "singleWords"
+    | "maxWordsPerPage"
+    | "maxCharsPerLine"
+    | "layout"
+    | "grouping"
+    | "keyWord"
+    | "singleWords"
+    | "compose"
   >,
   cutsFor?: string,
 ): CaptionPage[] {
@@ -217,6 +226,9 @@ export function paginate(
     starts.push(Math.max(0, lead, previous?.[previous.length - 1]?.end ?? 0));
   });
 
+  const kinds = style.compose
+    ? composeKinds(merged.map((group) => ({ firstWord: group[0]?.index ?? 0, words: group })))
+    : [];
   return merged.map((group, index) => {
     const number =
       style.keyWord === "number" ? group.findIndex((word) => /\p{N}/u.test(word.text)) : -1;
@@ -246,6 +258,7 @@ export function paginate(
         end: word.end,
         emphasis: position === emphasis,
       })),
+      ...(kinds[index] ? { compose: kinds[index] } : {}),
     };
   });
 }

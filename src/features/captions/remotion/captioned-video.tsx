@@ -1,3 +1,4 @@
+import { composedStyle } from "../compose";
 import {
   useMemo,
   useRef,
@@ -1328,7 +1329,7 @@ const ENTRY_GRACE_MS = 150;
 
 function PageBlock({
   page,
-  style,
+  style: shared,
   timeMs,
   width,
   height,
@@ -1345,6 +1346,8 @@ function PageBlock({
   moves: StyleMoves | undefined;
   editor: CaptionEditor | undefined;
 }) {
+  // a composed style gives this caption its own layout
+  const style = composedStyle(shared, page.compose);
   const lines = layoutLines(page.words, style);
   const fit = fitPage(page, lines, style, width, height);
   // left-aligned styles hang their lines from the left edge of the block

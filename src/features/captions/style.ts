@@ -240,6 +240,26 @@ export const ANIMATIONS_OUT = ["none", "fade", "sink", "blur"] as const;
 export type AnimationIn = (typeof ANIMATIONS_IN)[number];
 export type AnimationOut = (typeof ANIMATIONS_OUT)[number];
 
+// Layouts a "composed" style gives its captions one by one (compose.ts).
+export const COMPOSE_KINDS = ["line", "band", "serif"] as const;
+export type ComposeKind = (typeof COMPOSE_KINDS)[number];
+
+// What one layout of a composed style changes from the style itself.
+const composeLayoutSchema = z.object({
+  layout: z.enum(["line", "stack"]).optional(),
+  maxCharsPerLine: z.number().int().min(6).max(60).optional(),
+  lineGapEm: z.number().min(-0.8).max(1).optional(),
+  base: textLookSchema.partial().optional(),
+  emphasis: textLookSchema.partial().optional(),
+  emphasisIn: z
+    .object({
+      in: z.enum(ANIMATIONS_IN),
+      inMs: z.number().int().min(0).max(1500),
+      delayMs: z.number().int().min(0).max(1000).optional(),
+    })
+    .optional(),
+});
+
 export const captionStyleSchema = z.object({
   version: z.literal(1),
   // "line": words flow on one or two lines. "stack": the key word alone on a big line, the other
@@ -335,5 +355,7 @@ export const captionStyleSchema = z.object({
   blend: z.enum(["difference", "overlay", "screen", "soft-light"]).optional(),
   // makes every "random" detail (neon flicker...) identical in the preview and the export
   seed: z.number().int().optional(),
+  // each caption takes one of these layouts, chosen from what is said (compose.ts)
+  compose: z.partialRecord(z.enum(COMPOSE_KINDS), composeLayoutSchema).optional(),
 });
 export type CaptionStyle = z.infer<typeof captionStyleSchema>;

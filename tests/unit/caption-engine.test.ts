@@ -6,11 +6,13 @@ import {
   fillProgress,
   flickerAt,
   entranceOf,
+  layoutLines,
   letterSoftness,
   motionIn,
   seeded,
   wordMotionAt,
 } from "@/features/captions/motion";
+import { composedStyle, composeKinds } from "@/features/captions/compose";
 import { paginate } from "@/features/captions/paginate";
 import {
   closingIndex,
@@ -353,13 +355,13 @@ describe("third wave, second step", () => {
 
 describe("magazine wave", () => {
   it("every new style is valid and has a key word in another family", () => {
-    for (const id of ["vogue", "cover", "script", "column", "kiosk"] as const) {
+    for (const id of ["vogue", "cover", "script", "kiosk"] as const) {
       const style = CAPTION_PRESETS[id];
       expect(captionStyleSchema.safeParse(style).success).toBe(true);
       expect(style.emphasis.font).not.toBe(style.base.font);
       expect(style.emphasis.sizePct).toBeGreaterThanOrEqual(style.base.sizePct * 2);
     }
-    for (const id of ["dare", "chip", "shot", "ghost", "decode"] as const) {
+    for (const id of ["dare", "chip", "shot", "ghost"] as const) {
       expect(captionStyleSchema.safeParse(CAPTION_PRESETS[id]).success).toBe(true);
     }
   });
@@ -400,10 +402,91 @@ describe("magazine wave, step 4", () => {
     expect(burstPoints(1500, 14)).toBe(burstPoints(1500, 14));
   });
 
-  it("offers the marker and comic styles in the gallery", () => {
+  it("offers the marker style, and no longer the styles Ashanti removed", () => {
     expect(PRESET_IDS).toContain("marker");
-    expect(PRESET_IDS).toContain("comic");
     expect(CAPTION_PRESETS.marker.emphasis.squiggle).toBeTruthy();
-    expect(CAPTION_PRESETS.comic.emphasis.burst).toBeTruthy();
+    for (const removed of ["column", "decode", "bubble", "comic"]) {
+      expect(PRESET_IDS).not.toContain(removed);
+    }
+  });
+});
+
+describe("composed style (mix)", () => {
+  const word = (text: string, start: number, key = false) => ({
+    text,
+    start,
+    end: start + 300,
+    confidence: 1,
+    speaker: null,
+    ...(key ? { key } : {}),
+  });
+
+  it("is valid and keeps the dark chip on one line", () => {
+    expect(captionStyleSchema.safeParse(CAPTION_PRESETS.mix).success).toBe(true);
+    expect(PRESET_IDS).toContain("mix");
+    const chip = CAPTION_PRESETS.chip;
+    expect(
+      layoutLines(
+        paginate(
+          [
+            word("Regarde", 0),
+            word("bien", 350),
+            word("ce", 700),
+            word("qui", 1050),
+            word("arrive", 1400),
+          ],
+          chip,
+        )[0]!.words,
+        chip,
+      ),
+    ).toHaveLength(1);
+  });
+
+  it("gives questions the serif layout and short punches the band", () => {
+    expect(
+      composeKinds([
+        { firstWord: 0, words: [{ text: "Qui" }, { text: "a" }, { text: "raison ?" }] },
+      ]),
+    ).toEqual(["serif"]);
+    expect(composeKinds([{ firstWord: 0, words: [{ text: "Attention", key: true }] }])).toEqual([
+      "band",
+    ]);
+  });
+
+  it("never repeats a free layout twice in a row", () => {
+    const pages = Array.from({ length: 30 }, (_, index) => ({
+      firstWord: index * 5,
+      words: [{ text: "voici" }, { text: "une" }, { text: "idée", key: true }, { text: "forte" }],
+    }));
+    const kinds = composeKinds(pages);
+    kinds.slice(1).forEach((kind, index) => expect(kind).not.toBe(kinds[index]));
+    expect(new Set(kinds).size).toBe(3);
+  });
+
+  it("changes the look of each caption and is the same every time", () => {
+    const words = [
+      word("Bonjour", 0),
+      word("tout", 350),
+      word("le", 700),
+      word("monde.", 1050),
+      word("Voici", 2600),
+      word("un", 2950),
+      word("test", 3300, true),
+      word("important.", 3650),
+      word("Tu", 5200),
+      word("vois", 5550),
+      word("la", 5900),
+      word("différence ?", 6250, true),
+    ];
+    const pages = paginate(words, CAPTION_PRESETS.mix);
+    expect(pages.every((page) => page.compose)).toBe(true);
+    expect(pages.at(-1)?.compose).toBe("serif");
+    expect(paginate(words, CAPTION_PRESETS.mix).map((page) => page.compose)).toEqual(
+      pages.map((page) => page.compose),
+    );
+    const band = composedStyle(CAPTION_PRESETS.mix, "band");
+    expect(band.layout).toBe("stack");
+    expect(band.emphasis.box).toBeTruthy();
+    expect(composedStyle(CAPTION_PRESETS.chip, "band")).toBe(CAPTION_PRESETS.chip);
   });
 });
