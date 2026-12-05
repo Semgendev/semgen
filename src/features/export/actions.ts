@@ -90,10 +90,19 @@ export async function getExportDownloadUrl(jobId: string): Promise<ExportDownloa
     .eq("id", id.data)
     .eq("type", "render")
     .maybeSingle();
-  if (error) return { ok: false, code: "unknown" };
-  if (!job || job.status !== "succeeded") return { ok: false, code: "not_found" };
+  if (error) {
+    console.error("export download: job read failed", error.message);
+    return { ok: false, code: "unknown" };
+  }
+  if (!job || job.status !== "succeeded") {
+    console.error("export download: job not ready", job?.status ?? "missing");
+    return { ok: false, code: "not_found" };
+  }
   const result = resultSchema.safeParse(job.result);
-  if (!result.success) return { ok: false, code: "not_found" };
+  if (!result.success) {
+    console.error("export download: no output in job result");
+    return { ok: false, code: "not_found" };
+  }
 
   const region = process.env.REMOTION_AWS_REGION;
   if (!region) return { ok: false, code: "unknown" };
@@ -107,7 +116,8 @@ export async function getExportDownloadUrl(jobId: string): Promise<ExportDownloa
     });
     // removed from S3 after a week
     return url ? { ok: true, url } : { ok: false, code: "expired" };
-  } catch {
+  } catch (cause) {
+    console.error("export download: presign failed", String(cause));
     return { ok: false, code: "unknown" };
   }
 }
