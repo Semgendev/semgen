@@ -3,6 +3,7 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
+const onCloudflare = process.env.SEMGEN_TARGET === "cloudflare";
 
 const nextConfig: NextConfig = {
   // a second build folder lets a production build run next to `npm run dev` (speed checks)
@@ -13,8 +14,10 @@ const nextConfig: NextConfig = {
     // likolight.com forwards /semgen to Netlify: Server Actions must accept that origin
     serverActions: { allowedOrigins: ["likolight.com", "www.likolight.com"] },
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components hang on Cloudflare Workers for now (OpenNext warns it is not fully supported):
+  // off for the Cloudflare build (docs/DECISIONS.md D24), on elsewhere.
+  cacheComponents: !onCloudflare,
+  partialPrefetching: !onCloudflare,
   // caption fonts never change under the same name: cache them for a year
   async headers() {
     return [
