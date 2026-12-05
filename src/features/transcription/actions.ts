@@ -200,9 +200,7 @@ export async function startTranscription(
       .trigger("create-working-copy", { projectId: parsed.data.projectId })
       .catch(() => undefined);
     // Where the person is, for the formats of another shape (auto-reframe); best effort too.
-    await tasks
-      .trigger("track-faces", { projectId: parsed.data.projectId })
-      .catch(() => undefined);
+    await tasks.trigger("track-faces", { projectId: parsed.data.projectId }).catch(() => undefined);
     return { ok: true, jobId: job };
   } catch (cause) {
     // The worker never started: release the job so the user can try again (no credits were taken).
@@ -228,4 +226,72 @@ function queueErrorDetail(cause: unknown): string {
   }
   const name = cause instanceof Error ? cause.name : "error";
   return name.replace(/[^a-z0-9_]/gi, "").slice(0, 30) || "error";
+}
+
+const keyWordsInputSchema = z.object({
+  projectId: z.uuid(),
+  language: languageCodeSchema.nullable(),
+});
+
+// Asks the AI for the key words of a track that has none yet (older transcripts, or a first try
+// that failed). Free; the same version of a track is only sent once in 10 minutes, whatever the
+// number of clicks or open tabs.
+export async function startKeyWords(
+  projectId: string,
+  language: string | null,
+): Promise<{ ok: boolean }> {
+  const parsed = keyWordsInputSchema.safeParse({ projectId, language });
+  if (!parsed.success) return { ok: false };
+  const supabase = await createSupabaseServerClient();
+  const userId = await getSessionUserId(supabase);
+  if (!userId) return { ok: false };
+
+  // RLS: only the user's own track is found
+  const { data, error } = await supabase
+    .from("transcripts")
+    .select("id, updated_at")
+    .eq("project_id", parsed.data.projectId)
+    .match(
+      parsed.data.language === null
+        ? { is_original: true }
+        : { is_original: false, language: parsed.data.language },
+    )
+    .maybeSingle();
+  if (error || !data) return { ok: false };
+
+  try {
+    await tasks.trigger(
+      "pick-key-words",
+      { transcriptId: data.id },
+      { idempotencyKey: `key-words-${data.id}-${data.updated_at}`, idempotencyKeyTTL: "10m" },
+    );
+    return { ok: true };
+  } catch {
+    return { ok: false };
+  }
+}
+
+// The key words of a track once the AI has marked them (indices in the words), or null while it
+// has not. `count` = number of words, so the page only applies them to the same text.
+export async function getKeyWords(
+  projectId: string,
+  language: string | null,
+): Promise<{ keys: number[]; count: number } | null> {
+  const parsed = keyWordsInputSchema.safeParse({ projectId, language });
+  if (!parsed.success) return null;
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await ownTrack(supabase, parsed.data.projectId, parsed.data.language);
+  if (error || !data) return null;
+  const { data: row } = await supabase
+    .from("transcripts")
+    .select("words")
+    .eq("id", data.id)
+    .maybeSingle();
+  const words = z.array(transcriptWordSchema).safeParse(row?.words);
+  if (!words.success || !words.data.some((word) => word.key !== undefined)) return null;
+  const keys: number[] = [];
+  words.data.forEach((word, index) => {
+    if (word.key) keys.push(index);
+  });
+  return { keys, count: words.data.length };
 }

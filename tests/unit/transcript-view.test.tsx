@@ -15,6 +15,8 @@ vi.mock("@/features/transcription/actions", () => ({
   saveTranscript: vi.fn().mockResolvedValue({ ok: true }),
   revertTranscript: vi.fn(),
   startTranscription: vi.fn(),
+  startKeyWords: vi.fn().mockResolvedValue({ ok: false }),
+  getKeyWords: vi.fn().mockResolvedValue(null),
 }));
 
 const transcript: Transcript = {

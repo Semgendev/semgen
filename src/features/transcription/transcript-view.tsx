@@ -54,10 +54,12 @@ import {
   useSplitBlocks,
   useTranscriptVisible,
 } from "../captions/caption-words";
+import { applyKeyWords } from "../captions/key-words";
 import { blockShownAtMs, paginate } from "../captions/paginate";
 import { CAPTION_PRESETS } from "../captions/presets";
 import { usePlayerControls, usePlayerTime } from "../projects/player";
 import { revertTranscript, saveTranscript } from "./actions";
+import { useKeyWords } from "./use-key-words";
 import {
   breakBefore,
   captionLines,
@@ -254,6 +256,20 @@ export function TranscriptView({
     return () => movesBridge.onChange(null);
   }, [movesBridge]);
   const container = useRef<HTMLDivElement>(null);
+
+  // The key words chosen by AI arrive after the page has opened: they are taken only while nothing
+  // was corrected, so the video shows what the export will (the server keeps them only then too).
+  const applyKeys = useCallback(
+    (keys: number[], count: number) => {
+      if (history.past.length > 0 || history.present !== saved) return;
+      if (saved.words.length !== count) return;
+      const marked = { ...saved, words: applyKeyWords(saved.words, keys) };
+      setSaved(marked);
+      setHistory({ past: [], present: marked, future: [] });
+    },
+    [history, saved],
+  );
+  useKeyWords(projectId, language, transcript.words, applyKeys);
 
   const { words } = history.present;
   // Every correction shows up at once in the captions on the video.

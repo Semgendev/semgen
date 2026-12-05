@@ -1,4 +1,4 @@
-import { logger, task } from "@trigger.dev/sdk";
+import { logger, task, tasks } from "@trigger.dev/sdk";
 import { z } from "zod";
 
 import { transcriptSegmentSchema } from "@/features/transcription/types";
@@ -156,18 +156,28 @@ export const translateProject = task({
           .eq("language", language)
           .eq("is_original", false);
         if (deleteError) throw deleteError;
-        const { error: upsertError } = await supabase.from("transcripts").insert({
-          project_id: job.project_id,
-          user_id: job.user_id,
-          job_id: jobId,
-          language,
-          is_original: false,
-          provider: "claude",
-          text: track.text,
-          words: track.words,
-          segments: track.segments,
-        });
+        const { data: inserted, error: upsertError } = await supabase
+          .from("transcripts")
+          .insert({
+            project_id: job.project_id,
+            user_id: job.user_id,
+            job_id: jobId,
+            language,
+            is_original: false,
+            provider: "claude",
+            text: track.text,
+            words: track.words,
+            segments: track.segments,
+          })
+          .select("id")
+          .single();
         if (upsertError) throw upsertError;
+        // key words of the translation, in its own language; best effort
+        await tasks
+          .trigger("pick-key-words", { transcriptId: inserted.id })
+          .catch((cause: unknown) =>
+            logger.warn("Key words not started", { cause: String(cause) }),
+          );
         done.push(language);
       }
 

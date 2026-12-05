@@ -58,8 +58,9 @@ function isStopWord(text: string): boolean {
   return clean.length === 0 || STOP_WORDS.has(clean);
 }
 
-// The key word of a caption: the longest meaningful word, with a bonus for numbers and exclamations.
-export function pickEmphasis(words: Pick<CaptionWord, "text">[]): number {
+// The key word of a caption: a word chosen by the AI (key-words.ts) when there is one, otherwise the
+// longest meaningful word, with a bonus for numbers and exclamations.
+export function pickEmphasis(words: (Pick<CaptionWord, "text"> & { key?: boolean })[]): number {
   let best = -1;
   let bestScore = -Infinity;
   words.forEach((word, index) => {
@@ -69,6 +70,7 @@ export function pickEmphasis(words: Pick<CaptionWord, "text">[]): number {
     if (isStopWord(word.text)) score -= 100;
     if (/\p{N}/u.test(clean)) score += 4;
     if (/!$/.test(word.text)) score += 3;
+    if (word.key) score += 50;
     // ties: the later word wins (the end of a phrase usually carries the meaning)
     if (score >= bestScore) {
       bestScore = score;

@@ -16,6 +16,9 @@ export const transcriptWordSchema = z.object({
     .record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.enum(["break", "join"]))
     .refine((cuts) => Object.keys(cuts).length <= 50)
     .optional(),
+  // Key word chosen by AI (src/features/captions/key-words.ts): the word a viewer must not miss.
+  // Absent on every word = not read by the AI yet.
+  key: z.boolean().optional(),
 });
 
 export type TranscriptWord = z.infer<typeof transcriptWordSchema>;

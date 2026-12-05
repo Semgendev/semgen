@@ -1,4 +1,4 @@
-import { logger, task, wait } from "@trigger.dev/sdk";
+import { logger, task, tasks, wait } from "@trigger.dev/sdk";
 import { z } from "zod";
 
 import { probeMedia } from "@/features/media/probe";
@@ -159,19 +159,27 @@ export const transcribeProject = task({
         .delete()
         .eq("project_id", job.project_id)
         .eq("is_original", true);
-      const { error: insertError } = await supabase.from("transcripts").insert({
-        project_id: job.project_id,
-        user_id: job.user_id,
-        job_id: jobId,
-        language: result.language,
-        language_confidence: result.languageConfidence,
-        is_original: true,
-        provider: result.provider,
-        text: result.text,
-        words: result.words,
-        segments: buildSegments(result.words),
-      });
+      const { data: inserted, error: insertError } = await supabase
+        .from("transcripts")
+        .insert({
+          project_id: job.project_id,
+          user_id: job.user_id,
+          job_id: jobId,
+          language: result.language,
+          language_confidence: result.languageConfidence,
+          is_original: true,
+          provider: result.provider,
+          text: result.text,
+          words: result.words,
+          segments: buildSegments(result.words),
+        })
+        .select("id")
+        .single();
       if (insertError) throw insertError;
+      // The key words of each caption, chosen by AI; best effort (the old rules work without it).
+      await tasks
+        .trigger("pick-key-words", { transcriptId: inserted.id })
+        .catch((cause: unknown) => logger.warn("Key words not started", { cause: String(cause) }));
 
       await supabase
         .from("projects")
