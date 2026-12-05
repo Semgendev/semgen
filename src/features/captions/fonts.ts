@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { continueRender, delayRender, getRemotionEnvironment, staticFile } from "remotion";
 
-import { withBasePath } from "@/lib/base-path";
+import { withBasePath } from "../../lib/base-path";
 
 import { FONT_FACES, type FontFaceData } from "./fonts-data";
 import type { FontId } from "./style";

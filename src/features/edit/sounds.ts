@@ -1,6 +1,6 @@
 import { getRemotionEnvironment, staticFile } from "remotion";
 
-import { withBasePath } from "@/lib/base-path";
+import { withBasePath } from "../../lib/base-path";
 
 import type { SoundId } from "./motion-plan";
 import { SFX_MANIFEST } from "./sfx-manifest";
