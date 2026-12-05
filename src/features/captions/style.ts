@@ -25,10 +25,13 @@ export const FONT_IDS = [
   "newsreader",
   "bodoni",
   "great-vibes",
+  "arimo",
 ] as const;
 export type FontId = (typeof FONT_IDS)[number];
 
-const colorSchema = z.string().regex(/^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, "6 or 8 digit hex");
+export const colorSchema = z
+  .string()
+  .regex(/^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, "6 or 8 digit hex");
 
 const fillSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("solid"), color: colorSchema }),
@@ -357,5 +360,15 @@ export const captionStyleSchema = z.object({
   seed: z.number().int().optional(),
   // each caption takes one of these layouts, chosen from what is said (compose.ts)
   compose: z.partialRecord(z.enum(COMPOSE_KINDS), composeLayoutSchema).optional(),
+  // a composed style laid out row by row (compose.ts composeRows): each row of a caption has its own
+  // treatment. Serif rows take the text look, bold rows and the band the key word look (so the
+  // user's two colours still apply), with these changes.
+  rows: z
+    .object({
+      band: textLookSchema.partial(),
+      serif: textLookSchema.partial(),
+      bold: textLookSchema.partial(),
+    })
+    .optional(),
 });
 export type CaptionStyle = z.infer<typeof captionStyleSchema>;

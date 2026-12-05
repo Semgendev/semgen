@@ -400,7 +400,15 @@
     "tabEdit": "Schnitt",
     "drawerOpen": "Bereich öffnen",
     "drawerClose": "Bereich einklappen",
-    "tabsLabel": "Werkzeuge des Editors"
+    "tabsLabel": "Werkzeuge des Editors",
+    "wordColor": {
+      "title": "Farbe von „{word}“",
+      "hint": "Tippe zweimal auf ein Wort im Video, um seine Farbe zu ändern.",
+      "custom": "Andere Farbe",
+      "reset": "Stilfarbe",
+      "done": "Fertig",
+      "swatch": "Farbe {color}"
+    }
   },
   "export": {
     "button": "Exportieren",

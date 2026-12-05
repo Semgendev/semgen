@@ -400,7 +400,15 @@
     "tabEdit": "एडिट",
     "drawerOpen": "पैनल खोलें",
     "drawerClose": "पैनल छोटा करें",
-    "tabsLabel": "एडिटर के टूल"
+    "tabsLabel": "एडिटर के टूल",
+    "wordColor": {
+      "title": "“{word}” का रंग",
+      "hint": "रंग बदलने के लिए वीडियो पर किसी शब्द को दो बार टैप करें।",
+      "custom": "दूसरा रंग",
+      "reset": "स्टाइल का रंग",
+      "done": "हो गया",
+      "swatch": "रंग {color}"
+    }
   },
   "export": {
     "button": "एक्सपोर्ट",

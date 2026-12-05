@@ -54,7 +54,9 @@ import {
   setApart,
   setHidden,
   setSplit,
+  setWordColor,
   shiftElement,
+  wordColorOf,
   withStyleMoves,
   type CaptionMoves,
   type PartId,
@@ -62,6 +64,7 @@ import {
   type MoveTarget,
   type StyleMoves,
 } from "./moves";
+import { WordColorPanel } from "./word-color-panel";
 import type { SplitBlocks } from "./caption-words";
 import { paginate } from "./paginate";
 import type { CaptionEditor } from "./remotion/captioned-video";
@@ -131,6 +134,8 @@ export function CaptionStudio({
   const movesRef = useRef(moves);
   // the text touched on the video, and whether its moves go to every block
   const [picked, setPicked] = useState<{ key: string; element: ElementId } | null>(null);
+  // the word tapped twice on the video, whose colour is being chosen (its start, in ms)
+  const [colorWord, setColorWord] = useState<number | null>(null);
   // "this block only" is chosen by default, each time another text is picked
   const [scope, setScope] = useState<{ id: string; all: boolean }>({ id: "", all: false });
   const pickedId = picked ? `${picked.key}|${picked.element}` : "";
@@ -144,9 +149,10 @@ export function CaptionStudio({
   const studio = useRef<HTMLDivElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pickedBefore, setPickedBefore] = useState(false);
-  if ((picked !== null) !== pickedBefore) {
-    setPickedBefore(picked !== null);
-    if (picked !== null) setDrawerOpen(true);
+  const panelOpen = picked !== null || colorWord !== null;
+  if (panelOpen !== pickedBefore) {
+    setPickedBefore(panelOpen);
+    if (panelOpen) setDrawerOpen(true);
   }
   // On a phone, everything on the screen but the video picture (header, title, timeline, buttons):
   // the picture takes what is left above the drawer.
@@ -378,10 +384,26 @@ export function CaptionStudio({
 
   // The captions of the video (computed again only when the text, the cuts or the way the style
   // cuts change: never for a colour or a move).
-  const { layout, grouping, maxWordsPerPage, maxCharsPerLine } = current;
+  const { layout, grouping, maxWordsPerPage, maxCharsPerLine, keyWord, singleWords, compose } =
+    current;
   const pages = useMemo(
-    () => paginate(words, { layout, grouping, maxWordsPerPage, maxCharsPerLine }, preset),
-    [words, layout, grouping, maxWordsPerPage, maxCharsPerLine, preset],
+    () =>
+      paginate(
+        words,
+        { layout, grouping, maxWordsPerPage, maxCharsPerLine, keyWord, singleWords, compose },
+        preset,
+      ),
+    [
+      words,
+      layout,
+      grouping,
+      maxWordsPerPage,
+      maxCharsPerLine,
+      keyWord,
+      singleWords,
+      compose,
+      preset,
+    ],
   );
   const styleMoves = moves[preset];
 
@@ -609,6 +631,11 @@ export function CaptionStudio({
         dragBase.current = null;
         setPicked(null);
       },
+      onWordColor: (start) => {
+        dragBase.current = null;
+        setPicked(null);
+        setColorWord(start);
+      },
       onCross: (key, element) => {
         const latest = latestMoves.current;
         if (element === "text" || element === "emphasis") latest.removePart(key, element);
@@ -713,6 +740,24 @@ export function CaptionStudio({
       />
     ) : null;
 
+  // The colour of the word tapped twice (it takes the place of the move window).
+  const colorWordText =
+    colorWord === null
+      ? null
+      : (pages.flatMap((page) => page.words).find((word) => word.start === colorWord)?.text ??
+        null);
+  const panelContent =
+    colorWord !== null && colorWordText !== null ? (
+      <WordColorPanel
+        word={colorWordText}
+        color={wordColorOf(styleMoves, colorWord)}
+        onColor={(color) => updateMoves(setWordColor(freshMoves() ?? {}, colorWord, color), 0)}
+        onDone={() => setColorWord(null)}
+      />
+    ) : (
+      moveContent
+    );
+
   // no text yet: the video shows no caption, say why and where to start
   const needsText = words.length === 0 && transcriptionSlot !== null;
 
@@ -753,15 +798,15 @@ export function CaptionStudio({
         >
           {/* A text touched on the video: its controls take the place of the panel (on a phone, a
               sheet at the bottom of the screen, so the video stays in view above it). */}
-          {moveContent && !moveSlot ? (
+          {panelContent && !moveSlot ? (
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 lg:p-4">
-              {moveContent}
+              {panelContent}
             </div>
           ) : null}
-          {moveContent && moveSlot
+          {panelContent && moveSlot
             ? createPortal(
                 <div className="bg-surface border-border pointer-events-auto w-80 shrink-0 overflow-y-auto overscroll-contain rounded-xl border p-3 shadow-lg">
-                  {moveContent}
+                  {panelContent}
                 </div>,
                 moveSlot,
               )
@@ -776,7 +821,7 @@ export function CaptionStudio({
               {transcriptionSlot}
             </div>
           ) : null}
-          {tab === "edit" && !picked ? (
+          {tab === "edit" && !panelOpen ? (
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
               <EditPanel
                 plan={editPlan}
@@ -787,7 +832,7 @@ export function CaptionStudio({
               />
             </div>
           ) : null}
-          {(tab === "transcription" && transcriptionSlot) || tab === "edit" || picked ? null : (
+          {(tab === "transcription" && transcriptionSlot) || tab === "edit" || panelOpen ? null : (
             <>
               <StylePanel
                 text={{
@@ -835,7 +880,7 @@ export function CaptionStudio({
       <div
         ref={videoCard}
         data-moving={picked ? "true" : undefined}
-        className="bg-surface border-border order-1 flex scroll-mt-28 flex-col items-center justify-center gap-2 rounded-2xl border p-3 max-lg:gap-0.5 max-lg:border-0 max-lg:bg-transparent max-lg:p-0 [--player-room:13.1rem] max-lg:[--player-room:calc(var(--sheet-h,5.5rem)+var(--video-top,16rem))] lg:sticky lg:top-[4.75rem] lg:order-2 lg:h-[calc(100dvh-var(--studio-offset))]"
+        className="bg-surface border-border order-1 flex scroll-mt-28 flex-col items-center justify-center gap-2 rounded-2xl border p-3 [--player-room:13.1rem] max-lg:gap-0.5 max-lg:border-0 max-lg:bg-transparent max-lg:p-0 max-lg:[--player-room:calc(var(--sheet-h,5.5rem)+var(--video-top,16rem))] lg:sticky lg:top-[4.75rem] lg:order-2 lg:h-[calc(100dvh-var(--studio-offset))]"
       >
         {/* on a phone the name takes room above the video: it is shown on a computer only */}
         <div className="w-full shrink-0 max-lg:hidden">{titleSlot}</div>

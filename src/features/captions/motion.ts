@@ -534,7 +534,11 @@ function greekUpper(text: string): string {
     }
     const lower = char.toLowerCase();
     out += char.toUpperCase();
-    if (accentedDiphthongStart && (lower === "ι" || lower === "υ") && chars[index + 1] !== DIALYTIKA) {
+    if (
+      accentedDiphthongStart &&
+      (lower === "ι" || lower === "υ") &&
+      chars[index + 1] !== DIALYTIKA
+    ) {
       out += DIALYTIKA;
     }
     accentedDiphthongStart = false;

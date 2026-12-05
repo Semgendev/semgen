@@ -400,7 +400,15 @@
     "tabEdit": "Kurgu",
     "drawerOpen": "Paneli aç",
     "drawerClose": "Paneli küçült",
-    "tabsLabel": "Düzenleyici araçları"
+    "tabsLabel": "Düzenleyici araçları",
+    "wordColor": {
+      "title": "“{word}” rengi",
+      "hint": "Rengini değiştirmek için videodaki bir kelimeye iki kez dokun.",
+      "custom": "Başka renk",
+      "reset": "Stil rengi",
+      "done": "Tamam",
+      "swatch": "Renk {color}"
+    }
   },
   "export": {
     "button": "Dışa aktar",

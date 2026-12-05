@@ -32,6 +32,8 @@ const FONTS = [
   ["figtree", "Figtree", { normal: ["700", "900"], italic: ["300", "400", "800", "900"] }],
   ["newsreader", "Newsreader", { normal: ["400", "500"], italic: ["400"] }],
   ["great-vibes", "GreatVibes", { normal: ["400"] }],
+  // Arial-like grotesque (Apache-2.0): the bold of newsroom titles (composed style)
+  ["arimo", "Arimo", { normal: ["700"] }],
   ["bodoni", "BodoniModa", { normal: ["400", "700"], italic: ["500", "700", "900"] }],
   // Arabic letters of every style (variable font: one file for all the weights)
   ["cairo", "Cairo", { normal: ["500", "600", "700", "800", "900"] }, ["arabic"]],

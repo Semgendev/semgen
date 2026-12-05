@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { PRESET_IDS } from "./presets";
+import { colorSchema } from "./style";
 
 // Texts moved by hand on the video. A caption (block) is made of elements: its lines ("line-0" is the
 // top one, the key word's own line excluded) and its key word ("emphasis"). Each element can be
@@ -58,8 +59,16 @@ const blockMovesSchema = z.object({
 });
 export type BlockMoves = z.infer<typeof blockMovesSchema>;
 
+// A word given its own colour (double tap on the word on the video), key = its start in ms.
+const wordLookSchema = z.object({ color: colorSchema });
+export type WordLook = z.infer<typeof wordLookSchema>;
+
 export const styleMovesSchema = z.object({
   all: elementMovesSchema.optional(),
+  words: z
+    .record(z.string().regex(/^\d{1,9}$/), wordLookSchema)
+    .refine((words) => Object.keys(words).length <= MAX_BLOCKS)
+    .optional(),
   // key = start of the block's first word, in ms (stays the same when words are corrected)
   blocks: z
     .record(z.string().regex(/^\d{1,9}$/), blockMovesSchema)
@@ -295,7 +304,7 @@ export function hasSharedMoves(moves: StyleMoves | undefined): boolean {
 }
 
 export function hasMoves(moves: StyleMoves | undefined): boolean {
-  return Boolean(moves && (moves.all || moves.blocks));
+  return Boolean(moves && (moves.all || moves.blocks || moves.words));
 }
 
 // The blocks that have a move of their own but are no longer on the video (a cut added or taken
@@ -320,4 +329,21 @@ export function withStyleMoves(
   if (hasMoves(moves)) next[presetId] = moves;
   else delete next[presetId];
   return next;
+}
+
+// The colour the user gave to one word, if any.
+export function wordColorOf(moves: StyleMoves | undefined, start: number): string | undefined {
+  return moves?.words?.[String(start)]?.color;
+}
+
+// Gives a word its own colour (undefined: back to the style's colour).
+export function setWordColor(
+  moves: StyleMoves,
+  start: number,
+  color: string | undefined,
+): StyleMoves {
+  const words = { ...moves.words };
+  if (color) words[String(start)] = { color };
+  else delete words[String(start)];
+  return { ...moves, words: Object.keys(words).length > 0 ? words : undefined };
 }

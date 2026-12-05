@@ -52,6 +52,7 @@ const FONT_NAMES: Record<FontId, string> = {
   newsreader: "Newsreader",
   bodoni: "Bodoni Moda",
   "great-vibes": "Great Vibes",
+  arimo: "Arimo",
 };
 
 // A choice button: big enough for a finger, clear when chosen.

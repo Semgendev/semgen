@@ -479,14 +479,11 @@ describe("composed style (mix)", () => {
       word("différence ?", 6250, true),
     ];
     const pages = paginate(words, CAPTION_PRESETS.mix);
-    expect(pages.every((page) => page.compose)).toBe(true);
-    expect(pages.at(-1)?.compose).toBe("serif");
+    expect(pages.every((page) => page.compose && page.card)).toBe(true);
     expect(paginate(words, CAPTION_PRESETS.mix).map((page) => page.compose)).toEqual(
       pages.map((page) => page.compose),
     );
-    const band = composedStyle(CAPTION_PRESETS.mix, "band");
-    expect(band.layout).toBe("stack");
-    expect(band.emphasis.box).toBeTruthy();
+    expect(CAPTION_PRESETS.mix.rows?.band.box).toBeTruthy();
     expect(composedStyle(CAPTION_PRESETS.chip, "band")).toBe(CAPTION_PRESETS.chip);
   });
 });

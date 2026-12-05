@@ -1915,78 +1915,61 @@ const MARKER: CaptionStyle = {
 // what is said (compose.ts): a plain line with the key word in blue, the key word in bold white on a
 // black band with the rest in an italic serif, or the sentence in a large italic serif with the key
 // word in blue. The key words come from the AI.
-const MIX_BLUE = "#4DA3FF";
+// Composed, after Ashanti's reference video (studied frame by frame, 2026-12-06): each caption is a
+// small title card mixing three treatments, row by row (compose.ts composeRows, composed-rows.tsx):
+// the key word white on a charcoal band, the context in a narrow italic serif, the punchline in a
+// tight red grotesque bold. Colours measured on the video.
+const MIX_RED = "#B01C2E";
+export const MIX_BAND = "#323434";
 const MIX: CaptionStyle = {
   version: 1,
-  layout: "line",
+  layout: "stack",
   grouping: "phrase",
   maxWordsPerPage: 6,
   maxCharsPerLine: 20,
   textCase: "none",
   position: { x: 50, y: 66 },
   maxWidthPct: 86,
-  lineGapEm: 0.06,
+  lineGapEm: 0,
   lineBox: null,
+  // the context rows (serif)
   base: {
     ...plain,
-    font: "inter",
-    weight: 700,
-    sizePct: 3.2,
-    letterSpacingEm: -0.025,
+    font: "instrument",
+    weight: 400,
+    italic: true,
+    sizePct: 4.1,
+    letterSpacingEm: -0.02,
     fill: { type: "solid", color: "#FFFFFF" },
     shadow: softShadow,
   },
+  // the punchline rows (bold) and the band
   emphasis: {
     ...plain,
-    font: "inter",
+    font: "arimo",
     weight: 700,
-    sizePct: 3.2,
-    letterSpacingEm: -0.025,
-    fill: { type: "solid", color: MIX_BLUE },
-    shadow: softShadow,
+    sizePct: 3.7,
+    letterSpacingEm: -0.05,
+    fill: { type: "solid", color: MIX_RED },
+    shadow: null,
   },
   reveal: "word",
   upcomingOpacity: 1,
   active: null,
-  animation: { in: "blurRise", inMs: 300, staggerMs: 0, out: "blur", outMs: 200 },
-  compose: {
-    // one calm line, never cut
-    line: { layout: "line", maxCharsPerLine: 44 },
+  animation: { in: "blurRise", inMs: 220, staggerMs: 0, out: "blur", outMs: 160 },
+  compose: { line: {}, band: {}, serif: {} },
+  rows: {
     band: {
-      layout: "stack",
-      maxCharsPerLine: 22,
-      lineGapEm: 0.14,
-      base: {
-        font: "instrument",
-        weight: 400,
-        italic: true,
-        sizePct: 3.8,
-        letterSpacingEm: -0.01,
-      },
-      emphasis: {
-        font: "inter",
-        weight: 800,
-        sizePct: 4.6,
-        letterSpacingEm: -0.03,
-        fill: { type: "solid", color: "#FFFFFF" },
-        shadow: null,
-        box: { color: "#0B0B0B", radiusEm: 0.06, paddingXEm: 0.28, paddingYEm: 0.04 },
-      },
-      emphasisIn: { in: "mask", inMs: 380 },
+      font: "arimo",
+      weight: 700,
+      italic: false,
+      letterSpacingEm: -0.01,
+      fill: { type: "solid", color: "#FFFFFF" },
+      shadow: null,
+      box: { color: MIX_BAND, radiusEm: 0, paddingXEm: 0.2, paddingYEm: 0.05 },
     },
-    serif: {
-      layout: "line",
-      maxCharsPerLine: 20,
-      base: {
-        font: "instrument",
-        weight: 400,
-        italic: true,
-        sizePct: 4.2,
-        letterSpacingEm: -0.015,
-      },
-      emphasis: { font: "inter", weight: 600, sizePct: 3.6 },
-      emphasisIn: { in: "rise", inMs: 320 },
-    },
+    serif: {},
+    bold: {},
   },
 };
 
@@ -2057,6 +2040,22 @@ export const ACCENT_SWATCHES = [
 export const MIX_WHITE = "#FFFFFF";
 export const MIX_BLACK = "#000000";
 
+// Colours offered for one word (double tap on the word): video colours, like the styles.
+export const WORD_COLOR_SWATCHES = [
+  "#FFFFFF",
+  "#111111",
+  "#B01C2E",
+  "#FF3B30",
+  "#FF8A00",
+  "#FFD43B",
+  "#B6FF00",
+  "#2ECC71",
+  "#4DA3FF",
+  "#7C5CFF",
+  "#FF5FB4",
+  "#323434",
+] as const;
+
 // Shade of the darkened edges of the video (vignette of the neon styles).
 export const VIGNETTE_COLOR = "#000000";
 
@@ -2069,7 +2068,7 @@ export const LAB_BACKDROP = "linear-gradient(160deg, #23262E 0%, #101216 55%, #1
 
 // Light that sets the mood of each style card in the gallery (its key colour, softened).
 export const CARD_LIGHTS: Record<LabPresetId, string> = {
-  mix: "#4DA3FF",
+  mix: "#B01C2E",
   vogue: "#FFD43B",
   cover: "#FF5A36",
   script: "#FF9F1C",

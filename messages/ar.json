@@ -400,7 +400,15 @@
     "tabEdit": "المونتاج",
     "drawerOpen": "افتح اللوحة",
     "drawerClose": "صغّر اللوحة",
-    "tabsLabel": "أدوات المحرر"
+    "tabsLabel": "أدوات المحرر",
+    "wordColor": {
+      "title": "لون «{word}»",
+      "hint": "انقر مرتين على كلمة في الفيديو لتغيير لونها.",
+      "custom": "لون آخر",
+      "reset": "لون النمط",
+      "done": "تم",
+      "swatch": "اللون {color}"
+    }
   },
   "export": {
     "button": "تصدير",

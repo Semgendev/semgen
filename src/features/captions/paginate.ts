@@ -1,7 +1,7 @@
 import type { TranscriptWord } from "../transcription/types";
 
 import { bestCut, gluePunctuation } from "./breaks";
-import { composeKinds } from "./compose";
+import { composeCards, composeKinds, type CardPlace } from "./compose";
 import type { CaptionStyle, ComposeKind } from "./style";
 
 // Times are in milliseconds, like the transcript.
@@ -17,6 +17,8 @@ export type CaptionPage = {
   words: CaptionWord[];
   // its own layout, in a composed style (compose.ts)
   compose?: ComposeKind;
+  // the card it belongs to, in a composed style laid out row by row (compose.ts composeCards)
+  card?: CardPlace;
 };
 
 // A moment where the whole block is on screen, entry animations done: a little after its last word
@@ -229,7 +231,7 @@ export function paginate(
   const kinds = style.compose
     ? composeKinds(merged.map((group) => ({ firstWord: group[0]?.index ?? 0, words: group })))
     : [];
-  return merged.map((group, index) => {
+  const pages: CaptionPage[] = merged.map((group, index) => {
     const number =
       style.keyWord === "number" ? group.findIndex((word) => /\p{N}/u.test(word.text)) : -1;
     const emphasis =
@@ -260,6 +262,12 @@ export function paginate(
       })),
       ...(kinds[index] ? { compose: kinds[index] } : {}),
     };
+  });
+  if (!style.compose) return pages;
+  const cards = composeCards(pages);
+  return pages.map((page, index) => {
+    const card = cards[index];
+    return card ? { ...page, card } : page;
   });
 }
 

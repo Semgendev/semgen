@@ -60,10 +60,12 @@ import {
   layerIndex,
   lineElements,
   placementOf,
+  wordColorOf,
   type ElementId,
   type Placement,
   type StyleMoves,
 } from "../moves";
+import { ComposedRows, composedLayout } from "./composed-rows";
 import { visiblePageIndices, type CaptionPage, type CaptionWord } from "../paginate";
 import { VIGNETTE_COLOR } from "../presets";
 import type { CaptionFill, CaptionStyle, TextLook } from "../style";
@@ -85,6 +87,8 @@ export type CaptionEditor = {
   labels: { delete: string; split: string; deleteText: string; deleteKeyWord: string };
   // dx / dy since the start of the drag; done = the finger / mouse was released
   onDrag: (key: string, element: ElementId, dx: number, dy: number, done: boolean) => void;
+  // a word tapped twice: its colour can be changed (start of the word, in ms)
+  onWordColor?: (start: number) => void;
 };
 
 export type CaptionedVideoProps = {
@@ -205,6 +209,8 @@ type WordProps = {
   pick?: { id: string; style: CSSProperties };
   // the cross shown on the frame of the key word
   badge?: ReactNode;
+  // the word can be double-tapped to change its colour (preview editor only)
+  pickWord?: boolean;
 };
 
 export type LinePlace = { before: number; middle: number };
@@ -616,7 +622,9 @@ export function burstPoints(seed: number, spikes: number): string {
     const angle = turn + (index / (spikes * 2)) * Math.PI * 2;
     const outer = index % 2 === 0;
     const radius = outer ? 50 * (0.84 + 0.16 * seeded(Math.round(seed), 11 + index)) : 35;
-    points.push(`${(50 + Math.cos(angle) * radius).toFixed(2)},${(50 + Math.sin(angle) * radius).toFixed(2)}`);
+    points.push(
+      `${(50 + Math.cos(angle) * radius).toFixed(2)},${(50 + Math.sin(angle) * radius).toFixed(2)}`,
+    );
   }
   return points.join(" ");
 }
@@ -636,7 +644,12 @@ function Burst({
   seed: number;
 }) {
   const start = seed - ACTIVE_LEAD_MS;
-  const grow = interpolate(timeMs, [start, start + BURST_MS * 0.6, start + BURST_MS], [0, 1.14, 1], clampOpts);
+  const grow = interpolate(
+    timeMs,
+    [start, start + BURST_MS * 0.6, start + BURST_MS],
+    [0, 1.14, 1],
+    clampOpts,
+  );
   if (grow <= 0) return null;
   const tilt = (seeded(Math.round(seed), 13) - 0.5) * 14;
   const points = burstPoints(seed, burst.spikes);
@@ -740,6 +753,7 @@ function Word({
   zIndex,
   pick,
   badge,
+  pickWord,
 }: WordProps) {
   const highlight = style.active;
   // Arabic is read from right to left: wipes, typewriter and karaoke fill start on the right
@@ -809,10 +823,15 @@ function Word({
       )
     : 1;
   const decoding = look.decode
-    ? interpolate(timeMs, [word.start - ACTIVE_LEAD_MS, word.start - ACTIVE_LEAD_MS + DECODE_MS], [0, 1], {
-        ...clampOpts,
-        easing: Easing.out(Easing.quad),
-      })
+    ? interpolate(
+        timeMs,
+        [word.start - ACTIVE_LEAD_MS, word.start - ACTIVE_LEAD_MS + DECODE_MS],
+        [0, 1],
+        {
+          ...clampOpts,
+          easing: Easing.out(Easing.quad),
+        },
+      )
     : 1;
   const text = decodedText(
     countedText(applyCase(word.text, look.textCase ?? style.textCase), counting),
@@ -882,6 +901,7 @@ function Word({
   return (
     <span
       data-caption-element={pick?.id}
+      data-caption-word={pickWord ? String(word.start) : undefined}
       tabIndex={pick ? 0 : undefined}
       role={pick ? "button" : undefined}
       style={{
@@ -1336,8 +1356,11 @@ function PageBlock({
   fps,
   moves,
   editor,
+  cardPages,
 }: {
   page: CaptionPage;
+  // the captions of its card (a composed style builds one card over several captions)
+  cardPages?: CaptionPage[];
   style: CaptionStyle;
   timeMs: number;
   width: number;
@@ -1347,14 +1370,19 @@ function PageBlock({
   editor: CaptionEditor | undefined;
 }) {
   // a composed style gives this caption its own layout
-  const style = composedStyle(shared, page.compose);
+  // a style composed row by row draws its own rows (composed-rows.tsx); the block stays movable
+  const composed = shared.rows ? composedLayout(cardPages ?? [page], shared, width, height) : null;
+  const style = composed ? shared : composedStyle(shared, page.compose);
   const lines = layoutLines(page.words, style);
-  const fit = fitPage(page, lines, style, width, height);
+  const fit = composed
+    ? { scale: composed.scale, centerY: composed.centerY }
+    : fitPage(page, lines, style, width, height);
   // left-aligned styles hang their lines from the left edge of the block
   const left = style.align === "left";
   const emphasisLook = emphasisLookOf(page, style);
   const baseFontPx = (style.base.sizePct / 100) * height * fit.scale;
-  const key = blockKey(page);
+  // a card is moved as one, whichever of its captions is on screen
+  const key = blockKey(cardPages?.[0] ?? page);
   const elements = lineElements(lines, page.words, style.layout === "stack");
   // the key word inside a line (one-line styles) moves on its own, on top of its line
   const keyWord = placementOf(moves, key, "emphasis");
@@ -1365,7 +1393,9 @@ function PageBlock({
   const crossPx = height * 0.045;
   // a split block shows its text and its key word as two parts that move and hide on their own
   const canSplit =
-    page.words.some((word) => word.emphasis) && page.words.some((word) => !word.emphasis);
+    !composed &&
+    page.words.some((word) => word.emphasis) &&
+    page.words.some((word) => !word.emphasis);
   const split = canSplit && isSplit(moves, key);
   // hidden on the video (the eye of the transcript list): the whole block, its frame and all
   const blockHidden = isHidden(moves, key);
@@ -1405,7 +1435,7 @@ function PageBlock({
           display: "flex",
           flexDirection: "column",
           alignItems: left ? "flex-start" : "center",
-          gap: `${style.lineGapEm * baseFontPx}px`,
+          gap: composed ? 0 : `${style.lineGapEm * baseFontPx}px`,
           textAlign: left ? "left" : "center",
         }}
       >
@@ -1429,7 +1459,16 @@ function PageBlock({
             ) : null}
           </>
         ) : null}
-        {lines.map((line, lineIndex) => {
+        {composed ? (
+          <ComposedRows
+            style={style}
+            layout={composed}
+            timeMs={timeMs}
+            moves={moves}
+            pickWords={Boolean(editor)}
+          />
+        ) : null}
+        {(composed ? [] : lines).map((line, lineIndex) => {
           const grow = lineScale(style, lineIndex, lines.length);
           const lengths = line.map(
             (wordIndex) => applyCase(page.words[wordIndex]?.text ?? "", style.textCase).length,
@@ -1536,8 +1575,14 @@ function PageBlock({
                     ? style.closing
                     : style.base;
                 const ownKeyWord = word.emphasis && element !== "emphasis";
+                // a word given its own colour by the user
+                const ownColor = wordColorOf(moves, word.start);
+                const shownLook: TextLook = ownColor
+                  ? { ...look, fill: { type: "solid", color: ownColor } }
+                  : look;
                 return (
                   <Word
+                    pickWord={Boolean(editor)}
                     key={wordIndex}
                     shift={ownKeyWord ? shiftOf(keyWord, width, height) : undefined}
                     zIndex={ownKeyWord ? layerIndex(keyWord.layer) : 1}
@@ -1562,7 +1607,7 @@ function PageBlock({
                       ) : undefined
                     }
                     word={word}
-                    look={look}
+                    look={shownLook}
                     style={style}
                     motion={wordMotionAt(page, wordIndex, timeMs, style)}
                     trail={blurSamples(page, wordIndex, timeMs, fps, style)}
@@ -1609,8 +1654,23 @@ function elementOf(target: HTMLElement | null): { key: string; element: ElementI
   const known = ELEMENT_IDS.find((id) => id === element);
   return key && known ? { key, element: known } : null;
 }
+// widest a caption may be on a tall frame, in % of its width (social networks' safe zone)
+const SOCIAL_SAFE_WIDTH_PCT = 78;
+
 // below this many screen pixels, a touch is a tap (pick), not a drag
 const DRAG_THRESHOLD_PX = 4;
+// two taps on the same word within this time: a double tap (works with a finger and a mouse)
+const DOUBLE_TAP_MS = 380;
+
+// The start (ms) of the word under the pointer, if any.
+function tappedWord(event: { target: EventTarget | null }): number | null {
+  const word =
+    event.target instanceof Element
+      ? event.target.closest<HTMLElement>("[data-caption-word]")
+      : null;
+  const start = Number(word?.dataset.captionWord);
+  return word && Number.isFinite(start) ? start : null;
+}
 
 function targetOf(event: PointerEvent | MouseEvent | KeyboardEvent): HTMLElement | null {
   return event.target instanceof Element
@@ -1671,20 +1731,32 @@ export function CaptionLayer({
   useFontsVersion();
   const root = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
+  const lastTap = useRef<{ start: number; at: number } | null>(null);
 
   const blocks = visiblePageIndices(pages, timeMs, exitMs(style)).map((index) => {
     const page = pages[index];
     if (!page) return null;
-    // where the face is when the caption comes in (source time, like the reframe of the video)
+    // a caption of a card that goes on: once it is over, the next caption draws the whole card
+    if (page.card && page.card.last !== index && timeMs >= page.end) return null;
+    // where the face is when the caption (its card) comes in (source time, like the reframe)
+    const since = page.card ? (pages[page.card.first]?.start ?? page.start) : page.start;
     const faceY = face
-      ? cropAround(trackAt(face.track, page.start), face.source, { width, height }).originY / 100
+      ? cropAround(trackAt(face.track, since), face.source, { width, height }).originY / 100
       : null;
     const y = faceSafeY(style.position.y, faceY);
-    const placed = y === style.position.y ? style : { ...style, position: { ...style.position, y } };
+    // on a tall frame (9:16), the sides are kept free: the buttons of the social networks (profile
+    // picture, like, share) sit there and would hide the words
+    const maxWidthPct =
+      width < height ? Math.min(style.maxWidthPct, SOCIAL_SAFE_WIDTH_PCT) : style.maxWidthPct;
+    const placed =
+      y === style.position.y && maxWidthPct === style.maxWidthPct
+        ? style
+        : { ...style, maxWidthPct, position: { ...style.position, y } };
     return (
       <PageBlock
         key={index}
         page={page}
+        cardPages={page.card ? pages.slice(page.card.first, page.card.last + 1) : undefined}
         style={placed}
         timeMs={timeMs}
         width={width}
@@ -1733,6 +1805,22 @@ export function CaptionLayer({
       style={{ pointerEvents: editor.selected ? "auto" : "none" }}
       onPointerDown={(event) => {
         if (event.target instanceof Element && event.target.closest("[data-caption-badge]")) return;
+        const word = tappedWord(event);
+        const last = lastTap.current;
+        lastTap.current = word === null ? null : { start: word, at: event.timeStamp };
+        if (
+          word !== null &&
+          editor.onWordColor &&
+          last?.start === word &&
+          event.timeStamp - last.at <= DOUBLE_TAP_MS
+        ) {
+          event.stopPropagation();
+          event.preventDefault();
+          lastTap.current = null;
+          drag.current = null;
+          editor.onWordColor(word);
+          return;
+        }
         const target = targetOf(event);
         const picked = elementOf(target);
         if (!target || !picked) {
@@ -1797,6 +1885,13 @@ export function CaptionLayer({
         event.preventDefault();
         event.stopPropagation();
         editor.onPick(picked.key, picked.element);
+      }}
+      // a double tap on a text changes a word's colour: the player must not go full screen
+      onDoubleClick={(event) => {
+        if (targetOf(event) || tappedWord(event) !== null) {
+          event.stopPropagation();
+          event.preventDefault();
+        }
       }}
       // a touch on a text never plays / pauses the video; nor does the touch that drops the selection
       onClick={(event) => {

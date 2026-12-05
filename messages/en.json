@@ -400,7 +400,15 @@
     "tabEdit": "Edit",
     "drawerOpen": "Open the panel",
     "drawerClose": "Collapse the panel",
-    "tabsLabel": "Editor tools"
+    "tabsLabel": "Editor tools",
+    "wordColor": {
+      "title": "Colour of “{word}”",
+      "hint": "Double-tap a word on the video to change its colour.",
+      "custom": "Other colour",
+      "reset": "Style colour",
+      "done": "Done",
+      "swatch": "Colour {color}"
+    }
   },
   "export": {
     "button": "Export",

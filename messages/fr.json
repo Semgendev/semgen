@@ -400,7 +400,15 @@
     "tabEdit": "Montage",
     "drawerOpen": "Ouvrir le panneau",
     "drawerClose": "Réduire le panneau",
-    "tabsLabel": "Outils de l’éditeur"
+    "tabsLabel": "Outils de l’éditeur",
+    "wordColor": {
+      "title": "Couleur du mot « {word} »",
+      "hint": "Touche deux fois un mot sur la vidéo pour changer sa couleur.",
+      "custom": "Autre couleur",
+      "reset": "Couleur du style",
+      "done": "Terminé",
+      "swatch": "Couleur {color}"
+    }
   },
   "export": {
     "button": "Exporter",

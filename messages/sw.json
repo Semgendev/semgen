@@ -400,7 +400,15 @@
     "tabEdit": "Uhariri",
     "drawerOpen": "Fungua paneli",
     "drawerClose": "Punguza paneli",
-    "tabsLabel": "Zana za kihariri"
+    "tabsLabel": "Zana za kihariri",
+    "wordColor": {
+      "title": "Rangi ya “{word}”",
+      "hint": "Gusa neno mara mbili kwenye video ili kubadilisha rangi yake.",
+      "custom": "Rangi nyingine",
+      "reset": "Rangi ya mtindo",
+      "done": "Imekamilika",
+      "swatch": "Rangi {color}"
+    }
   },
   "export": {
     "button": "Hamisha",
