@@ -4,10 +4,10 @@ import { useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 // The app header (first line of the page) has named slots that the project page fills from where
-// the logic lives: undo / redo and the save status come from the transcript, share and export
-// from the page. They are only drawn up there.
+// the logic lives: undo / redo and the save status come from the transcript, export from the
+// page. They are only drawn up there.
 
-export type ToolbarSlotName = "history" | "share" | "export";
+export type ToolbarSlotName = "history" | "export";
 
 const slotId = (name: ToolbarSlotName) => `editor-slot-${name}`;
 

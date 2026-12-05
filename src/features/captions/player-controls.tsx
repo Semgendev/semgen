@@ -8,10 +8,11 @@ import { useEffect, useState, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// 0:07.35 : minutes, seconds and hundredths, like the time of a video editor.
-export function formatClock(seconds: number): string {
+// 0:07.35 : minutes, seconds and hundredths, like the time of a video editor; short = 0:07.
+export function formatClock(seconds: number, short = false): string {
   const safe = Math.max(0, seconds);
   const minutes = Math.floor(safe / 60);
+  if (short) return `${minutes}:${String(Math.floor(safe - minutes * 60)).padStart(2, "0")}`;
   const rest = safe - minutes * 60;
   return `${minutes}:${rest.toFixed(2).padStart(5, "0")}`;
 }
@@ -79,8 +80,31 @@ export function PlayerControls({
   const safeFrame = Math.min(frame, last);
 
   return (
-    // the timeline reads left to right, also on Arabic pages
-    <div dir="ltr" className="flex w-full shrink-0 flex-col gap-1">
+    // One thin line under the video (play, time, timeline, sound, full screen): the picture keeps
+    // the height. The timeline reads left to right, also on Arabic pages.
+    <div dir="ltr" className="flex w-full shrink-0 items-center gap-1 sm:gap-2">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className="text-text hover:bg-surface-2 max-lg:size-11"
+        aria-label={playing ? t("pause") : t("play")}
+        title={playing ? t("pause") : t("play")}
+        onClick={() => player.current?.toggle()}
+      >
+        {playing ? (
+          <Pause className="fill-current" aria-hidden="true" />
+        ) : (
+          <Play className="fill-current" aria-hidden="true" />
+        )}
+      </Button>
+      <p className="text-text-3 shrink-0 text-xs tabular-nums">
+        <span className="text-text font-medium">{formatClock(safeFrame / fps, true)}</span>
+        <span className="max-sm:hidden">
+          {" / "}
+          {formatClock(durationInFrames / fps, true)}
+        </span>
+      </p>
       <input
         type="range"
         min={0}
@@ -93,65 +117,48 @@ export function PlayerControls({
           setFrame(next);
           player.current?.seekTo(next);
         }}
-        className="accent-brand focus-visible:ring-focus h-6 w-full cursor-pointer rounded-full outline-none focus-visible:ring-2"
+        className="accent-brand focus-visible:ring-focus h-11 min-w-0 flex-1 cursor-pointer rounded-full outline-none focus-visible:ring-2 lg:h-8"
       />
-      <div className="flex items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          className="max-lg:size-11"
-          aria-label={playing ? t("pause") : t("play")}
-          title={playing ? t("pause") : t("play")}
-          onClick={() => player.current?.toggle()}
-        >
-          {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-        </Button>
-        <p className="text-text-2 text-sm tabular-nums">
-          <span className="text-text font-medium">{formatClock(safeFrame / fps)}</span>
-          {" / "}
-          {formatClock(durationInFrames / fps)}
-        </p>
-        <div className="ms-auto flex items-center gap-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="max-lg:size-11"
-            aria-label={muted ? t("unmute") : t("mute")}
-            title={muted ? t("unmute") : t("mute")}
-            onClick={() => {
-              const current = player.current;
-              if (!current) return;
-              if (current.isMuted()) current.unmute();
-              else current.mute();
-            }}
-          >
-            {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-          </Button>
-          {/* iPhones cannot put a page element in full screen (only a bare video): no button there */}
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className={cn("max-lg:size-11", !canFullscreen && "hidden")}
-            aria-label={fullscreen ? t("exitFullscreen") : t("enterFullscreen")}
-            title={fullscreen ? t("exitFullscreen") : t("enterFullscreen")}
-            onClick={() => {
-              const current = player.current;
-              if (!current) return;
-              try {
-                if (current.isFullscreen()) current.exitFullscreen();
-                else current.requestFullscreen();
-              } catch {
-                // not supported by this browser: the button is hidden there
-              }
-            }}
-          >
-            {fullscreen ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}
-          </Button>
-        </div>
-      </div>
+      <p className="text-text-3 shrink-0 text-xs tabular-nums sm:hidden">
+        {formatClock(durationInFrames / fps, true)}
+      </p>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className="text-text-2 hover:bg-surface-2 max-lg:size-11"
+        aria-label={muted ? t("unmute") : t("mute")}
+        title={muted ? t("unmute") : t("mute")}
+        onClick={() => {
+          const current = player.current;
+          if (!current) return;
+          if (current.isMuted()) current.unmute();
+          else current.mute();
+        }}
+      >
+        {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+      </Button>
+      {/* iPhones cannot put a page element in full screen (only a bare video): no button there */}
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className={cn("text-text-2 hover:bg-surface-2 max-lg:size-11", !canFullscreen && "hidden")}
+        aria-label={fullscreen ? t("exitFullscreen") : t("enterFullscreen")}
+        title={fullscreen ? t("exitFullscreen") : t("enterFullscreen")}
+        onClick={() => {
+          const current = player.current;
+          if (!current) return;
+          try {
+            if (current.isFullscreen()) current.exitFullscreen();
+            else current.requestFullscreen();
+          } catch {
+            // not supported by this browser: the button is hidden there
+          }
+        }}
+      >
+        {fullscreen ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}
+      </Button>
     </div>
   );
 }

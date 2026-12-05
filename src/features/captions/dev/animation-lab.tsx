@@ -173,7 +173,6 @@ export function AnimationLab() {
           <StylePanel
             text={{
               title: "Styles de sous-titres",
-              count: `${LAB_IDS.length} styles`,
               reset: "Réinitialiser le style",
               settings: "Réglages",
               back: "Retour aux styles",

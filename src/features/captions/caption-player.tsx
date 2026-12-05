@@ -235,7 +235,11 @@ export function CaptionPlayer({
   // the page (now, and each time the player changes one, e.g. "Play" becoming "Pause").
   const t = useTranslations("captions.player");
   const box = useRef<HTMLDivElement>(null);
-  const clearance = useVideoClearance(box, meta !== null && width / height < TALL_VIDEO);
+  // only while the export panel is open: the rest of the time the video has all the room
+  const clearance = useVideoClearance(
+    box,
+    preview !== null && meta !== null && width / height < TALL_VIDEO,
+  );
 
   useEffect(() => {
     const current = player.current;
@@ -312,7 +316,7 @@ export function CaptionPlayer({
         className="w-full"
         style={{
           // height kept for the rest of the page (--player-room, more on a phone while a text is moved)
-          maxWidth: `min(calc((100dvh - var(--player-room, 14.82rem)) * ${width / height}), ${
+          maxWidth: `min(calc((100dvh - var(--player-room, 13.1rem)) * ${width / height}), ${
             clearance ? `${clearance}px` : "100%"
           })`,
         }}

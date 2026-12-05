@@ -68,7 +68,6 @@ import type { CaptionEditor } from "./remotion/captioned-video";
 import { CAPTION_PRESETS, CARD_LIGHTS, DEFAULT_PRESET, PRESET_IDS, type PresetId } from "./presets";
 import { SettingsPanel } from "./settings-panel";
 import { PANEL_CARD, StylePanel } from "./style-panel";
-import { StudioGuide } from "./studio-guide";
 import { StudioDrawer } from "./studio-drawer";
 import { StudioTabs, type TabId } from "./studio-tabs";
 import { applyTweaks, hasEcho, hasLight, hasTweaks, type CaptionTweaks } from "./tweaks";
@@ -82,6 +81,15 @@ const SAVE_DELAY_MS = 500;
 // arrow presses closer than this are one step of the undo history
 const MOVES_BURST_MS = 900;
 const MAX_MOVES_STEPS = 100;
+
+// what one step of the undo history brings back
+type StudioLook = {
+  preset: PresetId;
+  colors: CaptionColors;
+  tweaks: CaptionTweaks;
+  moves: CaptionMoves;
+  editPlan: EditPlan;
+};
 
 export function CaptionStudio({
   projectId,
@@ -197,20 +205,28 @@ export function CaptionStudio({
       flushEdit();
     };
   }, [flushEdit]);
-  function changeEdit(next: EditPlan) {
+  const publishSave = usePublishMovesSave();
+  // Saved a moment after the last change; the header shows the same "saving / saved" for it as for
+  // the style, so every change of the studio reads as saved in one place.
+  function saveEdit(next: EditPlan, delayMs: number) {
     setEditPlanState(next);
     setEditSave("saving");
+    publishSave?.("saving");
     editPending.current = next;
     if (editTimer.current) clearTimeout(editTimer.current);
     editTimer.current = setTimeout(() => {
       editTimer.current = null;
       editPending.current = null;
-      void setEditPlan(projectId, next).then((result) =>
-        setEditSave(result.ok ? "saved" : "error"),
-      );
-    }, SAVE_DELAY_MS);
+      void setEditPlan(projectId, next).then((result) => {
+        setEditSave(result.ok ? "saved" : "error");
+        publishSave?.(result.ok ? "saved" : "error");
+      });
+    }, delayMs);
   }
-  const publishSave = usePublishMovesSave();
+  function changeEdit(next: EditPlan) {
+    recordStep(true);
+    saveEdit(next, SAVE_DELAY_MS);
+  }
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // the change waiting for its save (they are grouped a moment after the last one)
@@ -292,6 +308,7 @@ export function CaptionStudio({
     }
     // colours stay; the other adjustments belong to the style that was left (the texts moved by
     // hand stay with their style, its blocks are not the same as the new one's)
+    recordStep(false);
     setPicked(null);
     setPreset(next);
     setTweaks({});
@@ -301,16 +318,19 @@ export function CaptionStudio({
   }
 
   function recolor(next: CaptionColors) {
+    recordStep(true);
     setColors(next);
     save(preset, next, tweaks, SAVE_DELAY_MS);
   }
 
   function retweak(next: CaptionTweaks) {
+    recordStep(true);
     setTweaks(next);
     save(preset, colors, next, 300);
   }
 
   function resetSettings() {
+    recordStep(false);
     setColors({});
     setTweaks({});
     save(preset, {}, {}, 0);
@@ -339,6 +359,7 @@ export function CaptionStudio({
   );
 
   function reset() {
+    recordStep(false);
     setPicked(null);
     setPreset(DEFAULT_PRESET);
     setColors({});
@@ -452,53 +473,65 @@ export function CaptionStudio({
     return movesRef.current[preset];
   }
 
-  // Every change of the moves can be undone (the undo / redo buttons of the transcript tab take
-  // them in the order they were made, with the corrections of the text). A burst of arrow presses
-  // or one drag is one step.
-  const movesPast = useRef<CaptionMoves[]>([]);
-  const movesFuture = useRef<CaptionMoves[]>([]);
+  // Every change of the studio can be undone: style, colours, settings, moves and the auto-edit
+  // (the undo / redo buttons of the header take them in the order they were made, with the
+  // corrections of the text). A burst of arrow presses, one drag or one slider move is one step.
+  const lookPast = useRef<StudioLook[]>([]);
+  const lookFuture = useRef<StudioLook[]>([]);
   const lastRecord = useRef(0);
   const bridge = useMovesBridge();
-  function recordMoves(grouped: boolean) {
+  function currentLook(): StudioLook {
+    return { preset, colors, tweaks, moves: movesRef.current, editPlan };
+  }
+  function recordStep(grouped: boolean) {
     const now = Date.now();
     const sameBurst = grouped && now - lastRecord.current < MOVES_BURST_MS;
     lastRecord.current = now;
     if (sameBurst) return;
-    movesPast.current = [...movesPast.current.slice(-(MAX_MOVES_STEPS - 1)), movesRef.current];
-    movesFuture.current = [];
+    lookPast.current = [...lookPast.current.slice(-(MAX_MOVES_STEPS - 1)), currentLook()];
+    lookFuture.current = [];
     bridge.changed();
   }
-  function restoreMoves(all: CaptionMoves) {
-    movesRef.current = all;
-    setMoves(all);
-    save(preset, colors, tweaks, 0);
+  function restoreLook(look: StudioLook) {
+    lastRecord.current = 0;
+    movesRef.current = look.moves;
+    setMoves(look.moves);
+    if (look.preset !== preset) setPicked(null);
+    setPreset(look.preset);
+    setColors(look.colors);
+    setTweaks(look.tweaks);
+    save(look.preset, look.colors, look.tweaks, 0);
+    if (look.editPlan !== editPlan) saveEdit(look.editPlan, 0);
   }
-  function undoMoves() {
-    const previous = movesPast.current[movesPast.current.length - 1];
+  function undoLook() {
+    const previous = lookPast.current[lookPast.current.length - 1];
     if (!previous) return;
-    movesPast.current = movesPast.current.slice(0, -1);
-    movesFuture.current = [movesRef.current, ...movesFuture.current];
-    restoreMoves(previous);
+    lookPast.current = lookPast.current.slice(0, -1);
+    lookFuture.current = [currentLook(), ...lookFuture.current];
+    restoreLook(previous);
   }
-  function redoMoves() {
-    const [next, ...rest] = movesFuture.current;
+  function redoLook() {
+    const [next, ...rest] = lookFuture.current;
     if (!next) return;
-    movesFuture.current = rest;
-    movesPast.current = [...movesPast.current, movesRef.current];
-    restoreMoves(next);
+    lookFuture.current = rest;
+    lookPast.current = [...lookPast.current, currentLook()];
+    restoreLook(next);
   }
   useEffect(() => {
     bridge.setHandlers({
-      undo: undoMoves,
-      redo: redoMoves,
-      retry: () => save(preset, colors, tweaks, 0),
+      undo: undoLook,
+      redo: redoLook,
+      retry: () => {
+        save(preset, colors, tweaks, 0);
+        if (editSave === "error") saveEdit(editPlan, 0);
+      },
     });
   });
 
   // record: true = a step of the history; "burst" = joins the previous step when it follows closely;
   // false = no step (the rest of a drag)
   function updateMoves(next: StyleMoves, delayMs: number, record: boolean | "burst" = true) {
-    if (record) recordMoves(record === "burst");
+    if (record) recordStep(record === "burst");
     const all = withStyleMoves(movesRef.current, preset, next);
     movesRef.current = all;
     setMoves(all);
@@ -509,7 +542,7 @@ export function CaptionStudio({
   // (one step of the history, so it can be taken back).
   function clearAllMoves() {
     if (Object.keys(movesRef.current).length === 0) return;
-    recordMoves(false);
+    recordStep(false);
     movesRef.current = {};
     setMoves({});
     save(preset, colors, tweaks, 0);
@@ -756,11 +789,9 @@ export function CaptionStudio({
           ) : null}
           {(tab === "transcription" && transcriptionSlot) || tab === "edit" || picked ? null : (
             <>
-              <StudioGuide />
               <StylePanel
                 text={{
                   title: t("stylesTitle"),
-                  count: t("stylesCount", { count: PRESET_IDS.length }),
                   reset: t("resetStyle"),
                   settings: t("settingsTitle"),
                   back: t("backToStyles"),
@@ -804,7 +835,7 @@ export function CaptionStudio({
       <div
         ref={videoCard}
         data-moving={picked ? "true" : undefined}
-        className="bg-surface border-border order-1 flex scroll-mt-28 flex-col items-center justify-center gap-2 rounded-2xl border p-3 [--player-room:14.82rem] max-lg:[--player-room:calc(var(--sheet-h,5.5rem)+var(--video-top,16rem))] lg:sticky lg:top-[4.75rem] lg:order-2 lg:h-[calc(100dvh-var(--studio-offset))]"
+        className="bg-surface border-border order-1 flex scroll-mt-28 flex-col items-center justify-center gap-2 rounded-2xl border p-3 max-lg:gap-0.5 max-lg:border-0 max-lg:bg-transparent max-lg:p-0 [--player-room:13.1rem] max-lg:[--player-room:calc(var(--sheet-h,5.5rem)+var(--video-top,16rem))] lg:sticky lg:top-[4.75rem] lg:order-2 lg:h-[calc(100dvh-var(--studio-offset))]"
       >
         {/* on a phone the name takes room above the video: it is shown on a computer only */}
         <div className="w-full shrink-0 max-lg:hidden">{titleSlot}</div>

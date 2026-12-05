@@ -42,7 +42,8 @@
     "signIn": "Giriş yap",
     "appearance": "Görünüm",
     "profileMenu": "Profil menüsü",
-    "menuAccount": "Hesabım"
+    "menuAccount": "Hesabım",
+    "moreOptions": "Diğer seçenekler"
   },
   "credits": {
     "balance": "{count, plural, one {# kredi} other {# kredi}}",
@@ -202,7 +203,9 @@
     },
     "share": "Paylaş",
     "shareSoon": "Çok yakında: projenin bağlantısını birine gönder.",
-    "translationReadOnly": "Bir çeviriyi görüntülüyorsun: video ve dışa aktarma bu metni kullanır. Çeviriyi elle düzenleme yakında geliyor."
+    "translationReadOnly": "Bir çeviriyi görüntülüyorsun: video ve dışa aktarma bu metni kullanır. Çeviriyi elle düzenleme yakında geliyor.",
+    "closeEditor": "Kapat ve projelerime dön",
+    "soon": "Yakında"
   },
   "appearance": {
     "breadcrumb": "Ayarlar",

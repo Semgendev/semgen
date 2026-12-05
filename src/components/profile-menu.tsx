@@ -8,11 +8,17 @@ import {
   History,
   Languages,
   LogOut,
+  Moon,
+  MoreHorizontal,
+  Share2,
+  Sun,
   UserRound,
 } from "lucide-react";
+import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
+import { useInEditor } from "@/components/editor-aware";
 import { useLanguages } from "@/components/language-switcher";
 import {
   DropdownMenu,
@@ -29,10 +35,17 @@ import { useRouter } from "@/i18n/routing";
 // The round profile button of the header (the first letter of the e-mail) and its menu: credits,
 // account, language and sign-out. The menu stays narrow and opens in the free strip at the right of
 // the page; "Language" swaps the menu's content for the list of languages (nothing opens aside).
+// In the editor the button is a discreet "more" (⋯) and the menu also holds the theme and sharing:
+// the header keeps only close, undo / redo and export, and the video gets the room.
 export function ProfileMenu({ email, balance }: { email: string; balance: number }) {
   const t = useTranslations("account");
   const tc = useTranslations("credits");
   const tl = useTranslations("language");
+  const tp = useTranslations("projects");
+  const tt = useTranslations("theme");
+  const inEditor = useInEditor();
+  const { resolvedTheme, setTheme } = useTheme();
+  const dark = resolvedTheme === "dark";
   const router = useRouter();
   const { locale, languages, changeLanguage } = useLanguages();
   const signOutForm = useRef<HTMLFormElement>(null);
@@ -53,19 +66,27 @@ export function ProfileMenu({ email, balance }: { email: string; balance: number
           render={
             <button
               type="button"
-              aria-label={t("profileMenu")}
-              className="focus-visible:ring-focus flex size-9 shrink-0 items-center justify-center rounded-full p-0 outline-none focus-visible:ring-2 max-lg:size-11"
+              aria-label={inEditor ? t("moreOptions") : t("profileMenu")}
+              title={inEditor ? t("moreOptions") : undefined}
+              className={
+                inEditor
+                  ? "text-text hover:bg-surface-2 focus-visible:ring-focus flex size-9 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-2 max-lg:size-11"
+                  : "focus-visible:ring-focus flex size-9 shrink-0 items-center justify-center rounded-full p-0 outline-none focus-visible:ring-2 max-lg:size-11"
+              }
             />
           }
         >
-          {/* A frosted bubble in the colour of the chosen palette: a light ring around a brand-tinted
-              disc with a soft highlight on top, the letter in the middle. */}
-          <span
-            aria-hidden="true"
-            className="border-brand/50 text-brand-text flex size-full items-center justify-center rounded-full border bg-[linear-gradient(160deg,color-mix(in_oklab,var(--brand)_34%,var(--surface)),color-mix(in_oklab,var(--brand)_14%,var(--surface)))] text-sm font-semibold shadow-[inset_0_1px_0_color-mix(in_oklab,var(--surface)_80%,transparent),0_0_0_3px_color-mix(in_oklab,var(--brand)_14%,transparent),0_1px_2px_color-mix(in_oklab,var(--brand)_30%,transparent)] transition-transform hover:scale-105"
-          >
-            {initial}
-          </span>
+          {inEditor ? (
+            <MoreHorizontal className="size-5" aria-hidden="true" />
+          ) : (
+            // A frosted bubble in the colour of the chosen palette: a light ring around a brand-tinted disc with a soft highlight on top, the letter in the middle.
+            <span
+              aria-hidden="true"
+              className="border-brand/50 text-brand-text flex size-full items-center justify-center rounded-full border bg-[linear-gradient(160deg,color-mix(in_oklab,var(--brand)_34%,var(--surface)),color-mix(in_oklab,var(--brand)_14%,var(--surface)))] text-sm font-semibold shadow-[inset_0_1px_0_color-mix(in_oklab,var(--surface)_80%,transparent),0_0_0_3px_color-mix(in_oklab,var(--brand)_14%,transparent),0_1px_2px_color-mix(in_oklab,var(--brand)_30%,transparent)] transition-transform hover:scale-105"
+            >
+              {initial}
+            </span>
+          )}
         </DropdownMenuTrigger>
         {/* The background follows the chosen palette: its brand colour tints the surface. */}
         <DropdownMenuContent
@@ -88,6 +109,25 @@ export function ProfileMenu({ email, balance }: { email: string; balance: number
                 <Coins aria-hidden="true" />
                 {tc("balance", { count: balance })}
               </DropdownMenuItem>
+              {inEditor ? (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    closeOnClick={false}
+                    onClick={() => setTheme(dark ? "light" : "dark")}
+                    className="max-lg:min-h-11"
+                  >
+                    {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+                    {dark ? tt("switchToLight") : tt("switchToDark")}
+                  </DropdownMenuItem>
+                  {/* sharing by link is planned (who sees what is still to decide) */}
+                  <DropdownMenuItem disabled className="max-lg:min-h-11">
+                    <Share2 aria-hidden="true" />
+                    {tp("share")}
+                    <span className="text-text-3 ms-auto text-xs">{tp("soon")}</span>
+                  </DropdownMenuItem>
+                </>
+              ) : null}
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => router.push("/account")} className="max-lg:min-h-11">
                 <UserRound aria-hidden="true" />

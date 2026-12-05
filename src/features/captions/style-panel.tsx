@@ -15,7 +15,6 @@ export const PANEL_CARD =
 
 export type StylePanelText = {
   title: string;
-  count: string;
   reset: string;
   settings: string;
   back: string;
@@ -127,18 +126,16 @@ export function StylePanel<Id extends LabPresetId = PresetId>({
           </div>
         </>
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col gap-3 p-3">
-          <div className="flex items-baseline justify-between gap-2 px-1 pt-1">
-            <h2 id="caption-styles-title" className="text-base font-semibold">
-              {text.title}
-            </h2>
-            <span className="text-text-3 text-xs font-medium tabular-nums">{text.count}</span>
-          </div>
+        <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-3">
+          {/* no title above the gallery: the styles themselves are the first thing in sight */}
+          <h2 id="caption-styles-title" className="sr-only">
+            {text.title}
+          </h2>
           <div className="flex shrink-0 gap-2">
             <button
               type="button"
               onClick={() => onSettingsOpenChange(true)}
-              className="border-brand bg-brand/10 text-text hover:bg-brand/15 focus-visible:ring-focus flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors outline-none focus-visible:ring-2"
+              className="border-brand bg-brand/10 text-text hover:bg-brand/15 focus-visible:ring-focus flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:min-h-9"
             >
               <SlidersHorizontal className="size-4" aria-hidden="true" />
               {text.personalize}
@@ -147,10 +144,11 @@ export function StylePanel<Id extends LabPresetId = PresetId>({
               type="button"
               onClick={onReset}
               disabled={resetDisabled}
-              className="border-border text-text-2 hover:text-text hover:border-brand-border focus-visible:ring-focus flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50"
+              aria-label={text.reset}
+              title={text.reset}
+              className="border-border text-text-2 hover:text-text hover:border-brand-border focus-visible:ring-focus flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 lg:size-9"
             >
-              <RotateCcw className="size-3.5" aria-hidden="true" />
-              {text.reset}
+              <RotateCcw className="size-4" aria-hidden="true" />
             </button>
           </div>
           <div

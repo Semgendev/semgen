@@ -42,7 +42,8 @@
     "signIn": "Iniciar sesión",
     "appearance": "Apariencia",
     "profileMenu": "Menú del perfil",
-    "menuAccount": "Mi cuenta"
+    "menuAccount": "Mi cuenta",
+    "moreOptions": "Más opciones"
   },
   "credits": {
     "balance": "{count, plural, one {# crédito} other {# créditos}}",
@@ -202,7 +203,9 @@
     },
     "share": "Compartir",
     "shareSoon": "Muy pronto: envía el enlace de tu proyecto a alguien.",
-    "translationReadOnly": "Estás viendo una traducción: el vídeo y la exportación usan este texto. Pronto podrás corregir una traducción a mano."
+    "translationReadOnly": "Estás viendo una traducción: el vídeo y la exportación usan este texto. Pronto podrás corregir una traducción a mano.",
+    "closeEditor": "Cerrar y volver a mis proyectos",
+    "soon": "Pronto"
   },
   "appearance": {
     "breadcrumb": "Ajustes",

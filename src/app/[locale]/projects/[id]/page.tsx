@@ -17,7 +17,6 @@ import { ToolbarPortal } from "@/features/projects/editor-toolbar";
 import { PlayerProvider } from "@/features/projects/player";
 import { PreviewStatusPanel } from "@/features/projects/preview-status";
 import { ProjectTitle } from "@/features/projects/project-title";
-import { ShareButton } from "@/features/projects/share-button";
 import { isPreviewStale } from "@/features/projects/preview-stale";
 import { getProject, getVideoUrls } from "@/features/projects/service";
 import { getCustomColors } from "@/features/preferences/queries";
@@ -110,10 +109,7 @@ async function ProjectContent({
           initialWords={words}
           initialPresetId={resolveCaptionStyle(project.caption_style).presetId}
         >
-          {/* Share and export are drawn in the header, on the first line of the page. */}
-          <ToolbarPortal slot="share">
-            <ShareButton />
-          </ToolbarPortal>
+          {/* Export is drawn in the header, on the first line of the page. */}
           {videoUrl ? (
             <ToolbarPortal slot="export">
               <ExportSection
@@ -182,7 +178,7 @@ export default function ProjectPage({
   searchParams: Promise<{ lang?: string | string[] }>;
 }) {
   return (
-    <main className="mx-auto flex w-full max-w-[70rem] flex-1 flex-col gap-6 p-4 sm:px-6 sm:pt-3 sm:pb-4 lg:gap-3">
+    <main className="mx-auto flex w-full max-w-[70rem] flex-1 flex-col gap-6 px-3 pt-2 pb-4 sm:px-6 sm:pt-3 lg:gap-3">
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <ProjectContent params={params} searchParams={searchParams} />
       </Suspense>

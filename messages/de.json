@@ -42,7 +42,8 @@
     "signIn": "Anmelden",
     "appearance": "Darstellung",
     "profileMenu": "Profilmenü",
-    "menuAccount": "Mein Konto"
+    "menuAccount": "Mein Konto",
+    "moreOptions": "Weitere Optionen"
   },
   "credits": {
     "balance": "{count, plural, one {# Credit} other {# Credits}}",
@@ -202,7 +203,9 @@
     },
     "share": "Teilen",
     "shareSoon": "Bald verfügbar: Schicke den Link deines Projekts an jemanden.",
-    "translationReadOnly": "Du siehst eine Übersetzung: Video und Export verwenden diesen Text. Übersetzungen von Hand zu bearbeiten kommt bald."
+    "translationReadOnly": "Du siehst eine Übersetzung: Video und Export verwenden diesen Text. Übersetzungen von Hand zu bearbeiten kommt bald.",
+    "closeEditor": "Schließen und zu meinen Projekten zurück",
+    "soon": "Bald"
   },
   "appearance": {
     "breadcrumb": "Einstellungen",
