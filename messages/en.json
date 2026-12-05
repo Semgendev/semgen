@@ -15,8 +15,8 @@
     "cardDescription": "Add a video and we detect its language, then transcribe it."
   },
   "auth": {
-    "title": "Sign in to SemGen",
-    "subtitle": "Enter your email and we will send you a secure sign-in link. No password needed.",
+    "title": "Welcome to <accent>SemGen</accent>",
+    "subtitle": "Sign in to keep working on your videos. No password needed.",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
     "submit": "Send me a sign-in link",
@@ -33,6 +33,13 @@
       "captcha": "The security check failed. Please try again.",
       "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
       "unknown": "Something went wrong. Please try again."
+    },
+    "showcase": {
+      "label": "Preview of a SemGen video",
+      "follow": "Follows the person",
+      "languages": "118 languages",
+      "captions": "Animated captions",
+      "edit": "One-click editing"
     }
   },
   "account": {

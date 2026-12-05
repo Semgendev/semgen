@@ -15,8 +15,8 @@
     "cardDescription": "Adicione um vídeo, nós detectamos o idioma dele e o transcrevemos."
   },
   "auth": {
-    "title": "Entre no SemGen",
-    "subtitle": "Digite seu e-mail e enviaremos um link seguro para você entrar. Sem precisar de senha.",
+    "title": "Bem-vindo ao <accent>SemGen</accent>",
+    "subtitle": "Entre para continuar seus vídeos. Sem senha.",
     "emailLabel": "E-mail",
     "emailPlaceholder": "voce@exemplo.com",
     "submit": "Enviar link de acesso",
@@ -33,6 +33,13 @@
       "captcha": "A verificação de segurança falhou. Tente novamente.",
       "rate_limited": "Tentativas demais. Aguarde alguns minutos e tente novamente.",
       "unknown": "Algo deu errado. Tente novamente."
+    },
+    "showcase": {
+      "label": "Prévia de um vídeo SemGen",
+      "follow": "Segue a pessoa",
+      "languages": "118 idiomas",
+      "captions": "Legendas animadas",
+      "edit": "Edição em 1 clique"
     }
   },
   "account": {

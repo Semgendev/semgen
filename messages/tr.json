@@ -15,8 +15,8 @@
     "cardDescription": "Bir video ekle, dilini algılayıp metne dökelim."
   },
   "auth": {
-    "title": "SemGen’e giriş yap",
-    "subtitle": "E-posta adresini yaz, sana güvenli bir giriş bağlantısı gönderelim. Şifre gerekmez.",
+    "title": "<accent>SemGen</accent>’e hoş geldin",
+    "subtitle": "Videolarına devam etmek için giriş yap. Şifre gerekmez.",
     "emailLabel": "E-posta",
     "emailPlaceholder": "sen@ornek.com",
     "submit": "Bana giriş bağlantısı gönder",
@@ -33,6 +33,13 @@
       "captcha": "Güvenlik doğrulaması başarısız oldu. Lütfen tekrar dene.",
       "rate_limited": "Çok fazla deneme yapıldı. Lütfen birkaç dakika bekleyip tekrar dene.",
       "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene."
+    },
+    "showcase": {
+      "label": "Bir SemGen videosunun önizlemesi",
+      "follow": "Kişiyi takip eder",
+      "languages": "118 dil",
+      "captions": "Animasyonlu altyazılar",
+      "edit": "Tek tıkla kurgu"
     }
   },
   "account": {

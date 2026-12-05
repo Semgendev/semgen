@@ -15,8 +15,8 @@
     "cardDescription": "Ongeza video, tutatambua lugha yake kisha tuiandike kama maandishi."
   },
   "auth": {
-    "title": "Ingia kwenye SemGen",
-    "subtitle": "Weka barua pepe yako nasi tutakutumia kiungo salama cha kuingia. Huhitaji nenosiri.",
+    "title": "Karibu <accent>SemGen</accent>",
+    "subtitle": "Ingia ili kuendelea na video zako. Hakuna nenosiri.",
     "emailLabel": "Barua pepe",
     "emailPlaceholder": "wewe@mfano.com",
     "submit": "Nitumie kiungo cha kuingia",
@@ -33,6 +33,13 @@
       "captcha": "Ukaguzi wa usalama umeshindwa. Tafadhali jaribu tena.",
       "rate_limited": "Majaribio mengi mno. Tafadhali subiri dakika chache kisha ujaribu tena.",
       "unknown": "Kuna tatizo limetokea. Tafadhali jaribu tena."
+    },
+    "showcase": {
+      "label": "Onyesho la video ya SemGen",
+      "follow": "Humfuata mtu",
+      "languages": "Lugha 118",
+      "captions": "Manukuu yanayosonga",
+      "edit": "Uhariri kwa kubofya 1"
     }
   },
   "account": {

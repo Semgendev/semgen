@@ -4,7 +4,7 @@ test("visitor is sent to the login page and sees the sign-in form", async ({ pag
   await page.goto("/en/account");
 
   await expect(page).toHaveURL(/\/en\/login\?next=%2Fen%2Faccount/);
-  await expect(page.getByRole("heading", { name: "Sign in to SemGen" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welcome to SemGen" })).toBeVisible();
   await expect(page.getByLabel("Email")).toBeVisible();
   await expect(page.getByRole("button", { name: "Send me a sign-in link" })).toBeVisible();
 });
@@ -12,7 +12,7 @@ test("visitor is sent to the login page and sees the sign-in form", async ({ pag
 test("login page is available in French", async ({ page }) => {
   await page.goto("/fr/login");
 
-  await expect(page.getByRole("heading", { name: "Connexion à SemGen" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bienvenue sur SemGen" })).toBeVisible();
   await expect(page.getByLabel("E-mail")).toBeVisible();
 });
 

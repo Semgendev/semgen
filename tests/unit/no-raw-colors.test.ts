@@ -11,6 +11,7 @@ const ALLOWED = new Set([
   "styles/tokens.json",
   "features/captions/presets.ts",
   "features/edit/video-colors.ts",
+  "features/auth/showcase-colors.ts",
 ]);
 
 const RAW_HEX = /#[0-9a-fA-F]{3,8}\b(?![\w-])/;
