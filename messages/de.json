@@ -485,7 +485,28 @@
       "invalid": "Ungültige Sprachauswahl.",
       "unauthorized": "Melde dich erneut an, um fortzufahren.",
       "unknown": "Etwas ist schiefgelaufen, bitte versuche es erneut."
-    }
+    },
+    "search": "Sprache suchen",
+    "searchPlaceholder": "In {count}+ Sprachen suchen",
+    "packsTitle": "Pakete mit 1 Klick",
+    "packs": {
+      "world": "Meistgesprochen",
+      "africa": "Afrika",
+      "europe": "Europa"
+    },
+    "regions": {
+      "africa": "Afrika",
+      "europe": "Europa",
+      "asia": "Asien und Naher Osten",
+      "americas": "Amerika und Ozeanien"
+    },
+    "beta": "Beta",
+    "betaHelp": "Seltene Sprache: Die Übersetzung kann Fehler enthalten, bitte prüfen.",
+    "soon": "bald",
+    "soonHelp": "Die Schrift für dieses Schriftsystem ist in Vorbereitung.",
+    "noMatch": "Keine Sprache gefunden.",
+    "clear": "Alle entfernen",
+    "pickedCount": "{count} / {max} Sprachen"
   },
   "edit": {
     "magicTitle": "Automatischer Schnitt",

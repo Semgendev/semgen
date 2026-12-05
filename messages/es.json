@@ -485,7 +485,28 @@
       "invalid": "Elección de idiomas no válida.",
       "unauthorized": "Vuelve a iniciar sesión para continuar.",
       "unknown": "Ha ocurrido un error, inténtalo de nuevo."
-    }
+    },
+    "search": "Buscar un idioma",
+    "searchPlaceholder": "Buscar entre {count}+ idiomas",
+    "packsTitle": "Paquetes en 1 clic",
+    "packs": {
+      "world": "Los más hablados",
+      "africa": "África",
+      "europe": "Europa"
+    },
+    "regions": {
+      "africa": "África",
+      "europe": "Europa",
+      "asia": "Asia y Oriente Medio",
+      "americas": "América y Oceanía"
+    },
+    "beta": "beta",
+    "betaHelp": "Idioma poco común: la traducción puede tener errores, revísala.",
+    "soon": "pronto",
+    "soonHelp": "La fuente de esta escritura está en preparación.",
+    "noMatch": "No se encontró ningún idioma.",
+    "clear": "Quitar todo",
+    "pickedCount": "{count} / {max} idiomas"
   },
   "edit": {
     "magicTitle": "Edición automática",

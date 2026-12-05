@@ -485,7 +485,28 @@
       "invalid": "Geçersiz dil seçimi.",
       "unauthorized": "Devam etmek için tekrar giriş yap.",
       "unknown": "Bir şeyler ters gitti, tekrar dene."
-    }
+    },
+    "search": "Dil ara",
+    "searchPlaceholder": "{count}+ dil arasında ara",
+    "packsTitle": "Tek tıkla paketler",
+    "packs": {
+      "world": "En çok konuşulanlar",
+      "africa": "Afrika",
+      "europe": "Avrupa"
+    },
+    "regions": {
+      "africa": "Afrika",
+      "europe": "Avrupa",
+      "asia": "Asya ve Orta Doğu",
+      "americas": "Amerika ve Okyanusya"
+    },
+    "beta": "beta",
+    "betaHelp": "Nadir dil: çeviri hata içerebilir, kontrol et.",
+    "soon": "yakında",
+    "soonHelp": "Bu yazı sisteminin yazı tipi hazırlanıyor.",
+    "noMatch": "Dil bulunamadı.",
+    "clear": "Tümünü kaldır",
+    "pickedCount": "{count} / {max} dil"
   },
   "edit": {
     "magicTitle": "Otomatik kurgu",

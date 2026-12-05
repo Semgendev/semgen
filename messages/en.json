@@ -485,7 +485,28 @@
       "invalid": "Invalid language choice.",
       "unauthorized": "Sign in again to continue.",
       "unknown": "Something went wrong, please try again."
-    }
+    },
+    "search": "Search a language",
+    "searchPlaceholder": "Search {count}+ languages",
+    "packsTitle": "One-click packs",
+    "packs": {
+      "world": "Most spoken",
+      "africa": "Africa",
+      "europe": "Europe"
+    },
+    "regions": {
+      "africa": "Africa",
+      "europe": "Europe",
+      "asia": "Asia and Middle East",
+      "americas": "Americas and Oceania"
+    },
+    "beta": "beta",
+    "betaHelp": "Rare language: the translation may contain mistakes, check it.",
+    "soon": "soon",
+    "soonHelp": "The font for this script is on its way.",
+    "noMatch": "No language found.",
+    "clear": "Clear all",
+    "pickedCount": "{count} / {max} languages"
   },
   "edit": {
     "magicTitle": "Auto-edit",

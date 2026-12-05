@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Languages, Loader2, Sparkles } from "lucide-react";
+import { Check, Globe2, Languages, Loader2, Search, Sparkles, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
@@ -15,36 +15,17 @@ import {
   type TranscriptionJob,
 } from "../transcription/queries";
 import { startTranslation } from "./actions";
+import {
+  BETA_LANGUAGES,
+  LANGUAGES_BY_REGION,
+  PACK_IDS,
+  REGION_IDS,
+  isOffered,
+  packLanguages,
+  searchLanguages,
+  type PackId,
+} from "./languages";
 import { MAX_TARGET_LANGUAGES, translationCost } from "./logic";
-
-// The languages offered first: the most asked for, African languages included (languages.md).
-const TRANSLATION_CHOICES = [
-  "en",
-  "fr",
-  "es",
-  "pt",
-  "ar",
-  "sw",
-  "ha",
-  "yo",
-  "ig",
-  "wo",
-  "ln",
-  "am",
-  "zu",
-  "de",
-  "it",
-  "nl",
-  "ru",
-  "tr",
-  "zh",
-  "ja",
-  "ko",
-  "hi",
-  "id",
-  "vi",
-  "pl",
-] as const;
 
 const POLL_MS = 2500;
 const KNOWN_ERRORS = new Set([
@@ -90,6 +71,7 @@ export function TranslationBar({
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
   const [job, setJob] = useState<TranscriptionJob | null>(initialJob);
   const [startError, setStartError] = useState<string | null>(null);
   const [starting, startTransition] = useTransition();
@@ -104,10 +86,19 @@ export function TranslationBar({
       return null;
     }
   }, [locale]);
+  const english = useMemo(() => {
+    try {
+      return new Intl.DisplayNames(["en"], { type: "language" });
+    } catch {
+      return null;
+    }
+  }, []);
   const nameOf = (code: string) => {
     const name = names?.of(code.split("_")[0] ?? code) ?? code;
     return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
   };
+  // searched in the page language and in English ("Yoruba" is found from any page)
+  const namesOf = (code: string) => [nameOf(code), english?.of(code) ?? code];
 
   // Live progress, like the transcription: read the job until it reaches a final state.
   useEffect(() => {
@@ -148,7 +139,22 @@ export function TranslationBar({
   const cost =
     durationSeconds && picked.length > 0 ? translationCost(durationSeconds, picked.length) : null;
   const notEnoughCredits = cost !== null && balance < cost;
-  const choices = TRANSLATION_CHOICES.filter((code) => code !== sourceLanguage.split("_")[0]);
+  const sourceBase = sourceLanguage.split("_")[0] ?? sourceLanguage;
+  const notSource = (code: string) => code !== sourceBase;
+  const found = query.trim() ? searchLanguages(query, namesOf).filter(notSource) : null;
+  const full = picked.length >= MAX_TARGET_LANGUAGES;
+
+  // one click: the whole pack (clicking the pack already chosen empties the choice)
+  function pickPack(pack: PackId) {
+    const next = packLanguages(pack, sourceLanguage, MAX_TARGET_LANGUAGES);
+    setPicked((list) =>
+      list.length === next.length && next.every((code) => list.includes(code)) ? [] : next,
+    );
+  }
+  const packOn = (pack: PackId) => {
+    const next = packLanguages(pack, sourceLanguage, MAX_TARGET_LANGUAGES);
+    return picked.length === next.length && next.every((code) => picked.includes(code));
+  };
 
   function start() {
     setStartError(null);
@@ -240,36 +246,127 @@ export function TranslationBar({
       ) : null}
 
       {open ? (
-        <div className="bg-card flex flex-col gap-3 rounded-xl border p-4">
+        <div className="bg-card flex flex-col gap-3 rounded-xl border p-3 sm:p-4">
           <p className="text-muted-foreground text-sm">
             {t("pickIntro", { max: MAX_TARGET_LANGUAGES })}
           </p>
-          <div className="flex flex-wrap gap-2">
-            {choices.map((code) => {
-              const selected = picked.includes(code);
-              const done = languages.includes(code);
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => toggle(code)}
-                  className={chip(selected)}
-                  title={done ? t("alreadyDone") : undefined}
-                >
-                  {selected ? <Check className="size-3.5" aria-hidden="true" /> : null}
-                  {nameOf(code)}
-                  {done && !selected ? (
-                    <span className="text-muted-foreground text-xs">✓</span>
-                  ) : null}
-                </button>
-              );
-            })}
+
+          {/* the one-click packs */}
+          <div role="group" aria-label={t("packsTitle")} className="flex flex-wrap gap-2">
+            {PACK_IDS.map((pack) => (
+              <button
+                key={pack}
+                type="button"
+                aria-pressed={packOn(pack)}
+                onClick={() => pickPack(pack)}
+                className={cn(chip(packOn(pack)), "min-h-11 font-medium lg:min-h-9")}
+              >
+                <Globe2 className="size-4" aria-hidden="true" />
+                {t(`packs.${pack}`)}
+              </button>
+            ))}
           </div>
-          <p className="text-sm">
-            {cost !== null ? t("cost", { count: cost }) : t("pickOne")}
-            <span className="text-muted-foreground"> · {t("balance", { count: balance })}</span>
-          </p>
+
+          <label className="relative block">
+            <span className="sr-only">{t("search")}</span>
+            <Search
+              className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t("searchPlaceholder", { count: 100 })}
+              className="bg-background focus-visible:ring-ring/50 min-h-11 w-full rounded-lg border ps-9 pe-3 text-sm outline-none focus-visible:ring-3 lg:min-h-9"
+            />
+          </label>
+
+          {/* the languages, by region (or the search results); a language without its font yet is
+              shown but cannot be picked */}
+          <div className="-mx-1 flex max-h-72 flex-col gap-3 overflow-y-auto overscroll-contain px-1">
+            {(found
+              ? [{ id: "found", title: null, codes: found }]
+              : REGION_IDS.map((region) => ({
+                  id: region,
+                  title: t(`regions.${region}`),
+                  codes: LANGUAGES_BY_REGION[region].filter(notSource),
+                }))
+            ).map((group) => (
+              <div key={group.id} className="flex flex-col gap-2">
+                {group.title ? (
+                  <h3 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+                    {group.title}
+                  </h3>
+                ) : null}
+                {group.codes.length === 0 ? (
+                  <p className="text-muted-foreground text-sm">{t("noMatch")}</p>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {group.codes.map((code) => {
+                      const selected = picked.includes(code);
+                      const done = languages.includes(code);
+                      const offered = isOffered(code);
+                      const beta = BETA_LANGUAGES.has(code);
+                      return (
+                        <button
+                          key={code}
+                          type="button"
+                          aria-pressed={selected}
+                          disabled={!offered || (full && !selected)}
+                          onClick={() => toggle(code)}
+                          className={cn(chip(selected), "disabled:opacity-50")}
+                          title={
+                            !offered
+                              ? t("soonHelp")
+                              : done
+                                ? t("alreadyDone")
+                                : beta
+                                  ? t("betaHelp")
+                                  : undefined
+                          }
+                        >
+                          {selected ? <Check className="size-3.5" aria-hidden="true" /> : null}
+                          {nameOf(code)}
+                          {!offered ? (
+                            <span className="text-xs opacity-80">{t("soon")}</span>
+                          ) : beta ? (
+                            <span className="text-xs opacity-80">{t("beta")}</span>
+                          ) : null}
+                          {done && !selected ? (
+                            <span className="text-muted-foreground text-xs">✓</span>
+                          ) : null}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <span className="font-medium tabular-nums">
+              {t("pickedCount", { count: picked.length, max: MAX_TARGET_LANGUAGES })}
+            </span>
+            <span>
+              {cost !== null ? t("cost", { count: cost }) : t("pickOne")}
+              <span className="text-muted-foreground"> · {t("balance", { count: balance })}</span>
+            </span>
+            {picked.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setPicked([])}
+                className="text-muted-foreground hover:text-foreground ms-auto inline-flex min-h-11 items-center gap-1 text-xs underline-offset-2 hover:underline lg:min-h-0"
+              >
+                <X className="size-3.5" aria-hidden="true" />
+                {t("clear")}
+              </button>
+            ) : null}
+          </div>
+          {picked.some((code) => BETA_LANGUAGES.has(code)) ? (
+            <p className="text-muted-foreground text-xs">{t("betaHelp")}</p>
+          ) : null}
           {notEnoughCredits ? (
             <p role="alert" className="text-destructive text-sm">
               {t("notEnoughCredits")}
@@ -284,6 +381,7 @@ export function TranslationBar({
             type="button"
             onClick={start}
             disabled={starting || picked.length === 0 || notEnoughCredits}
+            className="max-lg:min-h-11"
           >
             {starting ? (
               <Loader2 className="animate-spin" aria-hidden="true" />

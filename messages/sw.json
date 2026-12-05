@@ -485,7 +485,28 @@
       "invalid": "Chaguo la lugha si sahihi.",
       "unauthorized": "Ingia tena ili kuendelea.",
       "unknown": "Hitilafu imetokea, jaribu tena."
-    }
+    },
+    "search": "Tafuta lugha",
+    "searchPlaceholder": "Tafuta kati ya lugha {count}+",
+    "packsTitle": "Vifurushi kwa mbofyo 1",
+    "packs": {
+      "world": "Zinazozungumzwa zaidi",
+      "africa": "Afrika",
+      "europe": "Ulaya"
+    },
+    "regions": {
+      "africa": "Afrika",
+      "europe": "Ulaya",
+      "asia": "Asia na Mashariki ya Kati",
+      "americas": "Amerika na Oceania"
+    },
+    "beta": "beta",
+    "betaHelp": "Lugha adimu: tafsiri inaweza kuwa na makosa, ikague.",
+    "soon": "hivi karibuni",
+    "soonHelp": "Fonti ya mwandiko huu inaandaliwa.",
+    "noMatch": "Hakuna lugha iliyopatikana.",
+    "clear": "Ondoa zote",
+    "pickedCount": "Lugha {count} / {max}"
   },
   "edit": {
     "magicTitle": "Uhariri wa kiotomatiki",

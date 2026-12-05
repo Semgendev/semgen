@@ -35,7 +35,7 @@ Légende modèle conseillé : 🟣 Opus · 🔵 Sonnet · 🟢 Haiku
 
 ## Phase 5 — Traduction (F5)
 - [ ] T5.1 🔵 Traduction par segment (Claude Haiku) + redistribution du timing
-- [ ] T5.2 🔵 Sélecteur multi-langues « tout traduire en 1 clic » (100+ langues, groupes par région, langues africaines) + bascule de langue dans l'éditeur
+- [x] T5.2 🔵 (2026-12-05, sauf correction à la main d'une traduction et polices des 17 écritures « bientôt ») Sélecteur multi-langues « tout traduire en 1 clic » (100+ langues, groupes par région, langues africaines) + bascule de langue dans l'éditeur
 - [ ] T5.3 🟢 Interface en plusieurs langues : ES, PT, AR (droite à gauche) d'abord, puis la liste de `docs/features/languages.md`
 
 ## Phase 6 — Montage automatique (F6)
