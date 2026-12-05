@@ -104,7 +104,13 @@ export function LoginForm({ locale, next, linkError }: LoginFormProps) {
           className="glass-soft text-text placeholder:text-text-3 focus-visible:ring-focus h-12 rounded-xl px-4 text-[15px] outline-none focus-visible:ring-2"
         />
 
-        {siteKey ? <Turnstile ref={turnstile} siteKey={siteKey} /> : null}
+        {siteKey ? (
+          <Turnstile
+            ref={turnstile}
+            siteKey={siteKey}
+            options={{ language: locale, theme: "dark" }}
+          />
+        ) : null}
 
         {state.status === "error" ? (
           <p role="alert" className="text-danger text-sm">

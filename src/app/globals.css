@@ -16,6 +16,7 @@
 
   /* SemGen tokens */
   --color-bg: var(--bg);
+  --color-pitch: var(--pitch);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-text: var(--text);

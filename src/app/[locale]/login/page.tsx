@@ -46,39 +46,45 @@ export default async function LoginPage({
   const t = await getTranslations("auth");
 
   return (
-    <main className={`${displaySerif.variable} bg-bg relative isolate min-h-dvh overflow-hidden`}>
-      {/* colour clouds */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="aurora-blob bg-brand top-[-12%] left-[-10%] size-[42rem]" />
-        <div className="aurora-blob bg-spark right-[-14%] bottom-[-18%] size-[36rem] opacity-35 [animation-delay:-8s]" />
-        <div className="aurora-blob bg-info top-[30%] left-[35%] size-[26rem] opacity-30 [animation-delay:-15s]" />
-        {/* a fine grid, faded at the edges */}
-        <div className="absolute inset-0 [background-image:linear-gradient(color-mix(in_oklab,var(--text)_6%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklab,var(--text)_6%,transparent)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] [background-size:56px_56px]" />
-      </div>
-
-      <div className="mx-auto grid min-h-dvh w-full max-w-6xl items-center gap-10 px-5 py-10 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:px-10">
-        <div className="glass mx-auto w-full max-w-md rounded-3xl p-7 sm:p-9">
-          <p className="font-heading text-text flex items-center gap-2 text-sm font-semibold tracking-tight">
-            <span className="bg-brand text-on-brand flex size-7 items-center justify-center rounded-lg text-xs font-bold">
-              S
-            </span>
-            SemGen
-          </p>
-          <h1 className="text-text mt-8 font-[family-name:var(--font-display)] text-5xl leading-[1.05] font-normal tracking-tight sm:text-[3.4rem]">
-            {t.rich("title", {
-              accent: (chunks) => <em className="text-brand-text italic">{chunks}</em>,
-            })}
-          </h1>
-          <p className="text-text-2 mt-3 text-base">{t("subtitle")}</p>
-          <div className="mt-8">
-            <Suspense>
-              <LoginContent locale={locale} searchParams={searchParams} />
-            </Suspense>
-          </div>
+    // always dark: pure black under the glass, light text, whatever the visitor's theme
+    <div className="dark">
+      <main
+        data-palette="cobalt"
+        className={`${displaySerif.variable} bg-pitch relative isolate min-h-dvh overflow-hidden`}
+      >
+        {/* colour clouds */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="aurora-blob bg-brand top-[-12%] left-[-10%] size-[42rem] opacity-[0.12]" />
+          <div className="aurora-blob bg-spark right-[-14%] bottom-[-18%] size-[36rem] opacity-[0.07] [animation-delay:-8s]" />
+          <div className="aurora-blob bg-info top-[30%] left-[35%] size-[26rem] opacity-[0.05] [animation-delay:-15s]" />
+          {/* a fine grid, faded at the edges */}
+          <div className="absolute inset-0 [background-image:linear-gradient(color-mix(in_oklab,var(--text)_6%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklab,var(--text)_6%,transparent)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] [background-size:56px_56px]" />
         </div>
 
-        <LoginShowcase />
-      </div>
-    </main>
+        <div className="mx-auto grid min-h-dvh w-full max-w-6xl items-center gap-10 px-5 py-10 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:px-10">
+          <div className="glass mx-auto w-full max-w-md rounded-3xl p-7 sm:p-9">
+            <p className="font-heading text-text flex items-center gap-2 text-sm font-semibold tracking-tight">
+              <span className="bg-brand text-on-brand flex size-7 items-center justify-center rounded-lg text-xs font-bold">
+                S
+              </span>
+              SemGen
+            </p>
+            <h1 className="text-text mt-8 font-[family-name:var(--font-display)] text-5xl leading-[1.05] font-normal tracking-tight sm:text-[3.4rem]">
+              {t.rich("title", {
+                accent: (chunks) => <em className="text-brand-text italic">{chunks}</em>,
+              })}
+            </h1>
+            <p className="text-text-2 mt-3 text-base">{t("subtitle")}</p>
+            <div className="mt-8">
+              <Suspense>
+                <LoginContent locale={locale} searchParams={searchParams} />
+              </Suspense>
+            </div>
+          </div>
+
+          <LoginShowcase />
+        </div>
+      </main>
+    </div>
   );
 }
