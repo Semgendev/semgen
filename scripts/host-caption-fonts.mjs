@@ -5,7 +5,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 
-const SUBSETS = ["latin", "latin-ext"];
+// latin-ext + vietnamese: the dotted letters of Yoruba, Igbo, Fon, Ewe (ẹ ọ ṣ ɛ ɔ…) and Vietnamese;
+// cyrillic + greek: Russian, Ukrainian, Bulgarian, Serbian, Greek… A subset the font lacks is skipped
+// (the Noto Sans fallback below draws those letters then).
+const SUBSETS = ["latin", "latin-ext", "vietnamese", "cyrillic", "cyrillic-ext", "greek"];
+const SCRIPT_WEIGHTS = { normal: ["500", "600", "700", "800", "900"] };
 // [font id, @remotion/google-fonts module, { style: weights }, subsets?]
 const FONTS = [
   ["anton", "Anton", { normal: ["400"] }],
@@ -38,6 +42,29 @@ const FONTS = [
     { normal: ["500", "600", "700", "800", "900"] },
     ["devanagari"],
   ],
+  // the other scripts of the translation languages, each used only when a caption contains it
+  [
+    "noto-sans",
+    "NotoSans",
+    SCRIPT_WEIGHTS,
+    ["latin-ext", "vietnamese", "cyrillic", "cyrillic-ext", "greek", "greek-ext"],
+  ],
+  ["noto-ethiopic", "NotoSansEthiopic", SCRIPT_WEIGHTS, ["ethiopic"]],
+  ["noto-bengali", "NotoSansBengali", SCRIPT_WEIGHTS, ["bengali"]],
+  ["noto-gurmukhi", "NotoSansGurmukhi", SCRIPT_WEIGHTS, ["gurmukhi"]],
+  ["noto-gujarati", "NotoSansGujarati", SCRIPT_WEIGHTS, ["gujarati"]],
+  ["noto-tamil", "NotoSansTamil", SCRIPT_WEIGHTS, ["tamil"]],
+  ["noto-telugu", "NotoSansTelugu", SCRIPT_WEIGHTS, ["telugu"]],
+  ["noto-kannada", "NotoSansKannada", SCRIPT_WEIGHTS, ["kannada"]],
+  ["noto-malayalam", "NotoSansMalayalam", SCRIPT_WEIGHTS, ["malayalam"]],
+  ["noto-sinhala", "NotoSansSinhala", SCRIPT_WEIGHTS, ["sinhala"]],
+  ["noto-thai", "NotoSansThai", SCRIPT_WEIGHTS, ["thai"]],
+  ["noto-lao", "NotoSansLao", SCRIPT_WEIGHTS, ["lao"]],
+  ["noto-khmer", "NotoSansKhmer", SCRIPT_WEIGHTS, ["khmer"]],
+  ["noto-myanmar", "NotoSansMyanmar", SCRIPT_WEIGHTS, ["myanmar"]],
+  ["noto-hebrew", "NotoSansHebrew", SCRIPT_WEIGHTS, ["hebrew"]],
+  ["noto-georgian", "NotoSansGeorgian", SCRIPT_WEIGHTS, ["georgian"]],
+  ["noto-armenian", "NotoSansArmenian", SCRIPT_WEIGHTS, ["armenian"]],
 ];
 
 const outDir = new URL("../public/fonts/captions/", import.meta.url);

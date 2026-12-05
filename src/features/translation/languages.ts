@@ -143,35 +143,17 @@ export const BETA_LANGUAGES: ReadonlySet<string> = new Set([
   "qu",
 ]);
 
-// Scripts the export cannot draw yet (no caption font on the render servers): shown, not offered,
-// so a video never comes out with empty boxes instead of letters. Their fonts come in a later task.
-export const SOON_LANGUAGES: ReadonlySet<string> = new Set([
-  "am",
-  "ti",
-  "bn",
-  "pa",
-  "ta",
-  "te",
-  "gu",
-  "kn",
-  "ml",
-  "si",
-  "th",
-  "my",
-  "km",
-  "lo",
-  "he",
-  "ka",
-  "hy",
-]);
+// Scripts the export cannot draw yet (no caption font): shown, not offered, so a video never comes
+// out with empty boxes instead of letters. Empty since every script got its Noto font (fonts.ts).
+export const SOON_LANGUAGES: ReadonlySet<string> = new Set<string>();
 
 export const PACK_IDS = ["world", "africa", "europe"] as const;
 export type PackId = (typeof PACK_IDS)[number];
 
 // One click picks a whole pack (the most spoken first, so the cap keeps the biggest audiences).
 export const PACKS: Record<PackId, readonly string[]> = {
-  world: ["en", "es", "zh", "hi", "ar", "pt", "fr", "ru", "id", "de", "ja"],
-  africa: ["fr", "en", "sw", "ha", "yo", "ig", "ar", "pt", "zu", "wo", "so"],
+  world: ["en", "es", "zh", "hi", "ar", "pt", "fr", "ru", "id", "bn", "ja"],
+  africa: ["fr", "en", "sw", "ha", "yo", "ig", "am", "ar", "pt", "zu", "wo"],
   europe: ["en", "fr", "es", "de", "it", "pt", "nl", "pl", "ro", "sv", "el"],
 };
 

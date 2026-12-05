@@ -22,6 +22,35 @@ const DEVANAGARI_FAMILY = "Noto Sans Devanagari";
 export const DEVANAGARI_TEXT = /[ऀ-ॿ]/;
 let devanagariLoaded = false;
 
+// The other scripts of the translation languages: one Noto font each, fetched the first time a
+// caption contains that script (never for a French or English video). Noto Sans draws the
+// Cyrillic, Greek and dotted African / Vietnamese letters a style font lacks.
+export const SCRIPT_FONTS: readonly { id: string; family: string; test: RegExp }[] = [
+  {
+    id: "noto-sans",
+    family: "Noto Sans",
+    test: /[Ā-ɏɐ-ʯ̀-ͯͰ-ϿЀ-ԯḀ-ỿ]/,
+  },
+  { id: "noto-ethiopic", family: "Noto Sans Ethiopic", test: /[ሀ-᎟ⶀ-⷟]/ },
+  { id: "noto-bengali", family: "Noto Sans Bengali", test: /[ঀ-৿]/ },
+  { id: "noto-gurmukhi", family: "Noto Sans Gurmukhi", test: /[਀-੿]/ },
+  { id: "noto-gujarati", family: "Noto Sans Gujarati", test: /[઀-૿]/ },
+  { id: "noto-tamil", family: "Noto Sans Tamil", test: /[஀-௿]/ },
+  { id: "noto-telugu", family: "Noto Sans Telugu", test: /[ఀ-౿]/ },
+  { id: "noto-kannada", family: "Noto Sans Kannada", test: /[ಀ-೿]/ },
+  { id: "noto-malayalam", family: "Noto Sans Malayalam", test: /[ഀ-ൿ]/ },
+  { id: "noto-sinhala", family: "Noto Sans Sinhala", test: /[඀-෿]/ },
+  { id: "noto-thai", family: "Noto Sans Thai", test: /[฀-๿]/ },
+  { id: "noto-lao", family: "Noto Sans Lao", test: /[຀-໿]/ },
+  { id: "noto-khmer", family: "Noto Sans Khmer", test: /[ក-៿᧠-᧿]/ },
+  { id: "noto-myanmar", family: "Noto Sans Myanmar", test: /[က-႟]/ },
+  { id: "noto-hebrew", family: "Noto Sans Hebrew", test: /[֐-׿]/ },
+  { id: "noto-georgian", family: "Noto Sans Georgian", test: /[Ⴀ-ჿᲐ-Ჿ]/ },
+  { id: "noto-armenian", family: "Noto Sans Armenian", test: /[԰-֏]/ },
+];
+const scriptsLoaded = new Set<string>();
+const SCRIPT_FAMILIES = SCRIPT_FONTS.map((script) => `"${script.family}"`).join(", ");
+
 // In a render (Lambda, Studio) the file comes from the Remotion bundle; in the app's player it is
 // served by Next.js, under the app's folder (/semgen online).
 function fontUrl(file: string): string {
@@ -89,10 +118,10 @@ export function fontFamily(look: { font: FontId; weight: number; italic: boolean
       (!exact || Number(face.weight) === look.weight),
   );
   const family = FONT_FACES.find((face) => face.id === look.font)?.family ?? look.font;
-  return `"${family}", "${ARABIC_FAMILY}", "${DEVANAGARI_FAMILY}", sans-serif`;
+  return `"${family}", "${ARABIC_FAMILY}", "${DEVANAGARI_FAMILY}", ${SCRIPT_FAMILIES}, sans-serif`;
 }
 
-// Loads the fonts of the other scripts a caption needs (Arabic, Devanagari), before its first frame is shown.
+// Loads the fonts of the other scripts a caption needs (Arabic, Devanagari, …), before its first frame is shown.
 export function loadScriptFonts(text: string): void {
   if (!arabicLoaded && ARABIC_TEXT.test(text)) {
     arabicLoaded = true;
@@ -101,6 +130,11 @@ export function loadScriptFonts(text: string): void {
   if (!devanagariLoaded && DEVANAGARI_TEXT.test(text)) {
     devanagariLoaded = true;
     requestFaces((face) => face.id === "noto-devanagari", true);
+  }
+  for (const script of SCRIPT_FONTS) {
+    if (scriptsLoaded.has(script.id) || !script.test.test(text)) continue;
+    scriptsLoaded.add(script.id);
+    requestFaces((face) => face.id === script.id, true);
   }
 }
 
