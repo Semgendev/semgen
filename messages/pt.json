@@ -294,7 +294,9 @@
       "ghost": "Fantasma",
       "decode": "Decodificação",
       "balloon": "Balão",
-      "bubble": "Bolha"
+      "bubble": "Bolha",
+      "marker": "Marcador",
+      "comic": "Quadrinhos"
     },
     "personalize": "Personalizar o estilo",
     "colorsHelp": "Mude a cor do texto e a da palavra-chave.",

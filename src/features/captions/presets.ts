@@ -21,6 +21,8 @@ export const PRESET_IDS = [
   "decode",
   "balloon",
   "bubble",
+  "marker",
+  "comic",
   "signature",
   "minimal",
   "pop",
@@ -2003,6 +2005,92 @@ const BUBBLE: CaptionStyle = {
   },
 };
 
+// Marker: clean white words, and a wavy yellow marker line drawn under the key word as it is said,
+// like someone underlining it by hand.
+const MARKER: CaptionStyle = {
+  version: 1,
+  layout: "line",
+  grouping: "phrase",
+  maxWordsPerPage: 5,
+  maxCharsPerLine: 18,
+  textCase: "none",
+  position: { x: 50, y: 66 },
+  maxWidthPct: 86,
+  lineGapEm: 0.18,
+  lineBox: null,
+  base: {
+    ...plain,
+    font: "inter-tight",
+    weight: 700,
+    sizePct: 3.4,
+    letterSpacingEm: -0.025,
+    fill: { type: "solid", color: "#FFFFFF" },
+    shadow: softShadow,
+  },
+  emphasis: {
+    ...plain,
+    font: "inter-tight",
+    weight: 800,
+    sizePct: 4,
+    letterSpacingEm: -0.03,
+    fill: { type: "solid", color: "#FFFFFF" },
+    shadow: softShadow,
+    squiggle: { color: "#FFD43B", widthEm: 0.085, drawMs: 420 },
+  },
+  reveal: "word",
+  upcomingOpacity: 1,
+  active: null,
+  animation: { in: "rise", inMs: 240, staggerMs: 0, out: "fade", outMs: 180 },
+};
+
+// Comic: punchy capitals with a black outline, and the key word bursting out of a red comic-book
+// star, in yellow with a black block behind it ("BOOM!").
+const COMIC: CaptionStyle = {
+  version: 1,
+  layout: "stack",
+  grouping: "phrase",
+  maxWordsPerPage: 4,
+  maxCharsPerLine: 14,
+  textCase: "upper",
+  position: { x: 50, y: 64 },
+  maxWidthPct: 84,
+  // room for the star above and below the key word, so it never hides the line next to it
+  lineGapEm: 0.9,
+  lineBox: null,
+  base: {
+    ...plain,
+    font: "anton",
+    weight: 400,
+    sizePct: 3.6,
+    letterSpacingEm: 0.01,
+    fill: { type: "solid", color: "#FFFFFF" },
+    stroke: { color: "#111111", widthEm: 0.07 },
+  },
+  emphasis: {
+    ...plain,
+    font: "anton",
+    weight: 400,
+    sizePct: 7,
+    letterSpacingEm: 0.01,
+    fill: { type: "solid", color: "#FFE600" },
+    stroke: { color: "#111111", widthEm: 0.06 },
+    extrude: { color: "#111111", depthEm: 0.05 },
+    burst: { color: "#FF2D2D", edge: "#111111", spikes: 14 },
+  },
+  reveal: "word",
+  upcomingOpacity: 1,
+  active: null,
+  animation: {
+    in: "pop",
+    inMs: 260,
+    staggerMs: 0,
+    out: "fade",
+    outMs: 160,
+    emphasis: { in: "pop", inMs: 420 },
+    spring: { stiffness: 320, damping: 12, mass: 0.6 },
+  },
+};
+
 // The magazine wave, from Ashanti's validated plan (2026-12-05).
 const MAGAZINE_PRESETS = {
   vogue: VOGUE,
@@ -2017,6 +2105,8 @@ const MAGAZINE_PRESETS = {
   decode: DECODE,
   balloon: BALLOON,
   bubble: BUBBLE,
+  marker: MARKER,
+  comic: COMIC,
 } satisfies Record<string, CaptionStyle>;
 
 export const NEW_PRESETS: Record<NewPresetId, CaptionStyle> = {};
@@ -2095,6 +2185,8 @@ export const CARD_LIGHTS: Record<LabPresetId, string> = {
   decode: "#5EE7FF",
   balloon: "#FF8CC6",
   bubble: "#FFFFFF",
+  marker: "#FFD43B",
+  comic: "#FF2D2D",
   acid: "#B6FF00",
   circle: "#F03FD6",
   blend: "#F2C4CB",

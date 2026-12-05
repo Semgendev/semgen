@@ -294,7 +294,9 @@
       "ghost": "Fantôme",
       "decode": "Décodage",
       "balloon": "Ballon",
-      "bubble": "Bulle"
+      "bubble": "Bulle",
+      "marker": "Marqueur",
+      "comic": "BD"
     },
     "personalize": "Personnaliser le style",
     "colorsHelp": "Change la couleur du texte et celle du mot fort.",

@@ -294,7 +294,9 @@
       "ghost": "Ghost",
       "decode": "Decode",
       "balloon": "Balloon",
-      "bubble": "Chat bubble"
+      "bubble": "Chat bubble",
+      "marker": "Marker",
+      "comic": "Comic"
     },
     "personalize": "Customize the style",
     "colorsHelp": "Change the colour of the text and of the key word.",

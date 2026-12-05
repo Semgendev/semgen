@@ -38,6 +38,8 @@ const LABELS: Record<LabPresetId, string> = {
   decode: "Décodage",
   balloon: "Ballon",
   bubble: "Bulle",
+  marker: "Marqueur",
+  comic: "BD",
   poster: "Affiche",
   newsprint: "Journal",
   number: "Chiffre géant",

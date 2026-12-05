@@ -177,6 +177,20 @@ export const textLookSchema = z.object({
     })
     .nullable()
     .optional(),
+  // a wavy marker line drawn under the word once it is said, from left to right
+  squiggle: z
+    .object({
+      color: colorSchema,
+      widthEm: z.number().min(0.01).max(0.2),
+      drawMs: z.number().int().min(100).max(1500),
+    })
+    .nullable()
+    .optional(),
+  // a comic-book star with spiky points bursting out behind the word (a "BOOM!")
+  burst: z
+    .object({ color: colorSchema, edge: colorSchema, spikes: z.number().int().min(8).max(24) })
+    .nullable()
+    .optional(),
   // the first letter in capitals inside an outlined box that locks into place, then the rest of the
   // word unrolls from it (an acronym spelled out)
   initialBox: z

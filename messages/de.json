@@ -294,7 +294,9 @@
       "ghost": "Geist",
       "decode": "Entschlüsseln",
       "balloon": "Ballon",
-      "bubble": "Sprechblase"
+      "bubble": "Sprechblase",
+      "marker": "Marker",
+      "comic": "Comic"
     },
     "personalize": "Stil anpassen",
     "colorsHelp": "Ändere die Farbe des Textes und die des Schlüsselworts.",

@@ -294,7 +294,9 @@
       "ghost": "Hayalet",
       "decode": "Şifre çözme",
       "balloon": "Balon",
-      "bubble": "Baloncuk"
+      "bubble": "Baloncuk",
+      "marker": "Fosforlu",
+      "comic": "Çizgi roman"
     },
     "personalize": "Stili özelleştir",
     "colorsHelp": "Metnin ve anahtar kelimenin rengini değiştir.",

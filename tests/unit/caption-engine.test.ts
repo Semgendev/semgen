@@ -18,6 +18,8 @@ import {
   decodedText,
   initialOf,
   ringPath,
+  squigglePath,
+  burstPoints,
   vignetteAmount,
 } from "@/features/captions/remotion/captioned-video";
 import { applyTweaks, hasEcho, hasLight } from "@/features/captions/tweaks";
@@ -372,5 +374,36 @@ describe("magazine wave", () => {
     expect(decodedText("AB, 42!", 0, 3, 0)).toMatch(/^[A-Z]{2}, \d{2}!$/);
     // the scramble changes over time
     expect(decodedText("abcdefgh", 0, 1, 0)).not.toBe(decodedText("abcdefgh", 0, 1, 200));
+  });
+});
+
+describe("magazine wave, step 4", () => {
+  it("draws the marker line from left to right, always the same for the same word", () => {
+    const half = squigglePath(900, 0.5);
+    const full = squigglePath(900, 1);
+    expect(squigglePath(900, 0).split("L")).toHaveLength(1);
+    expect(half.split("L").length).toBeLessThan(full.split("L").length);
+    expect(full).toBe(squigglePath(900, 1));
+    expect(full).not.toBe(squigglePath(3100, 1));
+  });
+
+  it("gives the comic star its points, inside its box", () => {
+    const points = burstPoints(1500, 14).split(" ");
+    expect(points).toHaveLength(28);
+    for (const point of points) {
+      const [x, y] = point.split(",").map(Number);
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x).toBeLessThanOrEqual(100);
+      expect(y).toBeGreaterThanOrEqual(0);
+      expect(y).toBeLessThanOrEqual(100);
+    }
+    expect(burstPoints(1500, 14)).toBe(burstPoints(1500, 14));
+  });
+
+  it("offers the marker and comic styles in the gallery", () => {
+    expect(PRESET_IDS).toContain("marker");
+    expect(PRESET_IDS).toContain("comic");
+    expect(CAPTION_PRESETS.marker.emphasis.squiggle).toBeTruthy();
+    expect(CAPTION_PRESETS.comic.emphasis.burst).toBeTruthy();
   });
 });

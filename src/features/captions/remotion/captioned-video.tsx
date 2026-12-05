@@ -546,6 +546,133 @@ function Ring({
   );
 }
 
+const SQUIGGLE_POINTS = 64;
+const SQUIGGLE_WAVES = 3.5;
+
+// A wavy marker line under a word (in a 100 × 20 box stretched under it), drawn from left to right
+// (drawn from 0 to 1). Its waves start at a seeded place and it climbs a little, like a quick hand
+// stroke; the same word always gets the same line (preview = export).
+export function squigglePath(seed: number, drawn: number): string {
+  const phase = seeded(Math.round(seed), 5) * Math.PI * 2;
+  const pointAt = (t: number) => {
+    const x = 2 + t * 96;
+    const y = 11 + Math.sin(phase + t * SQUIGGLE_WAVES * Math.PI * 2) * 5.5 - 2.5 * t;
+    return `${x.toFixed(2)} ${y.toFixed(2)}`;
+  };
+  const end = Math.min(1, Math.max(0, drawn)) * SQUIGGLE_POINTS;
+  const points = [`M${pointAt(0)}`];
+  for (let index = 1; index <= Math.floor(end); index++)
+    points.push(`L${pointAt(index / SQUIGGLE_POINTS)}`);
+  if (end % 1 > 0) points.push(`L${pointAt(end / SQUIGGLE_POINTS)}`);
+  return points.join(" ");
+}
+
+function Squiggle({
+  squiggle,
+  drawn,
+  fontPx,
+  seed,
+}: {
+  squiggle: NonNullable<TextLook["squiggle"]>;
+  drawn: number;
+  fontPx: number;
+  seed: number;
+}) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 100 20"
+      preserveAspectRatio="none"
+      style={{
+        position: "absolute",
+        left: "-0.06em",
+        top: "86%",
+        width: "calc(100% + 0.12em)",
+        height: "0.32em",
+        overflow: "visible",
+        pointerEvents: "none",
+      }}
+    >
+      <path
+        d={squigglePath(seed, drawn)}
+        fill="none"
+        stroke={squiggle.color}
+        strokeWidth={squiggle.widthEm * fontPx}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
+// A comic-book star (in a 100 × 100 box stretched behind the word): sharp points of uneven length
+// all around, the same for the same word (preview = export).
+export function burstPoints(seed: number, spikes: number): string {
+  const turn = seeded(Math.round(seed), 7) * Math.PI;
+  const points: string[] = [];
+  for (let index = 0; index < spikes * 2; index++) {
+    const angle = turn + (index / (spikes * 2)) * Math.PI * 2;
+    const outer = index % 2 === 0;
+    const radius = outer ? 50 * (0.84 + 0.16 * seeded(Math.round(seed), 11 + index)) : 35;
+    points.push(`${(50 + Math.cos(angle) * radius).toFixed(2)},${(50 + Math.sin(angle) * radius).toFixed(2)}`);
+  }
+  return points.join(" ");
+}
+
+// The star bursts out a moment before the word is said: it overshoots, then settles.
+const BURST_MS = 300;
+
+function Burst({
+  burst,
+  timeMs,
+  fontPx,
+  seed,
+}: {
+  burst: NonNullable<TextLook["burst"]>;
+  timeMs: number;
+  fontPx: number;
+  seed: number;
+}) {
+  const start = seed - ACTIVE_LEAD_MS;
+  const grow = interpolate(timeMs, [start, start + BURST_MS * 0.6, start + BURST_MS], [0, 1.14, 1], clampOpts);
+  if (grow <= 0) return null;
+  const tilt = (seeded(Math.round(seed), 13) - 0.5) * 14;
+  const points = burstPoints(seed, burst.spikes);
+  const shape = (fill: string, shift: number, key: string) => (
+    <polygon
+      key={key}
+      points={points}
+      fill={fill}
+      stroke={burst.edge}
+      strokeWidth={0.07 * fontPx}
+      strokeLinejoin="round"
+      vectorEffect="non-scaling-stroke"
+      transform={shift ? `translate(${shift} ${shift})` : undefined}
+    />
+  );
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      style={{
+        position: "absolute",
+        left: "-0.55em",
+        top: "-0.36em",
+        width: "calc(100% + 1.1em)",
+        height: "calc(100% + 0.72em)",
+        overflow: "visible",
+        pointerEvents: "none",
+        transform: `rotate(${tilt.toFixed(2)}deg) scale(${grow})`,
+      }}
+    >
+      {shape(burst.edge, 3, "shadow")}
+      {shape(burst.color, 0, "star")}
+    </svg>
+  );
+}
+
 // A number counting up to its value while the word comes in: "15 000" shows 0, 2 400, 9 800...
 // The text around the number ("$", "%", "K") and its way of grouping digits stay as they are.
 const NUMBER_PARTS = /^(\D*?)(\d[\d\s.,\u00A0\u202F]*\d|\d)(\D*)$/;
@@ -701,6 +828,14 @@ function Word({
         { ...clampOpts, easing: Easing.inOut(Easing.cubic) },
       )
     : 0;
+  const squiggleDrawn = look.squiggle
+    ? interpolate(
+        timeMs,
+        [word.start + RING_DELAY_MS, word.start + RING_DELAY_MS + look.squiggle.drawMs],
+        [0, 1],
+        { ...clampOpts, easing: Easing.inOut(Easing.cubic) },
+      )
+    : 0;
   const padding = box ? `${box.paddingYEm}em ${box.paddingXEm}em` : undefined;
   // Letters rising from under the baseline stay hidden below it until they reach their place.
   const rising = motion.letters < 1;
@@ -775,6 +910,9 @@ function Word({
     >
       {badge}
       {look.haze ? <Haze haze={look.haze} opacity={motion.opacity} timeMs={timeMs} /> : null}
+      {look.burst ? (
+        <Burst burst={look.burst} timeMs={timeMs} fontPx={fontPx} seed={word.start} />
+      ) : null}
       {look.rays ? (
         <Rays
           rays={look.rays}
@@ -944,6 +1082,14 @@ function Word({
         : null}
       {look.ring && ringDrawn > 0 ? (
         <Ring ring={look.ring} drawn={ringDrawn} fontPx={fontPx} seed={word.start} />
+      ) : null}
+      {look.squiggle && squiggleDrawn > 0 ? (
+        <Squiggle
+          squiggle={look.squiggle}
+          drawn={squiggleDrawn}
+          fontPx={fontPx}
+          seed={word.start}
+        />
       ) : null}
       {splitColors && motion.splitEm > 0.001
         ? splitColors.map((color, index) => {
