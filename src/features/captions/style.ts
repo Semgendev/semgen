@@ -163,6 +163,8 @@ export const textLookSchema = z.object({
     .optional(),
   // a number counts up to its value while the word comes in ("0 → 15 000")
   countUp: z.boolean().optional(),
+  // the letters arrive scrambled and fall into place one after the other (a code being cracked)
+  decode: z.boolean().optional(),
   // its own case (a key word in capitals while the rest of the caption keeps its case)
   textCase: z.enum(["none", "upper", "lower"]).optional(),
   // a ring drawn by hand around the word once it is said, like a marker circling it on paper

@@ -15,6 +15,7 @@ import { paginate } from "@/features/captions/paginate";
 import {
   closingIndex,
   countedText,
+  decodedText,
   initialOf,
   ringPath,
   vignetteAmount,
@@ -345,5 +346,31 @@ describe("third wave, second step", () => {
     expect(CAPTION_PRESETS.blend.blend).toBe("difference");
     expect(captionStyleSchema.safeParse(CAPTION_PRESETS.blend).success).toBe(true);
     expect(captionStyleSchema.safeParse(CAPTION_PRESETS.initials).success).toBe(true);
+  });
+});
+
+describe("magazine wave", () => {
+  it("every new style is valid and has a key word in another family", () => {
+    for (const id of ["vogue", "cover", "script", "column", "kiosk"] as const) {
+      const style = CAPTION_PRESETS[id];
+      expect(captionStyleSchema.safeParse(style).success).toBe(true);
+      expect(style.emphasis.font).not.toBe(style.base.font);
+      expect(style.emphasis.sizePct).toBeGreaterThanOrEqual(style.base.sizePct * 2);
+    }
+    for (const id of ["dare", "chip", "shot", "ghost", "decode"] as const) {
+      expect(captionStyleSchema.safeParse(CAPTION_PRESETS[id]).success).toBe(true);
+    }
+  });
+
+  it("decodes letters one after the other, the same way every time", () => {
+    expect(decodedText("Bonjour", 1, 10, 0)).toBe("Bonjour");
+    const half = decodedText("Bonjour", 0.5, 10, 120);
+    expect(half.slice(0, 3)).toBe("Bon");
+    expect(half).toHaveLength(7);
+    expect(decodedText("Bonjour", 0.5, 10, 120)).toBe(half);
+    // same kind of letter, punctuation kept
+    expect(decodedText("AB, 42!", 0, 3, 0)).toMatch(/^[A-Z]{2}, \d{2}!$/);
+    // the scramble changes over time
+    expect(decodedText("abcdefgh", 0, 1, 0)).not.toBe(decodedText("abcdefgh", 0, 1, 200));
   });
 });

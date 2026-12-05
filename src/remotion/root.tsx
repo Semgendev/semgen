@@ -38,7 +38,13 @@ function ExportVideo(props: ExportProps) {
         reframe={track && props.source ? { track, source: props.source } : null}
       />
       {props.captions === "none" ? null : (
-        <CaptionLayer pages={pages} style={style} moves={moves} segments={edit?.segments} />
+        <CaptionLayer
+          pages={pages}
+          style={style}
+          moves={moves}
+          segments={edit?.segments}
+          face={track && props.source ? { track, source: props.source } : null}
+        />
       )}
       {props.watermark ? <Watermark width={props.width} height={props.height} /> : null}
     </AbsoluteFill>

@@ -26,6 +26,18 @@ import { demoWords } from "./demo-words";
 // text, in slow motion or frame by frame, with live settings. Used to tune the "feeling".
 
 const LABELS: Record<LabPresetId, string> = {
+  vogue: "Magazine",
+  cover: "Couverture",
+  script: "Mot manuscrit",
+  column: "Chronique",
+  kiosk: "Kiosque",
+  dare: "Défi rouge",
+  chip: "Puce sombre",
+  shot: "Plan par plan",
+  ghost: "Fantôme",
+  decode: "Décodage",
+  balloon: "Ballon",
+  bubble: "Bulle",
   poster: "Affiche",
   newsprint: "Journal",
   number: "Chiffre géant",

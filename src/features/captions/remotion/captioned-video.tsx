@@ -21,6 +21,8 @@ import type { EditedTimeline } from "../../edit/edited";
 import { EditedVideo, type Reframe } from "../../edit/remotion/edited-video";
 import { previewSoundUrl } from "../../edit/sounds";
 import { toSource, type KeptSegment } from "../../edit/timeline";
+import { cropAround, trackAt } from "../../reframe/track";
+import { faceSafeY } from "../face-safe";
 import { fitScale, MAX_BLOCK_HEIGHT_PCT, measureText, safeCenterY } from "../fit";
 import {
   ARABIC_TEXT,
@@ -562,6 +564,36 @@ export function countedText(text: string, progress: number): string {
 }
 
 const COUNT_MS = 700;
+
+// Scrambled letters: until a letter is "cracked" it shows another one of the same kind, changing
+// every DECODE_TICK_MS. Pure (seeded), so the preview and the export show the same letters.
+const DECODE_MS = 520;
+const DECODE_TICK_MS = 55;
+const DECODE_UPPER = "ABCDEFGHKMNPRSTUVXZ";
+const DECODE_LOWER = "abcdefghkmnprstuvxz";
+const DECODE_DIGITS = "0123456789";
+
+export function decodedText(text: string, progress: number, seed: number, timeMs: number): string {
+  if (progress >= 1) return text;
+  const letters = Array.from(text);
+  const cracked = Math.floor(progress * letters.length);
+  const tick = Math.floor(timeMs / DECODE_TICK_MS);
+  return letters
+    .map((letter, index) => {
+      if (index < cracked) return letter;
+      const pool = /d/.test(letter)
+        ? DECODE_DIGITS
+        : /[A-Z]/.test(letter)
+          ? DECODE_UPPER
+          : /[a-z]/.test(letter)
+            ? DECODE_LOWER
+            : null;
+      // accented letters, other scripts and punctuation stay as they are
+      if (!pool) return letter;
+      return pool[Math.floor(seeded(Math.round(seed) + tick, index) * pool.length)] ?? letter;
+    })
+    .join("");
+}
 const EXTRUDE_STEPS = 8;
 
 function Word({
@@ -648,7 +680,18 @@ function Word({
         },
       )
     : 1;
-  const text = countedText(applyCase(word.text, look.textCase ?? style.textCase), counting);
+  const decoding = look.decode
+    ? interpolate(timeMs, [word.start - ACTIVE_LEAD_MS, word.start - ACTIVE_LEAD_MS + DECODE_MS], [0, 1], {
+        ...clampOpts,
+        easing: Easing.out(Easing.quad),
+      })
+    : 1;
+  const text = decodedText(
+    countedText(applyCase(word.text, look.textCase ?? style.textCase), counting),
+    decoding,
+    word.start,
+    timeMs,
+  );
   const initial = initialOf(look, text, word.start, timeMs);
   const ringDrawn = look.ring
     ? interpolate(
@@ -1458,10 +1501,13 @@ export function CaptionLayer({
   moves,
   editor,
   segments,
-}: Omit<CaptionedVideoProps, "videoSrc" | "edit" | "soundUrl"> & {
+  face,
+}: Omit<CaptionedVideoProps, "videoSrc" | "edit" | "soundUrl" | "fit" | "reframe"> & {
   // parts of the source kept by the auto-edit: the captions follow the source time, so they stay
   // with the voice (and moved texts keep their keys) whatever is cut
   segments?: KeptSegment[];
+  // the frame is cut around the person: a caption that would cover their face moves off it
+  face?: Reframe | null;
 }) {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -1479,11 +1525,18 @@ export function CaptionLayer({
 
   const blocks = visiblePageIndices(pages, timeMs, exitMs(style)).map((index) => {
     const page = pages[index];
-    return page ? (
+    if (!page) return null;
+    // where the face is when the caption comes in (source time, like the reframe of the video)
+    const faceY = face
+      ? cropAround(trackAt(face.track, page.start), face.source, { width, height }).originY / 100
+      : null;
+    const y = faceSafeY(style.position.y, faceY);
+    const placed = y === style.position.y ? style : { ...style, position: { ...style.position, y } };
+    return (
       <PageBlock
         key={index}
         page={page}
-        style={style}
+        style={placed}
         timeMs={timeMs}
         width={width}
         height={height}
@@ -1491,7 +1544,7 @@ export function CaptionLayer({
         moves={moves}
         editor={editor}
       />
-    ) : null;
+    );
   });
   const vignette = vignetteAmount(pages, style, timeMs);
   const shade =
@@ -1645,6 +1698,7 @@ export function CaptionedVideo({
         moves={moves}
         editor={editor}
         segments={edit?.segments}
+        face={fit === "blur" ? null : reframe}
       />
     </AbsoluteFill>
   );
