@@ -25,6 +25,8 @@ const SIGNED_URL_SECONDS = 60 * 60;
 // same picture). Never blocks anything: with no copy, the export simply reads the original.
 export const createWorkingCopy = task({
   id: "create-working-copy",
+  // FFmpeg on a 1080p+ video needs more than the default 0.5 GB (killed: TASK_PROCESS_OOM_KILLED)
+  machine: "medium-1x",
   maxDuration: 60 * 20,
   retry: { maxAttempts: 1 },
   run: async (payload: unknown) => {

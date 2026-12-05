@@ -24,6 +24,8 @@ const SIGNED_URL_SECONDS = 60 * 60;
 // browser-safe, otherwise converts it to H.264/AAC (HDR tone-mapped). The original is never touched.
 export const createVideoPreview = task({
   id: "create-video-preview",
+  // FFmpeg on a 1080p+ video needs more than the default 0.5 GB (killed: TASK_PROCESS_OOM_KILLED)
+  machine: "medium-1x",
   maxDuration: 60 * 15,
   retry: { maxAttempts: 1 },
   // Timeout or crash: the catch below never ran, so the page would spin forever.
