@@ -237,7 +237,6 @@
     "livePreview": "معاينة مباشرة",
     "tabStyles": "النمط",
     "tabTranscription": "التفريغ النصي",
-    "moreTabs": "خيارات أخرى",
     "saveFailed": "تعذّر حفظ النمط. يُرجى المحاولة مرة أخرى.",
     "colorsTitle": "الألوان",
     "textColor": "النص",
@@ -376,7 +375,10 @@
       "volume": "تغيير مستوى الصوت",
       "seek": "الموضع في الفيديو"
     },
-    "tabEdit": "المونتاج"
+    "tabEdit": "المونتاج",
+    "drawerOpen": "افتح اللوحة",
+    "drawerClose": "صغّر اللوحة",
+    "tabsLabel": "أدوات المحرر"
   },
   "export": {
     "button": "تصدير",

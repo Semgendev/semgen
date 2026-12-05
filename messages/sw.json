@@ -237,7 +237,6 @@
     "livePreview": "Hakiki ya moja kwa moja",
     "tabStyles": "Mtindo",
     "tabTranscription": "Unukuzi",
-    "moreTabs": "Chaguo zaidi",
     "saveFailed": "Mtindo haukuweza kuhifadhiwa. Tafadhali jaribu tena.",
     "colorsTitle": "Rangi",
     "textColor": "Maandishi",
@@ -376,7 +375,10 @@
       "volume": "Badilisha sauti",
       "seek": "Mahali kwenye video"
     },
-    "tabEdit": "Uhariri"
+    "tabEdit": "Uhariri",
+    "drawerOpen": "Fungua paneli",
+    "drawerClose": "Punguza paneli",
+    "tabsLabel": "Zana za kihariri"
   },
   "export": {
     "button": "Hamisha",

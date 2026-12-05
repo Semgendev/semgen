@@ -93,6 +93,8 @@
   }
   html {
     @apply font-sans;
+    /* no pinch or double-tap zoom (iOS Safari ignores user-scalable=no) */
+    touch-action: pan-x pan-y;
   }
   h1,
   h2,

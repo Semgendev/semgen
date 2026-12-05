@@ -237,7 +237,6 @@
     "livePreview": "लाइव प्रीव्यू",
     "tabStyles": "स्टाइल",
     "tabTranscription": "ट्रांसक्रिप्शन",
-    "moreTabs": "और विकल्प",
     "saveFailed": "स्टाइल सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।",
     "colorsTitle": "रंग",
     "textColor": "टेक्स्ट",
@@ -376,7 +375,10 @@
       "volume": "आवाज़ बदलें",
       "seek": "वीडियो में स्थिति"
     },
-    "tabEdit": "एडिट"
+    "tabEdit": "एडिट",
+    "drawerOpen": "पैनल खोलें",
+    "drawerClose": "पैनल छोटा करें",
+    "tabsLabel": "एडिटर के टूल"
   },
   "export": {
     "button": "एक्सपोर्ट",

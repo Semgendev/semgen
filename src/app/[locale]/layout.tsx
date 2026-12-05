@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
@@ -75,6 +75,15 @@ const notoDevanagari = localFont({
 const SCRIPT_FONT_CLASS: Record<string, string> = {
   ar: notoArabic.variable,
   hi: notoDevanagari.variable,
+};
+
+// The app behaves like an app on a phone: no pinch zoom (the editor relies on touch gestures).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {

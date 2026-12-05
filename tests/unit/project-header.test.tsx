@@ -26,7 +26,7 @@ describe("StudioTabs", () => {
 
   it("shows every tab and reports the one clicked", async () => {
     const onChange = vi.fn();
-    render(<StudioTabs tabs={tabs} value="styles" onChange={onChange} moreLabel="More" />);
+    render(<StudioTabs tabs={tabs} value="styles" onChange={onChange} label="Tools" />);
     expect(screen.getByRole("tab", { name: "Style" })).toHaveAttribute("aria-selected", "true");
     await userEvent.click(screen.getByRole("tab", { name: "Transcription" }));
     expect(onChange).toHaveBeenCalledWith("transcription");

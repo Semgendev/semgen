@@ -237,7 +237,6 @@
     "livePreview": "Live-Vorschau",
     "tabStyles": "Stil",
     "tabTranscription": "Transkription",
-    "moreTabs": "Weitere Optionen",
     "saveFailed": "Der Stil konnte nicht gespeichert werden. Bitte versuche es erneut.",
     "colorsTitle": "Farben",
     "textColor": "Text",
@@ -376,7 +375,10 @@
       "volume": "Lautstärke ändern",
       "seek": "Position im Video"
     },
-    "tabEdit": "Schnitt"
+    "tabEdit": "Schnitt",
+    "drawerOpen": "Bereich öffnen",
+    "drawerClose": "Bereich einklappen",
+    "tabsLabel": "Werkzeuge des Editors"
   },
   "export": {
     "button": "Exportieren",

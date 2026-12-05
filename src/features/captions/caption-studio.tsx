@@ -69,6 +69,7 @@ import { CAPTION_PRESETS, CARD_LIGHTS, DEFAULT_PRESET, PRESET_IDS, type PresetId
 import { SettingsPanel } from "./settings-panel";
 import { PANEL_CARD, StylePanel } from "./style-panel";
 import { StudioGuide } from "./studio-guide";
+import { StudioDrawer } from "./studio-drawer";
 import { StudioTabs, type TabId } from "./studio-tabs";
 import { applyTweaks, hasEcho, hasLight, hasTweaks, type CaptionTweaks } from "./tweaks";
 
@@ -130,16 +131,35 @@ export function CaptionStudio({
   // the moves as they were when the drag started (the drag gives a distance from there)
   const dragBase = useRef<StyleMoves | undefined | null>(null);
   const videoCard = useRef<HTMLDivElement>(null);
-  // On a phone the controls open as a sheet at the bottom: once it is there (and the page keeps room
-  // below, see pb- on the grid), the video is brought up just under the header, above the sheet.
-  const moving = picked !== null;
+  // On a phone the panel is a drawer under the video (studio-drawer.tsx): a text picked on the video
+  // opens it with the move controls; the video shrinks above it and stays whole.
+  const studio = useRef<HTMLDivElement>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [pickedBefore, setPickedBefore] = useState(false);
+  if ((picked !== null) !== pickedBefore) {
+    setPickedBefore(picked !== null);
+    if (picked !== null) setDrawerOpen(true);
+  }
+  // On a phone, everything on the screen but the video picture (header, title, timeline, buttons):
+  // the picture takes what is left above the drawer.
   useEffect(() => {
-    if (!moving || !window.matchMedia("(max-width: 1023px)").matches) return;
-    const frame = requestAnimationFrame(() =>
-      videoCard.current?.scrollIntoView({ block: "start", behavior: "smooth" }),
-    );
-    return () => cancelAnimationFrame(frame);
-  }, [moving]);
+    const card = videoCard.current;
+    if (!card) return;
+    const measure = () => {
+      const picture = card.querySelector<HTMLElement>("[data-player-picture]");
+      const top = card.getBoundingClientRect().top + window.scrollY;
+      const around = card.offsetHeight - (picture?.offsetHeight ?? 0);
+      studio.current?.style.setProperty("--video-top", `${Math.round(top + around + 8)}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(card);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
   // an animation was just chosen: the settings preview plays it once (id changes at every click)
   const [replay, setReplay] = useState<{ id: number; mode: "once" | "stop" } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -278,13 +298,6 @@ export function CaptionStudio({
     save(next, colors, {}, 0);
     // the new style is seen moving at once: a paused video plays on from where it is
     if (!player.isPlaying()) player.togglePlay();
-    // On a phone the list of styles is below the video: the page was scrolled down to reach the
-    // card, so the video is brought back into view to see the style at work.
-    if (window.matchMedia("(max-width: 1023px)").matches) {
-      requestAnimationFrame(() =>
-        videoCard.current?.scrollIntoView({ block: "start", behavior: "smooth" }),
-      );
-    }
   }
 
   function recolor(next: CaptionColors) {
@@ -615,8 +628,12 @@ export function CaptionStudio({
 
   // On the transcript tab, the move window sits in the top right corner of the list (small, the
   // lines stay readable); on the styles tab it takes the place of the panel, as before.
+  // (on a phone it is always in the drawer)
   const moveSlot =
-    picked && tab === "transcription" && typeof document !== "undefined"
+    picked &&
+    tab === "transcription" &&
+    typeof window !== "undefined" &&
+    window.matchMedia("(min-width: 1024px)").matches
       ? document.querySelector<HTMLElement>("[data-move-slot]")
       : null;
 
@@ -662,8 +679,6 @@ export function CaptionStudio({
         onDone={() => setPicked(null)}
       />
     ) : null;
-  const MOVE_SHEET =
-    "bg-surface border-border fixed inset-x-0 bottom-0 z-40 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-t-2xl border-t p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg lg:static lg:z-auto lg:max-h-none";
 
   // no text yet: the video shows no caption, say why and where to start
   const needsText = words.length === 0 && transcriptionSlot !== null;
@@ -673,46 +688,46 @@ export function CaptionStudio({
   // The video card takes 6/13 of the width plus 30 px, for a wider timeline.
   return (
     <div
+      ref={studio}
       data-moving={picked ? "true" : undefined}
-      className="grid gap-5 [--studio-offset:5.6rem] max-lg:data-[moving=true]:pb-[20rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,calc((100%_-_1.25rem)*6/13_+_30px))] lg:items-start"
+      className="grid gap-5 [--studio-offset:5.6rem] max-lg:gap-0 max-lg:pb-(--sheet-h,5.5rem) lg:grid-cols-[minmax(0,1fr)_minmax(0,calc((100%_-_1.25rem)*6/13_+_30px))] lg:items-start"
     >
       <div className="order-2 lg:sticky lg:top-[4.75rem] lg:order-1 lg:h-[calc(100dvh-var(--studio-offset))]">
-        <div className={PANEL_CARD}>
-          <StudioTabs
-            tabs={[
-              ...(transcriptionSlot
-                ? [{ id: "transcription" as const, label: t("tabTranscription") }]
-                : []),
-              { id: "styles", label: t("tabStyles") },
-              { id: "edit", label: t("tabEdit") },
-            ]}
-            value={tab}
-            onChange={(next) => {
-              setPicked(null);
-              setTab(next);
-            }}
-            moreLabel={t("moreTabs")}
-          />
+        <StudioDrawer
+          root={studio}
+          open={drawerOpen}
+          onOpenChange={setDrawerOpen}
+          className={PANEL_CARD}
+          handleLabel={drawerOpen ? t("drawerClose") : t("drawerOpen")}
+          bar={
+            <StudioTabs
+              tabs={[
+                ...(transcriptionSlot
+                  ? [{ id: "transcription" as const, label: t("tabTranscription") }]
+                  : []),
+                { id: "styles", label: t("tabStyles") },
+                { id: "edit", label: t("tabEdit") },
+              ]}
+              value={tab}
+              onChange={(next) => {
+                setPicked(null);
+                setTab(next);
+                setDrawerOpen(true);
+              }}
+              label={t("tabsLabel")}
+            />
+          }
+        >
           {/* A text touched on the video: its controls take the place of the panel (on a phone, a
               sheet at the bottom of the screen, so the video stays in view above it). */}
           {moveContent && !moveSlot ? (
-            <div
-              className={cn(
-                MOVE_SHEET,
-                "lg:flex-1 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-4 lg:shadow-none",
-              )}
-            >
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 lg:p-4">
               {moveContent}
             </div>
           ) : null}
           {moveContent && moveSlot
             ? createPortal(
-                <div
-                  className={cn(
-                    MOVE_SHEET,
-                    "pointer-events-auto lg:max-h-none lg:w-80 lg:shrink-0 lg:rounded-xl lg:border lg:p-3 lg:shadow-lg",
-                  )}
-                >
+                <div className="bg-surface border-border pointer-events-auto w-80 shrink-0 overflow-y-auto overscroll-contain rounded-xl border p-3 shadow-lg">
                   {moveContent}
                 </div>,
                 moveSlot,
@@ -782,16 +797,17 @@ export function CaptionStudio({
               />
             </>
           )}
-        </div>
+        </StudioDrawer>
       </div>
 
       {/* right: the video in a card as tall as the left panel; it never moves while the panel scrolls */}
       <div
         ref={videoCard}
         data-moving={picked ? "true" : undefined}
-        className="bg-surface border-border order-1 flex scroll-mt-28 flex-col items-center justify-center gap-2 rounded-2xl border p-3 [--player-room:14.82rem] max-lg:data-[moving=true]:[--player-room:30.5rem] lg:sticky lg:top-[4.75rem] lg:order-2 lg:h-[calc(100dvh-var(--studio-offset))]"
+        className="bg-surface border-border order-1 flex scroll-mt-28 flex-col items-center justify-center gap-2 rounded-2xl border p-3 [--player-room:14.82rem] max-lg:[--player-room:calc(var(--sheet-h,5.5rem)+var(--video-top,16rem))] lg:sticky lg:top-[4.75rem] lg:order-2 lg:h-[calc(100dvh-var(--studio-offset))]"
       >
-        <div className="w-full shrink-0">{titleSlot}</div>
+        {/* on a phone the name takes room above the video: it is shown on a computer only */}
+        <div className="w-full shrink-0 max-lg:hidden">{titleSlot}</div>
         <CaptionPlayer
           src={src}
           style={current}
@@ -804,7 +820,10 @@ export function CaptionStudio({
         {words.length > 0 ? (
           <p
             aria-hidden={picked ? true : undefined}
-            className={cn("text-text-3 shrink-0 text-center text-xs", picked && "invisible")}
+            className={cn(
+              "text-text-3 shrink-0 text-center text-xs max-lg:hidden",
+              picked && "invisible",
+            )}
           >
             {t("move.hint")}
           </p>

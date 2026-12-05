@@ -17,6 +17,8 @@
   "observability": {
     "enabled": true
   },
+  // no __name() helpers: Next.js inlines some functions as text in the page (they would throw)
+  "keep_names": false,
   "workers_dev": true,
   "preview_urls": false,
   "vars": {

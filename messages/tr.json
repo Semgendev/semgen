@@ -237,7 +237,6 @@
     "livePreview": "Canlı önizleme",
     "tabStyles": "Stil",
     "tabTranscription": "Transkripsiyon",
-    "moreTabs": "Daha fazla seçenek",
     "saveFailed": "Stil kaydedilemedi. Lütfen tekrar dene.",
     "colorsTitle": "Renkler",
     "textColor": "Metin",
@@ -376,7 +375,10 @@
       "volume": "Sesi ayarla",
       "seek": "Videodaki konum"
     },
-    "tabEdit": "Kurgu"
+    "tabEdit": "Kurgu",
+    "drawerOpen": "Paneli aç",
+    "drawerClose": "Paneli küçült",
+    "tabsLabel": "Düzenleyici araçları"
   },
   "export": {
     "button": "Dışa aktar",

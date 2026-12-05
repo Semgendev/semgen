@@ -237,7 +237,6 @@
     "livePreview": "Live preview",
     "tabStyles": "Style",
     "tabTranscription": "Transcription",
-    "moreTabs": "More options",
     "saveFailed": "The style could not be saved. Please try again.",
     "colorsTitle": "Colours",
     "textColor": "Text",
@@ -376,7 +375,10 @@
       "volume": "Change volume",
       "seek": "Position in the video"
     },
-    "tabEdit": "Edit"
+    "tabEdit": "Edit",
+    "drawerOpen": "Open the panel",
+    "drawerClose": "Collapse the panel",
+    "tabsLabel": "Editor tools"
   },
   "export": {
     "button": "Export",

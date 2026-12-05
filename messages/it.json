@@ -237,7 +237,6 @@
     "livePreview": "Anteprima dal vivo",
     "tabStyles": "Stile",
     "tabTranscription": "Trascrizione",
-    "moreTabs": "Altre opzioni",
     "saveFailed": "Non è stato possibile salvare lo stile. Riprova.",
     "colorsTitle": "Colori",
     "textColor": "Testo",
@@ -376,7 +375,10 @@
       "volume": "Cambia il volume",
       "seek": "Posizione nel video"
     },
-    "tabEdit": "Montaggio"
+    "tabEdit": "Montaggio",
+    "drawerOpen": "Apri il pannello",
+    "drawerClose": "Riduci il pannello",
+    "tabsLabel": "Strumenti dell’editor"
   },
   "export": {
     "button": "Esporta",

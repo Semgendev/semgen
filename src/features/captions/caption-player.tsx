@@ -308,6 +308,7 @@ export function CaptionPlayer({
     <div ref={box} className="flex w-full flex-col items-center gap-2">
       {/* The video picture: it may be made smaller (tall videos, see above). The timeline is not. */}
       <div
+        data-player-picture
         className="w-full"
         style={{
           // height kept for the rest of the page (--player-room, more on a phone while a text is moved)
