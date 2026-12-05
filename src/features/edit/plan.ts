@@ -9,7 +9,15 @@ import { keptSegments, type KeptSegment } from "./timeline";
 export const ZOOM_MODES = ["off", "subtle", "dynamic"] as const;
 export type ZoomMode = (typeof ZOOM_MODES)[number];
 
-export const TRANSITION_MODES = ["off", "auto", "punch", "flash", "blur", "whip", "glitch"] as const;
+export const TRANSITION_MODES = [
+  "off",
+  "auto",
+  "punch",
+  "flash",
+  "blur",
+  "whip",
+  "glitch",
+] as const;
 export type TransitionMode = (typeof TRANSITION_MODES)[number];
 
 export const TEXT_MOTIONS = ["style", "varied"] as const;

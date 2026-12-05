@@ -375,7 +375,8 @@
       "rate": "Badilisha kasi",
       "volume": "Badilisha sauti",
       "seek": "Mahali kwenye video"
-    }
+    },
+    "tabEdit": "Uhariri"
   },
   "export": {
     "button": "Hamisha",
@@ -479,6 +480,72 @@
       "invalid": "Chaguo la lugha si sahihi.",
       "unauthorized": "Ingia tena ili kuendelea.",
       "unknown": "Hitilafu imetokea, jaribu tena."
+    }
+  },
+  "edit": {
+    "magicTitle": "Uhariri wa kiotomatiki",
+    "magicHelp": "Hukata ukimya, kusita na marudio mabaya, kisha huongeza zoom, mipito na sauti. Rekebisha kila kitu hapa chini.",
+    "magicButton": "Hariri video yangu kwa mbofyo 1",
+    "needsText": "Kwanza nakili video kwa maandishi: uhariri unategemea maneno.",
+    "saving": "Inahifadhi…",
+    "saved": "Imehifadhiwa",
+    "saveFailed": "Imeshindwa kuhifadhi. Jaribu tena.",
+    "cutsTitle": "Mikato",
+    "cutsSummary": "{count, plural, one {mkato #} other {mikato #}} · {saved}",
+    "notAnalyzed": "Bado haijachambuliwa",
+    "cutsHelp": "Kila mkato unaweza kuzimwa. Vipokea sauti vinacheza sehemu hiyo.",
+    "paceTitle": "Kasi",
+    "paces": {
+      "gentle": "Taratibu",
+      "normal": "Kawaida",
+      "dynamic": "Haraka"
+    },
+    "analyze": "Chambua na ukate",
+    "analyzeAgain": "Chambua tena",
+    "durationLine": "Muda: {before} → {after} ({saved} pungufu)",
+    "kinds": {
+      "silence": "Ukimya",
+      "filler": "Kusita (eh…)",
+      "stutter": "Maneno yaliyorudiwa",
+      "retake": "Marudio mabaya",
+      "manual": "Mikato ya mkono"
+    },
+    "kindCount": "{on}/{total}",
+    "listTitle": "Mikato yote",
+    "cutToggle": "{kind} saa {at}",
+    "listen": "Sikiliza mkato wa {at}",
+    "listenHint": "Sikiliza sehemu hii",
+    "showAll": "Onyesha yote ({count})",
+    "seconds": "sek {value}",
+    "zoomTitle": "Zoom ya kiotomatiki",
+    "zoomHelp": "Hubadilisha fremu kila mkato na kukuza maneno muhimu, kwa video changamfu.",
+    "zooms": {
+      "off": "Hakuna",
+      "subtle": "Taratibu",
+      "dynamic": "Haraka"
+    },
+    "transitionsTitle": "Mipito",
+    "transitionsHelp": "Kwenye mikato mikubwa tu, ili jicho lisichoke.",
+    "transitions": {
+      "off": "Hakuna",
+      "auto": "Mchanganyiko (auto)",
+      "punch": "Punch",
+      "flash": "Mwako",
+      "blur": "Ukungu",
+      "whip": "Mfyatuo",
+      "glitch": "Glitch"
+    },
+    "soundTitle": "Ubunifu wa sauti",
+    "soundHelp": "Sauti hafifu hufuata mipito, zoom na kuingia kwa maandishi.",
+    "soundToggle": "Ongeza athari za sauti",
+    "soundVolume": "Sauti ya athari",
+    "on": "Imewashwa",
+    "off": "Imezimwa",
+    "textMotionTitle": "Mwendo wa maandishi",
+    "textMotionHelp": "“Mchanganyiko” hubadilisha uingiaji wa kila manukuu; sauti hufuata mwendo.",
+    "textMotions": {
+      "style": "Ya mtindo",
+      "varied": "Mchanganyiko"
     }
   }
 }

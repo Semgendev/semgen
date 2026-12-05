@@ -375,7 +375,8 @@
       "rate": "Changer la vitesse",
       "volume": "Changer le volume",
       "seek": "Position dans la vidéo"
-    }
+    },
+    "tabEdit": "Montage"
   },
   "export": {
     "button": "Exporter",
@@ -479,6 +480,72 @@
       "invalid": "Choix de langues invalide.",
       "unauthorized": "Reconnecte-toi pour continuer.",
       "unknown": "Une erreur est survenue, réessaie."
+    }
+  },
+  "edit": {
+    "magicTitle": "Montage automatique",
+    "magicHelp": "Coupe les blancs, les hésitations et les prises ratées, puis ajoute zooms, transitions et sons. Tout se règle ensuite ci-dessous.",
+    "magicButton": "Monter ma vidéo en 1 clic",
+    "needsText": "Transcris d’abord la vidéo : le montage s’appuie sur les mots.",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "saveFailed": "Échec de l’enregistrement. Réessaie.",
+    "cutsTitle": "Coupes",
+    "cutsSummary": "{count, plural, one {# coupe} other {# coupes}} · {saved}",
+    "notAnalyzed": "Pas encore analysé",
+    "cutsHelp": "Chaque coupe peut être désactivée. Le casque fait écouter le passage.",
+    "paceTitle": "Rythme",
+    "paces": {
+      "gentle": "Doux",
+      "normal": "Normal",
+      "dynamic": "Dynamique"
+    },
+    "analyze": "Analyser et couper",
+    "analyzeAgain": "Analyser à nouveau",
+    "durationLine": "Durée : {before} → {after} ({saved} en moins)",
+    "kinds": {
+      "silence": "Blancs",
+      "filler": "Hésitations (euh…)",
+      "stutter": "Mots répétés",
+      "retake": "Prises ratées",
+      "manual": "Coupes à la main"
+    },
+    "kindCount": "{on}/{total}",
+    "listTitle": "Toutes les coupes",
+    "cutToggle": "{kind} à {at}",
+    "listen": "Écouter la coupe à {at}",
+    "listenHint": "Écouter ce passage",
+    "showAll": "Tout afficher ({count})",
+    "seconds": "{value} s",
+    "zoomTitle": "Zoom automatique",
+    "zoomHelp": "Recadre à chaque coupe et zoome sur les mots forts, pour une vidéo vivante.",
+    "zooms": {
+      "off": "Aucun",
+      "subtle": "Doux",
+      "dynamic": "Dynamique"
+    },
+    "transitionsTitle": "Transitions",
+    "transitionsHelp": "Sur les grandes coupes seulement, pour ne pas fatiguer l’œil.",
+    "transitions": {
+      "off": "Aucune",
+      "auto": "Variées (auto)",
+      "punch": "Punch",
+      "flash": "Flash",
+      "blur": "Flou",
+      "whip": "Glissé rapide",
+      "glitch": "Glitch"
+    },
+    "soundTitle": "Sound design",
+    "soundHelp": "Des sons discrets suivent les transitions, les zooms et l’arrivée des textes.",
+    "soundToggle": "Ajouter des effets sonores",
+    "soundVolume": "Volume des effets",
+    "on": "Activé",
+    "off": "Désactivé",
+    "textMotionTitle": "Animation des textes",
+    "textMotionHelp": "« Variée » change l’entrée de chaque sous-titre ; le son suit l’animation.",
+    "textMotions": {
+      "style": "Celle du style",
+      "varied": "Variée"
     }
   }
 }

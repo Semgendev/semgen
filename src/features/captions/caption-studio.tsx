@@ -19,6 +19,10 @@ import { saveCustomColors } from "@/features/preferences/actions";
 import { MAX_CUSTOM_COLORS } from "@/features/preferences/schemas";
 
 import { usePlayerControls } from "@/features/projects/player";
+import { setEditPlan } from "@/features/edit/actions";
+import { EditPanel } from "@/features/edit/edit-panel";
+import type { EditPlan } from "@/features/edit/plan";
+import type { TranscriptWord } from "@/features/transcription/types";
 
 import { setCaptionStyle } from "./actions";
 import {
@@ -88,6 +92,9 @@ export function CaptionStudio({
   initialCustomColors,
   titleSlot,
   transcriptionSlot,
+  initialEditPlan,
+  durationMs,
+  sourceWords,
 }: {
   projectId: string;
   src: string;
@@ -99,6 +106,10 @@ export function CaptionStudio({
   titleSlot: ReactNode;
   // null when the project has no video to transcribe: the tab is not shown
   transcriptionSlot: ReactNode | null;
+  // the auto-edit (cuts, zoom, transitions, sounds), found on the words of the original transcript
+  initialEditPlan: EditPlan;
+  durationMs: number;
+  sourceWords: Pick<TranscriptWord, "text" | "start" | "end">[];
 }) {
   const t = useTranslations("captions");
   const words = useCaptionWords();
@@ -146,6 +157,39 @@ export function CaptionStudio({
     publishTranscriptVisible?.(tab === "transcription");
   }, [publishTranscriptVisible, tab]);
   const [, startSaving] = useTransition();
+
+  // The auto-edit: applied at once on the video, saved a moment after the last change.
+  const [editPlan, setEditPlanState] = useState<EditPlan>(initialEditPlan);
+  const [editSave, setEditSave] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const editTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const editPending = useRef<EditPlan | null>(null);
+  const flushEdit = useCallback(() => {
+    if (editTimer.current) clearTimeout(editTimer.current);
+    editTimer.current = null;
+    const waiting = editPending.current;
+    editPending.current = null;
+    if (waiting) void setEditPlan(projectId, waiting);
+  }, [projectId]);
+  useEffect(() => {
+    window.addEventListener("pagehide", flushEdit);
+    return () => {
+      window.removeEventListener("pagehide", flushEdit);
+      flushEdit();
+    };
+  }, [flushEdit]);
+  function changeEdit(next: EditPlan) {
+    setEditPlanState(next);
+    setEditSave("saving");
+    editPending.current = next;
+    if (editTimer.current) clearTimeout(editTimer.current);
+    editTimer.current = setTimeout(() => {
+      editTimer.current = null;
+      editPending.current = null;
+      void setEditPlan(projectId, next).then((result) =>
+        setEditSave(result.ok ? "saved" : "error"),
+      );
+    }, SAVE_DELAY_MS);
+  }
   const publishSave = usePublishMovesSave();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -640,6 +684,7 @@ export function CaptionStudio({
                 ? [{ id: "transcription" as const, label: t("tabTranscription") }]
                 : []),
               { id: "styles", label: t("tabStyles") },
+              { id: "edit", label: t("tabEdit") },
             ]}
             value={tab}
             onChange={(next) => {
@@ -683,7 +728,18 @@ export function CaptionStudio({
               {transcriptionSlot}
             </div>
           ) : null}
-          {(tab === "transcription" && transcriptionSlot) || picked ? null : (
+          {tab === "edit" && !picked ? (
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
+              <EditPanel
+                plan={editPlan}
+                onChange={changeEdit}
+                words={sourceWords}
+                durationMs={durationMs}
+                saveState={editSave}
+              />
+            </div>
+          ) : null}
+          {(tab === "transcription" && transcriptionSlot) || tab === "edit" || picked ? null : (
             <>
               <StudioGuide />
               <StylePanel
@@ -736,7 +792,14 @@ export function CaptionStudio({
         className="bg-surface border-border order-1 flex scroll-mt-28 flex-col items-center justify-center gap-2 rounded-2xl border p-3 [--player-room:14.82rem] max-lg:data-[moving=true]:[--player-room:30.5rem] lg:sticky lg:top-[4.75rem] lg:order-2 lg:h-[calc(100dvh-var(--studio-offset))]"
       >
         <div className="w-full shrink-0">{titleSlot}</div>
-        <CaptionPlayer src={src} style={current} pages={pages} moves={styleMoves} editor={editor} />
+        <CaptionPlayer
+          src={src}
+          style={current}
+          pages={pages}
+          moves={styleMoves}
+          editor={editor}
+          editPlan={editPlan}
+        />
         {/* keeps its room while a text is moved: the video does not jump */}
         {words.length > 0 ? (
           <p

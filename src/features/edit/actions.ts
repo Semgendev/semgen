@@ -11,8 +11,7 @@ import { editPlanSchema } from "./plan";
 const inputSchema = z.object({ projectId: z.uuid(), plan: editPlanSchema });
 
 export type SetEditPlanResult =
-  | { ok: true }
-  | { ok: false; code: "invalid" | "unauthorized" | "not_found" | "unknown" };
+  { ok: true } | { ok: false; code: "invalid" | "unauthorized" | "not_found" | "unknown" };
 
 // Users can only rename their projects directly (column grant), so the edit goes through the server.
 // Nothing here costs money: the cuts are worked out in the browser from the words already paid for.

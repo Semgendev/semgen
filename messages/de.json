@@ -375,7 +375,8 @@
       "rate": "Geschwindigkeit ändern",
       "volume": "Lautstärke ändern",
       "seek": "Position im Video"
-    }
+    },
+    "tabEdit": "Schnitt"
   },
   "export": {
     "button": "Exportieren",
@@ -479,6 +480,72 @@
       "invalid": "Ungültige Sprachauswahl.",
       "unauthorized": "Melde dich erneut an, um fortzufahren.",
       "unknown": "Etwas ist schiefgelaufen, bitte versuche es erneut."
+    }
+  },
+  "edit": {
+    "magicTitle": "Automatischer Schnitt",
+    "magicHelp": "Schneidet Pausen, Füllwörter und misslungene Takes heraus und fügt Zooms, Übergänge und Sounds hinzu. Unten lässt sich alles anpassen.",
+    "magicButton": "Mein Video mit 1 Klick schneiden",
+    "needsText": "Transkribiere zuerst das Video: Der Schnitt basiert auf den Wörtern.",
+    "saving": "Wird gespeichert…",
+    "saved": "Gespeichert",
+    "saveFailed": "Speichern fehlgeschlagen. Versuch es noch einmal.",
+    "cutsTitle": "Schnitte",
+    "cutsSummary": "{count, plural, one {# Schnitt} other {# Schnitte}} · {saved}",
+    "notAnalyzed": "Noch nicht analysiert",
+    "cutsHelp": "Jeder Schnitt lässt sich abschalten. Der Kopfhörer spielt die Stelle ab.",
+    "paceTitle": "Tempo",
+    "paces": {
+      "gentle": "Sanft",
+      "normal": "Normal",
+      "dynamic": "Dynamisch"
+    },
+    "analyze": "Analysieren und schneiden",
+    "analyzeAgain": "Erneut analysieren",
+    "durationLine": "Länge: {before} → {after} ({saved} kürzer)",
+    "kinds": {
+      "silence": "Pausen",
+      "filler": "Füllwörter (äh…)",
+      "stutter": "Wiederholte Wörter",
+      "retake": "Misslungene Takes",
+      "manual": "Manuelle Schnitte"
+    },
+    "kindCount": "{on}/{total}",
+    "listTitle": "Alle Schnitte",
+    "cutToggle": "{kind} bei {at}",
+    "listen": "Schnitt bei {at} anhören",
+    "listenHint": "Diese Stelle anhören",
+    "showAll": "Alle anzeigen ({count})",
+    "seconds": "{value} s",
+    "zoomTitle": "Auto-Zoom",
+    "zoomHelp": "Neuer Bildausschnitt bei jedem Schnitt und Zoom auf Schlüsselwörter – für ein lebendiges Video.",
+    "zooms": {
+      "off": "Keiner",
+      "subtle": "Sanft",
+      "dynamic": "Dynamisch"
+    },
+    "transitionsTitle": "Übergänge",
+    "transitionsHelp": "Nur bei größeren Schnitten, damit das Auge nicht ermüdet.",
+    "transitions": {
+      "off": "Keine",
+      "auto": "Gemischt (auto)",
+      "punch": "Punch",
+      "flash": "Blitz",
+      "blur": "Unschärfe",
+      "whip": "Wischer",
+      "glitch": "Glitch"
+    },
+    "soundTitle": "Sounddesign",
+    "soundHelp": "Dezente Sounds begleiten Übergänge, Zooms und das Erscheinen der Texte.",
+    "soundToggle": "Soundeffekte hinzufügen",
+    "soundVolume": "Lautstärke der Effekte",
+    "on": "An",
+    "off": "Aus",
+    "textMotionTitle": "Textanimation",
+    "textMotionHelp": "„Gemischt“ ändert den Auftritt jedes Untertitels; der Sound folgt der Animation.",
+    "textMotions": {
+      "style": "Die des Stils",
+      "varied": "Gemischt"
     }
   }
 }

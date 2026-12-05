@@ -375,7 +375,8 @@
       "rate": "Change playback speed",
       "volume": "Change volume",
       "seek": "Position in the video"
-    }
+    },
+    "tabEdit": "Edit"
   },
   "export": {
     "button": "Export",
@@ -479,6 +480,72 @@
       "invalid": "Invalid language choice.",
       "unauthorized": "Sign in again to continue.",
       "unknown": "Something went wrong, please try again."
+    }
+  },
+  "edit": {
+    "magicTitle": "Auto-edit",
+    "magicHelp": "Cuts silences, hesitations and bad takes, then adds zooms, transitions and sounds. Fine-tune everything below.",
+    "magicButton": "Edit my video in 1 click",
+    "needsText": "Transcribe the video first: the edit is based on the words.",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "saveFailed": "Could not save. Try again.",
+    "cutsTitle": "Cuts",
+    "cutsSummary": "{count, plural, one {# cut} other {# cuts}} · {saved}",
+    "notAnalyzed": "Not analyzed yet",
+    "cutsHelp": "Each cut can be turned off. The headphones play the passage.",
+    "paceTitle": "Pace",
+    "paces": {
+      "gentle": "Gentle",
+      "normal": "Normal",
+      "dynamic": "Dynamic"
+    },
+    "analyze": "Analyze and cut",
+    "analyzeAgain": "Analyze again",
+    "durationLine": "Length: {before} → {after} ({saved} shorter)",
+    "kinds": {
+      "silence": "Silences",
+      "filler": "Fillers (um…)",
+      "stutter": "Repeated words",
+      "retake": "Bad takes",
+      "manual": "Manual cuts"
+    },
+    "kindCount": "{on}/{total}",
+    "listTitle": "All cuts",
+    "cutToggle": "{kind} at {at}",
+    "listen": "Listen to the cut at {at}",
+    "listenHint": "Listen to this passage",
+    "showAll": "Show all ({count})",
+    "seconds": "{value} s",
+    "zoomTitle": "Auto zoom",
+    "zoomHelp": "Reframes at every cut and zooms in on key words, for a lively video.",
+    "zooms": {
+      "off": "None",
+      "subtle": "Subtle",
+      "dynamic": "Dynamic"
+    },
+    "transitionsTitle": "Transitions",
+    "transitionsHelp": "Only on the bigger cuts, so the eye doesn't tire.",
+    "transitions": {
+      "off": "None",
+      "auto": "Mixed (auto)",
+      "punch": "Punch",
+      "flash": "Flash",
+      "blur": "Blur",
+      "whip": "Whip",
+      "glitch": "Glitch"
+    },
+    "soundTitle": "Sound design",
+    "soundHelp": "Subtle sounds follow the transitions, the zooms and the captions coming in.",
+    "soundToggle": "Add sound effects",
+    "soundVolume": "Effects volume",
+    "on": "On",
+    "off": "Off",
+    "textMotionTitle": "Text animation",
+    "textMotionHelp": "“Mixed” changes how each caption comes in; the sound follows the animation.",
+    "textMotions": {
+      "style": "The style's own",
+      "varied": "Mixed"
     }
   }
 }

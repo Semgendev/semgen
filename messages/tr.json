@@ -375,7 +375,8 @@
       "rate": "Hızı değiştir",
       "volume": "Sesi ayarla",
       "seek": "Videodaki konum"
-    }
+    },
+    "tabEdit": "Kurgu"
   },
   "export": {
     "button": "Dışa aktar",
@@ -479,6 +480,72 @@
       "invalid": "Geçersiz dil seçimi.",
       "unauthorized": "Devam etmek için tekrar giriş yap.",
       "unknown": "Bir şeyler ters gitti, tekrar dene."
+    }
+  },
+  "edit": {
+    "magicTitle": "Otomatik kurgu",
+    "magicHelp": "Sessizlikleri, duraksamaları ve kötü çekimleri keser; ardından zoom, geçiş ve ses ekler. Her şeyi aşağıdan ayarla.",
+    "magicButton": "Videomu 1 tıkla kurgula",
+    "needsText": "Önce videoyu yazıya dök: kurgu kelimelere dayanır.",
+    "saving": "Kaydediliyor…",
+    "saved": "Kaydedildi",
+    "saveFailed": "Kaydedilemedi. Tekrar dene.",
+    "cutsTitle": "Kesimler",
+    "cutsSummary": "{count, plural, one {# kesim} other {# kesim}} · {saved}",
+    "notAnalyzed": "Henüz analiz edilmedi",
+    "cutsHelp": "Her kesim kapatılabilir. Kulaklık o bölümü çalar.",
+    "paceTitle": "Tempo",
+    "paces": {
+      "gentle": "Yumuşak",
+      "normal": "Normal",
+      "dynamic": "Dinamik"
+    },
+    "analyze": "Analiz et ve kes",
+    "analyzeAgain": "Yeniden analiz et",
+    "durationLine": "Süre: {before} → {after} ({saved} daha kısa)",
+    "kinds": {
+      "silence": "Sessizlikler",
+      "filler": "Duraksamalar (ıı…)",
+      "stutter": "Tekrarlanan kelimeler",
+      "retake": "Kötü çekimler",
+      "manual": "Elle kesimler"
+    },
+    "kindCount": "{on}/{total}",
+    "listTitle": "Tüm kesimler",
+    "cutToggle": "{at} anında {kind}",
+    "listen": "{at} anındaki kesimi dinle",
+    "listenHint": "Bu bölümü dinle",
+    "showAll": "Tümünü göster ({count})",
+    "seconds": "{value} sn",
+    "zoomTitle": "Otomatik zoom",
+    "zoomHelp": "Her kesimde kadrajı değiştirir ve anahtar kelimelere zoom yapar; video canlı olur.",
+    "zooms": {
+      "off": "Yok",
+      "subtle": "Yumuşak",
+      "dynamic": "Dinamik"
+    },
+    "transitionsTitle": "Geçişler",
+    "transitionsHelp": "Göz yorulmasın diye yalnızca büyük kesimlerde.",
+    "transitions": {
+      "off": "Yok",
+      "auto": "Karışık (otomatik)",
+      "punch": "Punch",
+      "flash": "Flaş",
+      "blur": "Bulanık",
+      "whip": "Hızlı kaydırma",
+      "glitch": "Glitch"
+    },
+    "soundTitle": "Ses tasarımı",
+    "soundHelp": "Hafif sesler geçişlere, zoomlara ve yazıların gelişine eşlik eder.",
+    "soundToggle": "Ses efektleri ekle",
+    "soundVolume": "Efekt sesi",
+    "on": "Açık",
+    "off": "Kapalı",
+    "textMotionTitle": "Yazı animasyonu",
+    "textMotionHelp": "“Karışık” her altyazının girişini değiştirir; ses animasyonu takip eder.",
+    "textMotions": {
+      "style": "Stilin kendi animasyonu",
+      "varied": "Karışık"
     }
   }
 }

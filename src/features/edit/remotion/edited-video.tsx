@@ -9,12 +9,8 @@ import {
 } from "remotion";
 
 import type { EditedTimeline } from "../edited";
-import {
-  transitionAt,
-  zoomAt,
-  type SoundId,
-  type TransitionLook,
-} from "../motion-plan";
+import { transitionAt, zoomAt, type TransitionLook } from "../motion-plan";
+import { sfxFile } from "../sounds";
 import { FLASH_LIGHT, GLITCH_LINES } from "../video-colors";
 
 // The video layers of the preview and of the export: the source video, cut and played segment after
@@ -25,8 +21,6 @@ import { FLASH_LIGHT, GLITCH_LINES } from "../video-colors";
 const ZOOM_ORIGIN = "50% 40%";
 // how long before its turn a segment's video is loaded (the cut then plays without a wait)
 const PREMOUNT_S = 1.2;
-// a sound effect is at most this long
-const SOUND_S = 0.8;
 const NO_LOOK: TransitionLook = { scale: 1, blurPx: 0, shiftX: 0, flash: 0, glitch: 0 };
 
 export type EditedVideoProps = {
@@ -36,7 +30,8 @@ export type EditedVideoProps = {
   blur: boolean;
   // the preview waits for the video when it buffers (ignored at export)
   pauseWhenBuffering?: boolean;
-  soundUrl: (id: SoundId) => string;
+  // the URL of a sound effect file (public/sfx)
+  soundUrl: (file: string) => string;
 };
 
 function VideoLayers({
@@ -161,16 +156,21 @@ export function EditedVideo({ src, edit, blur, pauseWhenBuffering, soundUrl }: E
       {look.glitch > 0.01 ? (
         <AbsoluteFill style={{ backgroundImage: GLITCH_LINES, opacity: look.glitch }} />
       ) : null}
-      {motion?.sounds.map((sound) => (
-        <Sequence
-          key={`${sound.sound}-${sound.at}`}
-          from={Math.round((sound.at / 1000) * fps)}
-          durationInFrames={Math.round(SOUND_S * fps)}
-          premountFor={Math.round(PREMOUNT_S * fps)}
-        >
-          <Audio src={soundUrl(sound.sound)} volume={sound.volume} />
-        </Sequence>
-      ))}
+      {motion?.sounds.map((sound) => {
+        const sfx = sfxFile(sound.sound, sound.variant);
+        // started early by its lead, so that its peak lands on the moment
+        const from = Math.round((Math.max(0, sound.at - sfx.leadMs) / 1000) * fps);
+        return (
+          <Sequence
+            key={`${sound.sound}-${sound.at}`}
+            from={from}
+            durationInFrames={Math.max(1, Math.ceil((sfx.durationMs / 1000) * fps))}
+            premountFor={Math.round(PREMOUNT_S * fps)}
+          >
+            <Audio src={soundUrl(sfx.file)} volume={sound.volume} />
+          </Sequence>
+        );
+      })}
     </AbsoluteFill>
   );
 }

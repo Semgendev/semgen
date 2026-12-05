@@ -17,7 +17,7 @@ import {
 } from "remotion";
 
 import type { EditedTimeline } from "../../edit/edited";
-import type { SoundId } from "../../edit/motion-plan";
+
 import { EditedVideo } from "../../edit/remotion/edited-video";
 import { previewSoundUrl } from "../../edit/sounds";
 import { toSource, type KeptSegment } from "../../edit/timeline";
@@ -97,7 +97,7 @@ export type CaptionedVideoProps = {
   // the auto-edit: cuts, zoom, transitions and sounds (null = the plain video)
   edit?: EditedTimeline | null;
   // where the sound effects are (the app's server in the preview, the bundle at export)
-  soundUrl?: (id: SoundId) => string;
+  soundUrl?: (file: string) => string;
 };
 
 // Look of a text the user can touch. The cursor stays an arrow until the text is selected: only

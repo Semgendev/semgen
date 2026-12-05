@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
-export type TabId = "styles" | "transcription";
+export type TabId = "styles" | "transcription" | "edit";
 
 // The tabs never grow wider than the panel: past this number the others go in a "⋯" menu.
 const MAX_VISIBLE = 3;

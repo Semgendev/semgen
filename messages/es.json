@@ -375,7 +375,8 @@
       "rate": "Cambiar la velocidad",
       "volume": "Cambiar el volumen",
       "seek": "Posición en el vídeo"
-    }
+    },
+    "tabEdit": "Edición"
   },
   "export": {
     "button": "Exportar",
@@ -479,6 +480,72 @@
       "invalid": "Elección de idiomas no válida.",
       "unauthorized": "Vuelve a iniciar sesión para continuar.",
       "unknown": "Ha ocurrido un error, inténtalo de nuevo."
+    }
+  },
+  "edit": {
+    "magicTitle": "Edición automática",
+    "magicHelp": "Corta los silencios, las dudas y las tomas fallidas, y añade zooms, transiciones y sonidos. Luego ajústalo todo abajo.",
+    "magicButton": "Editar mi vídeo en 1 clic",
+    "needsText": "Primero transcribe el vídeo: la edición se basa en las palabras.",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "cutsTitle": "Cortes",
+    "cutsSummary": "{count, plural, one {# corte} other {# cortes}} · {saved}",
+    "notAnalyzed": "Aún sin analizar",
+    "cutsHelp": "Cada corte se puede desactivar. Los auriculares reproducen el pasaje.",
+    "paceTitle": "Ritmo",
+    "paces": {
+      "gentle": "Suave",
+      "normal": "Normal",
+      "dynamic": "Dinámico"
+    },
+    "analyze": "Analizar y cortar",
+    "analyzeAgain": "Analizar de nuevo",
+    "durationLine": "Duración: {before} → {after} ({saved} menos)",
+    "kinds": {
+      "silence": "Silencios",
+      "filler": "Muletillas (eh…)",
+      "stutter": "Palabras repetidas",
+      "retake": "Tomas fallidas",
+      "manual": "Cortes manuales"
+    },
+    "kindCount": "{on}/{total}",
+    "listTitle": "Todos los cortes",
+    "cutToggle": "{kind} en {at}",
+    "listen": "Escuchar el corte en {at}",
+    "listenHint": "Escuchar este pasaje",
+    "showAll": "Mostrar todo ({count})",
+    "seconds": "{value} s",
+    "zoomTitle": "Zoom automático",
+    "zoomHelp": "Reencuadra en cada corte y hace zoom en las palabras clave, para un vídeo vivo.",
+    "zooms": {
+      "off": "Ninguno",
+      "subtle": "Suave",
+      "dynamic": "Dinámico"
+    },
+    "transitionsTitle": "Transiciones",
+    "transitionsHelp": "Solo en los cortes grandes, para no cansar la vista.",
+    "transitions": {
+      "off": "Ninguna",
+      "auto": "Variadas (auto)",
+      "punch": "Punch",
+      "flash": "Destello",
+      "blur": "Desenfoque",
+      "whip": "Barrido",
+      "glitch": "Glitch"
+    },
+    "soundTitle": "Diseño sonoro",
+    "soundHelp": "Sonidos discretos acompañan las transiciones, los zooms y la entrada de los textos.",
+    "soundToggle": "Añadir efectos de sonido",
+    "soundVolume": "Volumen de los efectos",
+    "on": "Activado",
+    "off": "Desactivado",
+    "textMotionTitle": "Animación de los textos",
+    "textMotionHelp": "«Variada» cambia la entrada de cada subtítulo; el sonido sigue la animación.",
+    "textMotions": {
+      "style": "La del estilo",
+      "varied": "Variada"
     }
   }
 }

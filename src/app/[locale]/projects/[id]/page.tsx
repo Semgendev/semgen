@@ -12,6 +12,7 @@ import { CaptionFontPreload } from "@/features/captions/font-preload";
 import { CaptionStudio } from "@/features/captions/caption-studio";
 import { CaptionWordsProvider } from "@/features/captions/caption-words";
 import { resolveCaptionStyle } from "@/features/captions/project-style";
+import { resolveEditPlan } from "@/features/edit/plan";
 import { ToolbarPortal } from "@/features/projects/editor-toolbar";
 import { PlayerProvider } from "@/features/projects/player";
 import { PreviewStatusPanel } from "@/features/projects/preview-status";
@@ -144,6 +145,13 @@ async function ProjectContent({
               initialCustomColors={customColors}
               titleSlot={title}
               transcriptionSlot={transcription}
+              initialEditPlan={resolveEditPlan(project.edit_plan)}
+              durationMs={
+                project.duration_s
+                  ? Math.round(project.duration_s * 1000)
+                  : (transcript?.words.at(-1)?.end ?? 0)
+              }
+              sourceWords={transcript?.words ?? []}
             />
           ) : (
             <div className="flex flex-col gap-6">

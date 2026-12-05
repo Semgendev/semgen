@@ -1,6 +1,7 @@
 import type { CaptionPage } from "../captions/paginate";
 import type { AnimationIn } from "../captions/style";
 import type { EditPlan, TransitionMode, ZoomMode } from "./plan";
+import { SFX_MANIFEST } from "./sfx-manifest";
 import { toOutput, type KeptSegment } from "./timeline";
 
 // Everything the edited video does on top of the plain video, worked out once for the whole video
@@ -15,7 +16,8 @@ export type SoundId = (typeof SOUND_IDS)[number];
 
 export type Shot = { start: number; end: number; index: number; afterCut: boolean };
 export type TransitionEvent = { at: number; kind: TransitionKind };
-export type SoundEvent = { at: number; sound: SoundId; volume: number };
+// at: the moment the sound is for (its peak lands there); variant: which recording of the sound
+export type SoundEvent = { at: number; sound: SoundId; volume: number; variant: number };
 
 export type MotionPlan = {
   durationMs: number;
@@ -160,10 +162,9 @@ export function buildMotionPlan({
   const sounds: SoundEvent[] = [];
   if (plan.sound.on) {
     const volume = plan.sound.volume;
-    const wanted: SoundEvent[] = [
+    const wanted: Omit<SoundEvent, "variant">[] = [
       ...transitions.map((t) => ({
-        // a whoosh is heard just before the cut it leads to
-        at: Math.max(0, t.at - (TRANSITION_SOUND[t.kind] === "whoosh" ? 180 : 0)),
+        at: t.at,
         sound: TRANSITION_SOUND[t.kind],
         volume: 0.7 * volume,
       })),
@@ -178,9 +179,18 @@ export function buildMotionPlan({
       // the loudest first, so that a quieter sound is the one dropped when two meet
       .sort((a, b) => b.volume - a.volume);
     for (const sound of wanted) {
-      if (sounds.every((s) => Math.abs(s.at - sound.at) >= SOUND_GAP_MS)) sounds.push(sound);
+      if (sounds.every((s) => Math.abs(s.at - sound.at) >= SOUND_GAP_MS)) {
+        sounds.push({ ...sound, variant: 0 });
+      }
     }
     sounds.sort((a, b) => a.at - b.at);
+    // the recordings of a sound take turns, so that the same one is never heard twice in a row
+    const turns: Partial<Record<SoundId, number>> = {};
+    for (const sound of sounds) {
+      const turn = turns[sound.sound] ?? 0;
+      sound.variant = turn % SFX_MANIFEST[sound.sound].length;
+      turns[sound.sound] = turn + 1;
+    }
   }
 
   return { durationMs, zoom: plan.zoom, shots, punches, transitions, sounds };
@@ -229,7 +239,10 @@ function punchAmount(punches: number[], t: number): number {
     if (since < PUNCH_IN_MS) amount = Math.max(amount, easeOut(since / PUNCH_IN_MS));
     else if (since < PUNCH_IN_MS + PUNCH_HOLD_MS) amount = 1;
     else if (since < PUNCH_IN_MS + PUNCH_HOLD_MS + PUNCH_OUT_MS) {
-      amount = Math.max(amount, 1 - easeInOut((since - PUNCH_IN_MS - PUNCH_HOLD_MS) / PUNCH_OUT_MS));
+      amount = Math.max(
+        amount,
+        1 - easeInOut((since - PUNCH_IN_MS - PUNCH_HOLD_MS) / PUNCH_OUT_MS),
+      );
     }
   }
   return amount;
@@ -282,7 +295,11 @@ export function transitionAt(motion: MotionPlan, t: number): TransitionLook {
       return { ...NO_TRANSITION, blurPx: 16 * strength, scale: 1 + 0.05 * strength };
     case "whip":
       // leaves to the left, the next shot comes in from the right
-      return { ...NO_TRANSITION, shiftX: (phase < 0 ? -1 : 1) * 14 * strength, blurPx: 10 * strength };
+      return {
+        ...NO_TRANSITION,
+        shiftX: (phase < 0 ? -1 : 1) * 14 * strength,
+        blurPx: 10 * strength,
+      };
     case "glitch": {
       const jitter = noise(Math.round(t / 33)) - 0.5;
       return { ...NO_TRANSITION, glitch: strength, shiftX: jitter * 5 * strength };
