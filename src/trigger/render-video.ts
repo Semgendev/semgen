@@ -1,4 +1,9 @@
-import { getRenderProgress, renderMediaOnLambda, type AwsRegion } from "@remotion/lambda/client";
+import {
+  getRenderProgress,
+  presignUrl,
+  renderMediaOnLambda,
+  type AwsRegion,
+} from "@remotion/lambda/client";
 import { logger, task, wait } from "@trigger.dev/sdk";
 import { z } from "zod";
 
@@ -11,6 +16,7 @@ import {
   exportWatermark,
 } from "@/features/export/options";
 import { chooseRenderSource } from "@/features/export/render-source";
+import { waitForOutput } from "@/features/export/wait-for-output";
 import { transcriptWordSchema } from "@/features/transcription/types";
 import { signWorkingCopyUrl } from "@/lib/aws/working-copy-storage";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -222,6 +228,20 @@ export const renderVideo = task({
           throw new JobError("render_failed");
         }
         if (progress.done && progress.outKey) {
+          const outKey = progress.outKey;
+          const readable = await waitForOutput(async () =>
+            Boolean(
+              await presignUrl({
+                region: config.region as AwsRegion,
+                bucketName,
+                objectKey: outKey,
+                expiresInSeconds: 60,
+                checkIfObjectExists: true,
+              }),
+            ),
+          );
+          // still saved as done: the download button tells the user if the file is really missing
+          if (!readable) logger.warn("Render output not readable yet", { renderId, outKey });
           await updateJob({
             status: "succeeded",
             progress: 100,
