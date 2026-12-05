@@ -1,4 +1,4 @@
-import { seeded } from "./motion";
+import { seeded } from "./seeded";
 import type { CaptionStyle, ComposeKind } from "./style";
 
 // "Composed" styles: every caption gets its own layout, chosen from what is said, so the screen never

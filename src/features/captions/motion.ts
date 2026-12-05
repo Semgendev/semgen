@@ -1,6 +1,7 @@
 import { Easing, interpolate, spring } from "remotion";
 
 import { bestCut } from "./breaks";
+import { seeded } from "./seeded";
 import type { AnimationIn, AnimationOut, CaptionStyle } from "./style";
 import { TEXT_LEAD_MS, type CaptionPage, type CaptionWord } from "./paginate";
 
@@ -63,14 +64,7 @@ const FLY_SPRING: SpringConfig = { stiffness: 170, damping: 15, mass: 0.8 };
 
 export type MotionOptions = { spring?: SpringConfig; seed?: number; index?: number };
 
-// Deterministic "random" number in [0, 1) from a seed and an index (same input → same output, so
-// the preview and the export always match).
-export function seeded(seed: number, index: number): number {
-  let x = (seed * 374761393 + index * 668265263) | 0;
-  x = Math.imul(x ^ (x >>> 13), 1274126177);
-  x ^= x >>> 16;
-  return (x >>> 0) / 4294967296;
-}
+export { seeded } from "./seeded";
 
 // Neon tube sputtering on: two short dips of light at seeded moments during the entrance, then
 // steady. Two dips in under a second stay below the 3 flashes per second safety limit (WCAG 2.3.1).
