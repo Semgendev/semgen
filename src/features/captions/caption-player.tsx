@@ -18,6 +18,10 @@ import {
   type CaptionEditor,
 } from "./remotion/captioned-video";
 import type { CaptionStyle } from "./style";
+import { editedTimeline } from "../edit/edited";
+import { EMPTY_EDIT_PLAN, type EditPlan } from "../edit/plan";
+import { withTextMotion } from "../edit/text-motion";
+import { toOutput, toSource } from "../edit/timeline";
 
 // 60 images per second in the preview: half the steps between two frames, so motion looks smooth.
 export const CAPTION_FPS = 60;
@@ -98,10 +102,13 @@ export function CaptionPlayer({
   pages,
   moves,
   editor,
+  editPlan = EMPTY_EDIT_PLAN,
 }: {
   src: string;
   style: CaptionStyle;
   pages: CaptionPage[];
+  // the auto-edit (cuts, zoom, transitions, sounds, varied text motion)
+  editPlan?: EditPlan;
   // texts moved by hand, and touching / dragging them on the video
   moves?: StyleMoves;
   editor?: CaptionEditor;
@@ -119,6 +126,28 @@ export function CaptionPlayer({
   const width = frame?.width ?? meta?.width ?? 0;
   const height = frame?.height ?? meta?.height ?? 0;
   const player = useRef<PlayerRef>(null);
+  const shownStyle = useMemo(
+    () => withTextMotion(style, editPlan.textMotion),
+    [style, editPlan.textMotion],
+  );
+  // The edited video. The transcript and the captions keep the time of the source video: the player
+  // (edited time) is translated both ways.
+  const edit = useMemo(
+    () =>
+      meta
+        ? editedTimeline({
+            editPlan,
+            durationMs: Math.round(meta.durationS * 1000),
+            pages,
+            style: shownStyle,
+          })
+        : null,
+    [meta, editPlan, pages, shownStyle],
+  );
+  const segmentsRef = useRef(edit?.segments);
+  useEffect(() => {
+    segmentsRef.current = edit?.segments;
+  }, [edit]);
   // the player's own controls only show in full screen (the timeline below does the rest)
   const [fullscreen, setFullscreen] = useState(false);
   const lastMs = useRef(-1);
@@ -128,7 +157,9 @@ export function CaptionPlayer({
       seek: (ms, play) => {
         const current = player.current;
         if (!current) return;
-        current.seekTo(Math.round((ms / 1000) * CAPTION_FPS));
+        const segments = segmentsRef.current;
+        const outMs = segments ? toOutput(segments, ms) : ms;
+        current.seekTo(Math.round((outMs / 1000) * CAPTION_FPS));
         if (play) current.play();
         else current.pause();
       },
@@ -148,7 +179,9 @@ export function CaptionPlayer({
     let queued: number | null = null;
     let latestMs = lastMs.current;
     const onFrame = (event: { detail: { frame: number } }) => {
-      latestMs = Math.round((event.detail.frame / CAPTION_FPS) * 1000);
+      const outMs = (event.detail.frame / CAPTION_FPS) * 1000;
+      const segments = segmentsRef.current;
+      latestMs = Math.round(segments ? toSource(segments, outMs) : outMs);
       if (queued !== null) return;
       queued = requestAnimationFrame(() => {
         queued = null;
@@ -175,7 +208,10 @@ export function CaptionPlayer({
           // a block picked mid-animation is shown whole, so every word can be seen and moved
           const page = element === "block" ? pages.find((one) => blockKey(one) === key) : undefined;
           if (current && page) {
-            current.seekTo(Math.round((blockShownAtMs(page) / 1000) * CAPTION_FPS));
+            const shownMs = blockShownAtMs(page);
+            const segments = segmentsRef.current;
+            const outMs = segments ? toOutput(segments, shownMs) : shownMs;
+            current.seekTo(Math.round((outMs / 1000) * CAPTION_FPS));
           }
           editor.onPick(key, element);
         },
@@ -183,8 +219,16 @@ export function CaptionPlayer({
     [editor, pages],
   );
   const inputProps = useMemo<CaptionedVideoProps>(
-    () => ({ videoSrc: src, pages: shownPages, style, moves, editor: pausingEditor, fit }),
-    [src, shownPages, style, moves, pausingEditor, fit],
+    () => ({
+      videoSrc: src,
+      pages: shownPages,
+      style: shownStyle,
+      moves,
+      editor: pausingEditor,
+      fit,
+      edit,
+    }),
+    [src, shownPages, shownStyle, moves, pausingEditor, fit, edit],
   );
 
   // The player draws its own buttons with English labels: they are written again in the language of
@@ -255,7 +299,10 @@ export function CaptionPlayer({
 
   if (!meta) return <Skeleton className="mx-auto aspect-[9/16] max-h-[75vh] w-full max-w-sm" />;
 
-  const durationInFrames = Math.max(1, Math.ceil(meta.durationS * CAPTION_FPS));
+  const durationInFrames = Math.max(
+    1,
+    Math.ceil((edit ? edit.durationMs / 1000 : meta.durationS) * CAPTION_FPS),
+  );
 
   return (
     <div ref={box} className="flex w-full flex-col items-center gap-2">

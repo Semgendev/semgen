@@ -1,0 +1,176 @@
+import type { CSSProperties } from "react";
+import {
+  AbsoluteFill,
+  Audio,
+  OffthreadVideo,
+  Sequence,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+
+import type { EditedTimeline } from "../edited";
+import {
+  transitionAt,
+  zoomAt,
+  type SoundId,
+  type TransitionLook,
+} from "../motion-plan";
+import { FLASH_LIGHT, GLITCH_LINES } from "../video-colors";
+
+// The video layers of the preview and of the export: the source video, cut and played segment after
+// segment, with the zoom, the transitions and the sounds of the auto-edit on top. Without an edit it
+// is the plain video in one piece (switching format never reloads it).
+
+// the zoom grows from a little above the centre, where faces usually are
+const ZOOM_ORIGIN = "50% 40%";
+// how long before its turn a segment's video is loaded (the cut then plays without a wait)
+const PREMOUNT_S = 1.2;
+// a sound effect is at most this long
+const SOUND_S = 0.8;
+const NO_LOOK: TransitionLook = { scale: 1, blurPx: 0, shiftX: 0, flash: 0, glitch: 0 };
+
+export type EditedVideoProps = {
+  src: string;
+  edit: EditedTimeline | null;
+  // the video is shown whole on a blurred, enlarged copy of itself (another format)
+  blur: boolean;
+  // the preview waits for the video when it buffers (ignored at export)
+  pauseWhenBuffering?: boolean;
+  soundUrl: (id: SoundId) => string;
+};
+
+function VideoLayers({
+  src,
+  blur,
+  trimBefore,
+  volume,
+  pauseWhenBuffering,
+  frontStyle,
+}: {
+  src: string;
+  blur: boolean;
+  trimBefore?: number;
+  volume?: (frame: number) => number;
+  pauseWhenBuffering?: boolean;
+  frontStyle: CSSProperties;
+}) {
+  return (
+    <>
+      {blur ? (
+        <AbsoluteFill>
+          <OffthreadVideo
+            src={src}
+            muted
+            trimBefore={trimBefore}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              filter: "blur(40px) brightness(0.7)",
+              transform: "scale(1.15)",
+            }}
+          />
+        </AbsoluteFill>
+      ) : null}
+      <AbsoluteFill style={frontStyle}>
+        <OffthreadVideo
+          src={src}
+          trimBefore={trimBefore}
+          volume={volume}
+          pauseWhenBuffering={pauseWhenBuffering}
+          style={{ width: "100%", height: "100%", objectFit: blur ? "contain" : "cover" }}
+        />
+      </AbsoluteFill>
+    </>
+  );
+}
+
+export function EditedVideo({ src, edit, blur, pauseWhenBuffering, soundUrl }: EditedVideoProps) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = (frame / fps) * 1000;
+  const motion = edit?.motion ?? null;
+  const zoom = motion ? zoomAt(motion, t) : 1;
+  const look = motion ? transitionAt(motion, t) : NO_LOOK;
+  const scale = zoom * look.scale;
+  const filters = [
+    look.blurPx > 0.05 ? `blur(${look.blurPx.toFixed(2)}px)` : "",
+    look.glitch > 0.01
+      ? `contrast(${(1 + 0.6 * look.glitch).toFixed(3)}) saturate(${(1 + 1.8 * look.glitch).toFixed(3)}) hue-rotate(${Math.round(40 * look.glitch)}deg)`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const frontStyle: CSSProperties =
+    scale !== 1 || look.shiftX !== 0 || filters
+      ? {
+          transform: `translateX(${look.shiftX.toFixed(3)}%) scale(${scale.toFixed(4)})`,
+          transformOrigin: ZOOM_ORIGIN,
+          filter: filters || undefined,
+        }
+      : {};
+
+  const segments = edit?.segments;
+  const cut = segments && !(segments.length === 1 && segments[0]!.srcStart === 0);
+  let videos;
+  if (!segments || !cut) {
+    videos = (
+      <VideoLayers
+        src={src}
+        blur={blur}
+        pauseWhenBuffering={pauseWhenBuffering}
+        frontStyle={frontStyle}
+      />
+    );
+  } else {
+    videos = segments.map((segment, index) => {
+      const from = Math.round((segment.outStart / 1000) * fps);
+      const next = segments[index + 1];
+      const end = next
+        ? Math.round((next.outStart / 1000) * fps)
+        : Math.round(((segment.outStart + segment.srcEnd - segment.srcStart) / 1000) * fps);
+      const length = Math.max(1, end - from);
+      // 2-frame fades at every cut: no click in the sound
+      const volume = (f: number) => Math.max(0, Math.min(1, (f + 1) / 2, (length - f) / 2));
+      return (
+        <Sequence
+          key={`${segment.srcStart}-${segment.srcEnd}`}
+          from={from}
+          durationInFrames={length}
+          premountFor={Math.round(PREMOUNT_S * fps)}
+        >
+          <VideoLayers
+            src={src}
+            blur={blur}
+            trimBefore={Math.round((segment.srcStart / 1000) * fps)}
+            volume={volume}
+            pauseWhenBuffering={pauseWhenBuffering}
+            frontStyle={frontStyle}
+          />
+        </Sequence>
+      );
+    });
+  }
+
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      {videos}
+      {look.flash > 0.01 ? (
+        <AbsoluteFill style={{ backgroundColor: FLASH_LIGHT, opacity: look.flash }} />
+      ) : null}
+      {look.glitch > 0.01 ? (
+        <AbsoluteFill style={{ backgroundImage: GLITCH_LINES, opacity: look.glitch }} />
+      ) : null}
+      {motion?.sounds.map((sound) => (
+        <Sequence
+          key={`${sound.sound}-${sound.at}`}
+          from={Math.round((sound.at / 1000) * fps)}
+          durationInFrames={Math.round(SOUND_S * fps)}
+          premountFor={Math.round(PREMOUNT_S * fps)}
+        >
+          <Audio src={soundUrl(sound.sound)} volume={sound.volume} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+}

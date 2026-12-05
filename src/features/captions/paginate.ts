@@ -35,7 +35,7 @@ export const MIN_PAGE_MS = 900;
 const MAX_PAUSE_MS = 700;
 const SENTENCE_END = /[.!?…。！？]$/;
 // Hesitations stay in the transcript (useful for auto-cut later) but never in the captions.
-const FILLER = /^(?:euh+|heu+|hum+|hmm+|uh+|um+|erm+|ehm+)[.,!?…]*$/i;
+export const FILLER = /^(?:euh+|heu+|hum+|hmm+|uh+|um+|erm+|ehm+)[.,!?…]*$/i;
 
 // Short words that are never the key word of a caption (FR, EN, ES, PT).
 const STOP_WORDS = new Set(

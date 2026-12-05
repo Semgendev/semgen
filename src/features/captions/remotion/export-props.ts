@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+import { editedTimeline, type EditedTimeline } from "../../edit/edited";
+import { resolveEditPlan } from "../../edit/plan";
+import { withTextMotion } from "../../edit/text-motion";
+
 import { EXPORT_CAPTIONS, EXPORT_FITS } from "../../export/options";
 import { transcriptWordSchema } from "../../transcription/types";
 import { paginate, type CaptionPage } from "../paginate";
@@ -38,16 +42,40 @@ export const exportPropsSchema = z.object({
     .number()
     .positive()
     .max(3 * 60 * 60),
+  // projects.edit_plan as stored (checked by resolveEditPlan, which falls back on "no edit")
+  editPlan: z.unknown().optional(),
 });
 export type ExportProps = z.input<typeof exportPropsSchema>;
 
-export function exportCaptions(props: Pick<ExportProps, "words" | "captionStyle">): {
+export function exportCaptions(
+  props: Pick<ExportProps, "words" | "captionStyle"> &
+    Partial<Pick<ExportProps, "editPlan" | "durationS">>,
+): {
   style: CaptionStyle;
   pages: CaptionPage[];
   moves: StyleMoves | undefined;
+  edit: EditedTimeline | null;
 } {
-  const { presetId, style, moves } = resolveCaptionStyle(props.captionStyle);
-  return { style, pages: paginate(props.words, style, presetId), moves: moves[presetId] };
+  const { presetId, style: chosen, moves } = resolveCaptionStyle(props.captionStyle);
+  const style = withTextMotion(chosen, resolveEditPlan(props.editPlan).textMotion);
+  const pages = paginate(props.words, style, presetId);
+  const edit = props.durationS
+    ? editedTimeline({
+        editPlan: props.editPlan,
+        durationMs: Math.round(props.durationS * 1000),
+        pages,
+        style,
+      })
+    : null;
+  return { style, pages, moves: moves[presetId], edit };
+}
+
+// Length of the exported video, in seconds: shorter than the source when parts are cut.
+export function exportDurationS(
+  props: Parameters<typeof exportCaptions>[0] & Pick<ExportProps, "durationS">,
+): number {
+  const { edit } = exportCaptions(props);
+  return edit ? edit.durationMs / 1000 : props.durationS;
 }
 
 // Does the source fill the exported frame as is (same shape, give or take a pixel of rounding)?

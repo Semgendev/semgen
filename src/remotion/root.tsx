@@ -1,56 +1,33 @@
 import { useMemo } from "react";
-import {
-  AbsoluteFill,
-  Composition,
-  OffthreadVideo,
-  type CalculateMetadataFunction,
-} from "remotion";
+import { AbsoluteFill, Composition, type CalculateMetadataFunction } from "remotion";
 
 import { CaptionLayer } from "../features/captions/remotion/captioned-video";
 import {
   EXPORT_COMPOSITION_ID,
   EXPORT_FPS,
   exportCaptions,
+  exportDurationS,
   exportPropsSchema,
   sameShape,
   type ExportProps,
 } from "../features/captions/remotion/export-props";
 import { Watermark } from "../features/captions/remotion/watermark";
+import { EditedVideo } from "../features/edit/remotion/edited-video";
+import { previewSoundUrl } from "../features/edit/sounds";
 
 // The video rendered by the export: the project video with its captions, in the chosen format. When
 // the format differs from the video's own shape, the video is either cut to fill the frame ("crop")
 // or shown whole on a blurred, enlarged copy of itself ("blur"). The captions are laid out on the
 // exported frame, like in the preview, unless the user asked for the video alone.
 function ExportVideo(props: ExportProps) {
-  const { style, pages, moves } = useMemo(() => exportCaptions(props), [props]);
+  const { style, pages, moves, edit } = useMemo(() => exportCaptions(props), [props]);
   const fills = sameShape(props, props.source);
   const blur = !fills && props.fit === "blur";
   return (
     <AbsoluteFill>
-      {/* each video in its own full-frame layer: stacked on top of each other, not one below the other */}
-      {blur ? (
-        <AbsoluteFill>
-          <OffthreadVideo
-            src={props.videoSrc}
-            muted
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              filter: "blur(40px) brightness(0.7)",
-              transform: "scale(1.15)",
-            }}
-          />
-        </AbsoluteFill>
-      ) : null}
-      <AbsoluteFill>
-        <OffthreadVideo
-          src={props.videoSrc}
-          style={{ width: "100%", height: "100%", objectFit: blur ? "contain" : "cover" }}
-        />
-      </AbsoluteFill>
+      <EditedVideo src={props.videoSrc} edit={edit} blur={blur} soundUrl={previewSoundUrl} />
       {props.captions === "none" ? null : (
-        <CaptionLayer pages={pages} style={style} moves={moves} />
+        <CaptionLayer pages={pages} style={style} moves={moves} segments={edit?.segments} />
       )}
       {props.watermark ? <Watermark width={props.width} height={props.height} /> : null}
     </AbsoluteFill>
@@ -64,7 +41,7 @@ const calculateMetadata: CalculateMetadataFunction<ExportProps> = ({ props }) =>
     fps: checked.fps,
     width: checked.width,
     height: checked.height,
-    durationInFrames: Math.max(1, Math.ceil(checked.durationS * checked.fps)),
+    durationInFrames: Math.max(1, Math.ceil(exportDurationS(checked) * checked.fps)),
   };
 };
 

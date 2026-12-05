@@ -12,11 +12,15 @@ import {
   Easing,
   interpolate,
   interpolateColors,
-  OffthreadVideo,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 
+import type { EditedTimeline } from "../../edit/edited";
+import type { SoundId } from "../../edit/motion-plan";
+import { EditedVideo } from "../../edit/remotion/edited-video";
+import { previewSoundUrl } from "../../edit/sounds";
+import { toSource, type KeptSegment } from "../../edit/timeline";
 import { fitScale, MAX_BLOCK_HEIGHT_PCT, measureText, safeCenterY } from "../fit";
 import {
   ARABIC_TEXT,
@@ -90,6 +94,10 @@ export type CaptionedVideoProps = {
   // the frame has another shape than the video (export format previewed): the video is cut to fill
   // it, or shown whole on a blurred copy of itself, as in the export (src/remotion/root.tsx)
   fit?: "crop" | "blur";
+  // the auto-edit: cuts, zoom, transitions and sounds (null = the plain video)
+  edit?: EditedTimeline | null;
+  // where the sound effects are (the app's server in the preview, the bundle at export)
+  soundUrl?: (id: SoundId) => string;
 };
 
 // Look of a text the user can touch. The cursor stays an arrow until the text is selected: only
@@ -1447,10 +1455,16 @@ export function CaptionLayer({
   style,
   moves,
   editor,
-}: Omit<CaptionedVideoProps, "videoSrc">) {
+  segments,
+}: Omit<CaptionedVideoProps, "videoSrc" | "edit" | "soundUrl"> & {
+  // parts of the source kept by the auto-edit: the captions follow the source time, so they stay
+  // with the voice (and moved texts keep their keys) whatever is cut
+  segments?: KeptSegment[];
+}) {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const timeMs = (frame / fps) * 1000;
+  const outMs = (frame / fps) * 1000;
+  const timeMs = segments ? toSource(segments, outMs) : outMs;
   const text = useMemo(
     () => pages.flatMap((page) => page.words.map((word) => word.text)).join(" "),
     [pages],
@@ -1603,42 +1617,31 @@ export function CaptionedVideo({
   moves,
   editor,
   fit,
+  edit,
+  soundUrl = previewSoundUrl,
 }: CaptionedVideoProps) {
-  // Same layers and values as the export, so that the preview is what will be downloaded. The main
-  // video keeps its place in the tree whatever the format: switching it never reloads the video.
+  // Same layers and values as the export (src/remotion/root.tsx), so that the preview is what will
+  // be downloaded.
   return (
     <AbsoluteFill>
-      {videoSrc && fit === "blur" ? (
-        <AbsoluteFill>
-          <OffthreadVideo
-            src={videoSrc}
-            muted
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              filter: "blur(40px) brightness(0.7)",
-              transform: "scale(1.15)",
-            }}
-          />
-        </AbsoluteFill>
-      ) : null}
       {videoSrc ? (
-        <AbsoluteFill>
-          {/* in the preview, wait for the video when it buffers instead of letting the captions run
-              ahead of the sound (ignored at export, where every frame is rendered exactly) */}
-          <OffthreadVideo
-            src={videoSrc}
-            pauseWhenBuffering
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: fit === "blur" ? "contain" : "cover",
-            }}
-          />
-        </AbsoluteFill>
+        <EditedVideo
+          src={videoSrc}
+          edit={edit ?? null}
+          blur={fit === "blur"}
+          // in the preview, wait for the video when it buffers instead of letting the captions run
+          // ahead of the sound (ignored at export, where every frame is rendered exactly)
+          pauseWhenBuffering
+          soundUrl={soundUrl}
+        />
       ) : null}
-      <CaptionLayer pages={pages} style={style} moves={moves} editor={editor} />
+      <CaptionLayer
+        pages={pages}
+        style={style}
+        moves={moves}
+        editor={editor}
+        segments={edit?.segments}
+      />
     </AbsoluteFill>
   );
 }

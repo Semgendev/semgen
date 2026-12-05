@@ -39,6 +39,7 @@ const projectSchema = z.object({
   height: z.number().int().positive().nullable(),
   duration_s: z.coerce.number().positive().nullable(),
   caption_style: z.unknown(),
+  edit_plan: z.unknown(),
 });
 
 const lambdaConfigSchema = z.object({
@@ -120,7 +121,7 @@ export const renderVideo = task({
       const { data: rawProject, error: projectError } = await supabase
         .from("projects")
         .select(
-          "title, source_video_key, working_video_key, width, height, duration_s, caption_style",
+          "title, source_video_key, working_video_key, width, height, duration_s, caption_style, edit_plan",
         )
         .eq("id", job.project_id)
         .single();
@@ -204,6 +205,8 @@ export const renderVideo = task({
           // every account is on "free" until subscriptions are sold (D21)
           watermark: exportWatermark("free"),
           durationS: project.duration_s,
+          // cuts, zoom, transitions and sounds of the auto-edit (worked out inside the render)
+          editPlan: project.edit_plan,
         },
         codec: "h264",
         // only the owner gets the file, through a short-lived link
