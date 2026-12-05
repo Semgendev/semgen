@@ -61,7 +61,7 @@
 - **⭐⭐⭐⭐⭐⭐⭐⭐⭐ REPRENDRE ICI (2026-12-05 ~23 h, Opus) — étape 4 magazine FAITE, EN LIGNE (9aaf247 ; site Remotion redéployé ; Cloudflare).**
   - ✅ Vidéos résultats désormais dans **`VIDEOS-RESULTATS/`** à la racine du projet (Ashanti ne trouvait pas `capture/resultats-videos/`) ; dossier ignoré par git ; toujours l'ouvrir avec `explorer.exe`.
   - ✅ 2 nouveaux styles dans la galerie : **Marqueur** (`marker` : trait jaune ondulé dessiné sous le mot-clé, effet `squiggle`) et **BD** (`comic` : capitales Anton contour noir, mot-clé jaune dans une étoile rouge de BD qui éclate, effet `burst` ; `lineGapEm 0.9` pour que l'étoile ne cache pas la ligne voisine). Noms dans les 10 langues. Pas de nouvelle police (Anton déjà là).
-  - Vidéos : `VIDEOS-RESULTATS/2026-12-05-sous-titres-marqueur-bd/` (13-marqueur, 14-bd). Tests : 464 verts.
+  - Vidéos : `VIDEOS-RESULTATS/2026-12-05-sous-titres-marqueur-bd/` (13-marqueur, 14-bd). Tests : 461 verts.
   - 🔜 Suite : avis d'Ashanti sur les 14 styles (garder / retirer / retoucher), puis **détourage + texte derrière la personne** (Opus).
   - Ordinateur lent signalé par Ashanti : fermer les serveurs/rendus lancés dès qu'ils ne servent plus.
 - **⭐⭐⭐⭐⭐⭐⭐⭐ (ancien) REPRENDRE ICI (2026-12-05 nuit, Opus) — sous-titres « magazine », étapes 2 ET 3 FAITES, EN LIGNE (f4a08b5 ; site Remotion redéployé ; Worker 93be1103).**
