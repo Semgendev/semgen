@@ -393,8 +393,8 @@
     "format11": "Square 1:1",
     "format169": "Horizontal 16:9",
     "fit": "Framing",
-    "fitCrop": "Crop",
-    "fitCropHint": "The edges are cut.",
+    "fitCrop": "Centered",
+    "fitCropHint": "Fixed frame, edges cut.",
     "fitBlur": "Blurred background",
     "fitBlurHint": "The video stays whole.",
     "quality": "Resolution",
@@ -445,7 +445,7 @@
     "watermarkOff": "None",
     "creditsLeft": "Credits left",
     "lastReady": "Your last export is ready",
-    "fitCropShort": "Cropped",
+    "fitCropShort": "Centered",
     "fitBlurShort": "Blurred",
     "errors": {
       "invalid": "Invalid export choice.",
@@ -457,7 +457,15 @@
       "download": "Could not prepare the download. Try again.",
       "insufficient": "Not enough credits for this export.",
       "plan": "60 fps is part of the Business plan, opening soon."
-    }
+    },
+    "fitFollow": "Follow the person",
+    "fitFollowHint": "The frame smoothly follows their face.",
+    "fitFollowShort": "Follow",
+    "followAnalysing": "Finding the person in the video…",
+    "followNone": "No face found: the frame stays centered.",
+    "followFailed": "Finding the person failed: centered frame.",
+    "followRetry": "Try again",
+    "followWait": "Finding the person…"
   },
   "translation": {
     "title": "Caption languages",

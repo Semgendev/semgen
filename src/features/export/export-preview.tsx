@@ -2,12 +2,19 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 
+import type { FaceTrack } from "../reframe/track";
 import type { ExportCaptions, ExportFit, ExportFormat } from "./options";
 
 // The format picked in the export panel, shown live on the project video while the panel is open
 // (null: the video keeps its own shape). The panel and the video are in different parts of the page
 // (header and editor), so the choice goes through this context.
-export type ExportPreview = { format: ExportFormat; fit: ExportFit; captions: ExportCaptions };
+// "follow" with no path yet (being analysed, nobody found) shows the frame cut around the centre.
+export type ExportPreview = {
+  format: ExportFormat;
+  fit: ExportFit;
+  captions: ExportCaptions;
+  track?: FaceTrack | null;
+};
 
 type PreviewContext = {
   preview: ExportPreview | null;

@@ -14,6 +14,7 @@ import {
 import { Watermark } from "../features/captions/remotion/watermark";
 import { EditedVideo } from "../features/edit/remotion/edited-video";
 import { previewSoundUrl } from "../features/edit/sounds";
+import { resolveFaceTrack } from "../features/reframe/track";
 
 // The video rendered by the export: the project video with its captions, in the chosen format. When
 // the format differs from the video's own shape, the video is either cut to fill the frame ("crop")
@@ -23,9 +24,19 @@ function ExportVideo(props: ExportProps) {
   const { style, pages, moves, edit } = useMemo(() => exportCaptions(props), [props]);
   const fills = sameShape(props, props.source);
   const blur = !fills && props.fit === "blur";
+  const track = useMemo(
+    () => (!fills && props.fit === "follow" ? resolveFaceTrack(props.faceTrack) : null),
+    [fills, props.fit, props.faceTrack],
+  );
   return (
     <AbsoluteFill>
-      <EditedVideo src={props.videoSrc} edit={edit} blur={blur} soundUrl={previewSoundUrl} />
+      <EditedVideo
+        src={props.videoSrc}
+        edit={edit}
+        blur={blur}
+        soundUrl={previewSoundUrl}
+        reframe={track && props.source ? { track, source: props.source } : null}
+      />
       {props.captions === "none" ? null : (
         <CaptionLayer pages={pages} style={style} moves={moves} segments={edit?.segments} />
       )}

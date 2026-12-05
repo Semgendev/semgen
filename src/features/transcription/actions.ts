@@ -199,6 +199,10 @@ export async function startTranscription(
     await tasks
       .trigger("create-working-copy", { projectId: parsed.data.projectId })
       .catch(() => undefined);
+    // Where the person is, for the formats of another shape (auto-reframe); best effort too.
+    await tasks
+      .trigger("track-faces", { projectId: parsed.data.projectId })
+      .catch(() => undefined);
     return { ok: true, jobId: job };
   } catch (cause) {
     // The worker never started: release the job so the user can try again (no credits were taken).

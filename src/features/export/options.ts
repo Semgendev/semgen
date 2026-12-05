@@ -12,9 +12,10 @@ import { planAllows, type PlanId } from "../billing/plans";
 export const EXPORT_FORMATS = ["original", "9:16", "4:5", "1:1", "16:9"] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
-// How a video is put in a frame of another shape: cut its edges, or show it whole on a blurred
-// copy of itself.
-export const EXPORT_FITS = ["crop", "blur"] as const;
+// How a video is put in a frame of another shape: cut around the person and follow them (auto
+// reframe, docs/features/10-reframe.md), cut around the centre, or show it whole on a blurred copy
+// of itself.
+export const EXPORT_FITS = ["follow", "crop", "blur"] as const;
 export type ExportFit = (typeof EXPORT_FITS)[number];
 
 // Size of the short side of the exported video.

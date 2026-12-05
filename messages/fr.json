@@ -393,8 +393,8 @@
     "format11": "Carré 1:1",
     "format169": "Horizontal 16:9",
     "fit": "Cadrage",
-    "fitCrop": "Recadrer",
-    "fitCropHint": "Les bords sont coupés.",
+    "fitCrop": "Au centre",
+    "fitCropHint": "Cadre fixe, bords coupés.",
     "fitBlur": "Fond flouté",
     "fitBlurHint": "La vidéo reste entière.",
     "quality": "Résolution",
@@ -445,7 +445,7 @@
     "watermarkOff": "Aucun",
     "creditsLeft": "Crédits restants",
     "lastReady": "Ton dernier export est prêt",
-    "fitCropShort": "Recadré",
+    "fitCropShort": "Centré",
     "fitBlurShort": "Flouté",
     "errors": {
       "invalid": "Choix d’export invalide.",
@@ -457,7 +457,15 @@
       "download": "Impossible de préparer le téléchargement. Réessaie.",
       "insufficient": "Pas assez de crédits pour cet export.",
       "plan": "Le 60 i/s fait partie de l’offre Business, qui ouvre bientôt."
-    }
+    },
+    "fitFollow": "Suivre la personne",
+    "fitFollowHint": "Le cadre suit son visage, en douceur.",
+    "fitFollowShort": "Suivi",
+    "followAnalysing": "On repère la personne dans la vidéo…",
+    "followNone": "Aucun visage repéré : le cadre reste au centre.",
+    "followFailed": "Le repérage a échoué : cadre au centre.",
+    "followRetry": "Réessayer",
+    "followWait": "Repérage en cours…"
   },
   "translation": {
     "title": "Langues des sous-titres",

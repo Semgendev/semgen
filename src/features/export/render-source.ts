@@ -14,9 +14,10 @@ export function chooseRenderSource(
 
   const copy = workingCopySize(source);
   const frame = exportSize(options, source);
-  // "crop" fills the frame (the larger ratio); "blur" shows the whole video (the smaller one).
+  // "crop" / "follow" fill the frame (the larger ratio); "blur" shows the whole video (the smaller
+  // one).
   const ratios = [frame.width / source.width, frame.height / source.height];
-  const shown = options.fit === "crop" ? Math.max(...ratios) : Math.min(...ratios);
+  const shown = options.fit !== "blur" ? Math.max(...ratios) : Math.min(...ratios);
   const available = copy.width / source.width;
   return available + 1e-6 >= shown ? "working" : "original";
 }

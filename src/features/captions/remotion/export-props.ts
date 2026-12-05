@@ -44,6 +44,9 @@ export const exportPropsSchema = z.object({
     .max(3 * 60 * 60),
   // projects.edit_plan as stored (checked by resolveEditPlan, which falls back on "no edit")
   editPlan: z.unknown().optional(),
+  // projects.face_track as stored, when the export follows the person (checked by resolveFaceTrack,
+  // which falls back on a centred frame)
+  faceTrack: z.unknown().optional(),
 });
 export type ExportProps = z.input<typeof exportPropsSchema>;
 

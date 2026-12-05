@@ -393,8 +393,8 @@
     "format11": "Cuadrado 1:1",
     "format169": "Horizontal 16:9",
     "fit": "Encuadre",
-    "fitCrop": "Recortar",
-    "fitCropHint": "Se cortan los bordes.",
+    "fitCrop": "Centrado",
+    "fitCropHint": "Encuadre fijo, bordes recortados.",
     "fitBlur": "Fondo desenfocado",
     "fitBlurHint": "El vídeo se ve entero.",
     "quality": "Resolución",
@@ -445,7 +445,7 @@
     "watermarkOff": "Ninguna",
     "creditsLeft": "Créditos restantes",
     "lastReady": "Tu última exportación está lista",
-    "fitCropShort": "Recortado",
+    "fitCropShort": "Centrado",
     "fitBlurShort": "Difuminado",
     "errors": {
       "invalid": "Opción de exportación no válida.",
@@ -457,7 +457,15 @@
       "download": "No se pudo preparar la descarga. Inténtalo de nuevo.",
       "insufficient": "No hay créditos suficientes para esta exportación.",
       "plan": "Los 60 fps forman parte del plan Business, que llega pronto."
-    }
+    },
+    "fitFollow": "Seguir a la persona",
+    "fitFollowHint": "El encuadre sigue su rostro con suavidad.",
+    "fitFollowShort": "Seguimiento",
+    "followAnalysing": "Buscando a la persona en el vídeo…",
+    "followNone": "No se encontró ningún rostro: el encuadre queda centrado.",
+    "followFailed": "La búsqueda falló: encuadre centrado.",
+    "followRetry": "Reintentar",
+    "followWait": "Buscando a la persona…"
   },
   "translation": {
     "title": "Idiomas de los subtítulos",

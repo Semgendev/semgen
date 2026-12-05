@@ -22,6 +22,7 @@ import { getProject, getVideoUrls } from "@/features/projects/service";
 import { getCustomColors } from "@/features/preferences/queries";
 import { getLatestTranscriptionJob, getTranscript } from "@/features/transcription/queries";
 import { TranscriptionSection } from "@/features/transcription/transcription-section";
+import { faceTrackStateSchema } from "@/features/reframe/state";
 import { getLatestTranslationJob, getTranslationTracks } from "@/features/translation/queries";
 import { TranslationBar } from "@/features/translation/translation-bar";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -121,6 +122,7 @@ async function ProjectContent({
                 credits={balance}
                 hasText={words.length > 0}
                 initialJob={renderJob}
+                initialFaceTrack={faceTrackStateSchema.parse(project)}
                 language={translation?.language ?? null}
               />
             </ToolbarPortal>

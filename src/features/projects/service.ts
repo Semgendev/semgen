@@ -36,14 +36,17 @@ export const projectSummarySchema = z.object({
   // validated by features/captions/project-style.ts when used
   caption_style: z.unknown().optional(),
   edit_plan: z.unknown().optional(),
+  // validated by features/reframe/track.ts when used
+  face_track: z.unknown().optional(),
+  face_track_status: z.enum(["processing", "ready", "none", "failed"]).nullable().optional(),
 });
 
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;
 
 const COLUMNS =
   "id, title, status, source_video_key, preview_status, preview_video_key, source_size_bytes, duration_s, width, height, detected_language, created_at, updated_at, caption_style";
-// one project page also reads its auto-edit (up to 256 KB: never for the whole list)
-const PROJECT_COLUMNS = `${COLUMNS}, edit_plan`;
+// one project page also reads its auto-edit and its auto-reframe path (never for the whole list)
+const PROJECT_COLUMNS = `${COLUMNS}, edit_plan, face_track, face_track_status`;
 
 const SIGNED_URL_SECONDS = 60 * 60;
 

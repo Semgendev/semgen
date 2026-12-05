@@ -393,8 +393,8 @@
     "format11": "Quadrat 1:1",
     "format169": "Querformat 16:9",
     "fit": "Bildausschnitt",
-    "fitCrop": "Zuschneiden",
-    "fitCropHint": "Die Ränder werden abgeschnitten.",
+    "fitCrop": "Mittig",
+    "fitCropHint": "Fester Ausschnitt, Ränder abgeschnitten.",
     "fitBlur": "Unscharfer Hintergrund",
     "fitBlurHint": "Das Video bleibt vollständig.",
     "quality": "Auflösung",
@@ -445,7 +445,7 @@
     "watermarkOff": "Keins",
     "creditsLeft": "Verbleibende Credits",
     "lastReady": "Dein letzter Export ist fertig",
-    "fitCropShort": "Zugeschnitten",
+    "fitCropShort": "Mittig",
     "fitBlurShort": "Unscharf",
     "errors": {
       "invalid": "Ungültige Exportauswahl.",
@@ -457,7 +457,15 @@
       "download": "Der Download konnte nicht vorbereitet werden. Versuche es erneut.",
       "insufficient": "Nicht genug Credits für diesen Export.",
       "plan": "60 fps gehören zum Business-Tarif, der bald startet."
-    }
+    },
+    "fitFollow": "Person folgen",
+    "fitFollowHint": "Der Ausschnitt folgt sanft ihrem Gesicht.",
+    "fitFollowShort": "Folgen",
+    "followAnalysing": "Person im Video wird gesucht…",
+    "followNone": "Kein Gesicht gefunden: Der Ausschnitt bleibt mittig.",
+    "followFailed": "Suche fehlgeschlagen: mittiger Ausschnitt.",
+    "followRetry": "Erneut versuchen",
+    "followWait": "Person wird gesucht…"
   },
   "translation": {
     "title": "Untertitelsprachen",

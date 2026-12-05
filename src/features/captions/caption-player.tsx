@@ -123,6 +123,16 @@ export function CaptionPlayer({
       ? { ...exportSize({ format: preview.format, quality: "1080p" }, meta), fit: preview.fit }
       : null;
   const fit = frame?.fit;
+  // "follow the person": the frame is cut around them, as in the export (the video's own size gives
+  // the shape, the same as the project's)
+  const followTrack = fit === "follow" ? (preview?.track ?? null) : null;
+  const reframe = useMemo(
+    () =>
+      followTrack && meta
+        ? { track: followTrack, source: { width: meta.width, height: meta.height } }
+        : null,
+    [followTrack, meta],
+  );
   const width = frame?.width ?? meta?.width ?? 0;
   const height = frame?.height ?? meta?.height ?? 0;
   const player = useRef<PlayerRef>(null);
@@ -227,8 +237,9 @@ export function CaptionPlayer({
       editor: pausingEditor,
       fit,
       edit,
+      reframe,
     }),
-    [src, shownPages, shownStyle, moves, pausingEditor, fit, edit],
+    [src, shownPages, shownStyle, moves, pausingEditor, fit, edit, reframe],
   );
 
   // The player draws its own buttons with English labels: they are written again in the language of

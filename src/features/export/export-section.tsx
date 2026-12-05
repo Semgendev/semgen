@@ -11,6 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import type { PlanId } from "@/features/billing/plans";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
+import { faceTrackStateSchema, type FaceTrackState } from "../reframe/state";
 import { useSetExportPreview } from "./export-preview";
 import { RENDER_JOB_COLUMNS, renderJobSchema, type RenderJob } from "./queries";
 
@@ -19,6 +20,7 @@ const loadPanel = () => import("./export-panel").then((m) => m.ExportPanel);
 const ExportPanel = dynamic(loadPanel, { ssr: false });
 
 const POLL_MS = 1500;
+const FACE_POLL_MS = 3000;
 
 // The "Export" button, top right of the project page, and its settings panel anchored under it.
 export function ExportSection({
@@ -29,6 +31,7 @@ export function ExportSection({
   credits,
   hasText,
   initialJob,
+  initialFaceTrack,
   language = null,
 }: {
   projectId: string;
@@ -39,6 +42,8 @@ export function ExportSection({
   credits: number;
   hasText: boolean;
   initialJob: RenderJob | null;
+  // the auto-reframe path of the project, and where its analysis is
+  initialFaceTrack: FaceTrackState;
   language?: string | null;
 }) {
   const t = useTranslations("export");
@@ -47,8 +52,32 @@ export function ExportSection({
   const [open, setOpen] = useState(false);
   const setPreview = useSetExportPreview();
 
+  const [faceTrack, setFaceTrack] = useState<FaceTrackState>(initialFaceTrack);
   const active = job?.status === "queued" || job?.status === "running";
   const jobId = job?.id;
+  const tracking = faceTrack.status === "processing";
+
+  // The person is being looked for: read the project (RLS: its owner) until the path is there.
+  useEffect(() => {
+    if (!tracking) return;
+    const supabase = createSupabaseBrowserClient();
+    let cancelled = false;
+    const timer = setInterval(async () => {
+      const { data } = await supabase
+        .from("projects")
+        .select("face_track, face_track_status")
+        .eq("id", projectId)
+        .single();
+      const parsed = faceTrackStateSchema.safeParse(data);
+      if (!cancelled && parsed.success && parsed.data.status !== "processing") {
+        setFaceTrack(parsed.data);
+      }
+    }, FACE_POLL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [tracking, projectId]);
 
   // Live progress: read the job (allowed by RLS for its owner) until it reaches a final state.
   useEffect(() => {
@@ -110,6 +139,8 @@ export function ExportSection({
           job={job}
           onJob={setJob}
           onPreview={setPreview}
+          faceTrack={faceTrack}
+          onFaceTrack={setFaceTrack}
           language={language}
         />
       </PopoverContent>

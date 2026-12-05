@@ -393,8 +393,8 @@
     "format11": "مربع 1:1",
     "format169": "أفقي 16:9",
     "fit": "التأطير",
-    "fitCrop": "اقتصاص",
-    "fitCropHint": "تُقصّ الحواف.",
+    "fitCrop": "في الوسط",
+    "fitCropHint": "إطار ثابت، تُقصّ الحواف.",
     "fitBlur": "خلفية ضبابية",
     "fitBlurHint": "يبقى الفيديو كاملًا.",
     "quality": "الدقة",
@@ -445,7 +445,7 @@
     "watermarkOff": "بدون",
     "creditsLeft": "الرصيد المتبقي",
     "lastReady": "آخر تصدير لك جاهز",
-    "fitCropShort": "مقصوص",
+    "fitCropShort": "في الوسط",
     "fitBlurShort": "ضبابي",
     "errors": {
       "invalid": "خيار التصدير غير صالح.",
@@ -457,7 +457,15 @@
       "download": "تعذّر تجهيز التنزيل. حاول مرة أخرى.",
       "insufficient": "لا توجد أرصدة كافية لهذا التصدير.",
       "plan": "معدل 60 إطارًا/ث جزء من خطة Business التي ستتوفر قريبًا."
-    }
+    },
+    "fitFollow": "تتبّع الشخص",
+    "fitFollowHint": "يتبع الإطار وجهه بسلاسة.",
+    "fitFollowShort": "تتبّع",
+    "followAnalysing": "جارٍ البحث عن الشخص في الفيديو…",
+    "followNone": "لم يُعثر على وجه: يبقى الإطار في الوسط.",
+    "followFailed": "فشل البحث: الإطار في الوسط.",
+    "followRetry": "أعد المحاولة",
+    "followWait": "جارٍ البحث عن الشخص…"
   },
   "translation": {
     "title": "لغات الترجمة المصاحبة",

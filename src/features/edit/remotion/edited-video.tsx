@@ -8,6 +8,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
+import { cropAround, trackAt, type FaceTrack } from "../../reframe/track";
 import type { EditedTimeline } from "../edited";
 import { transitionAt, zoomAt, type TransitionLook } from "../motion-plan";
 import { sfxFile } from "../sounds";
@@ -32,7 +33,11 @@ export type EditedVideoProps = {
   pauseWhenBuffering?: boolean;
   // the URL of a sound effect file (public/sfx)
   soundUrl: (file: string) => string;
+  // auto-reframe: the frame (of another shape) is cut around the person, following them
+  reframe?: Reframe | null;
 };
+
+export type Reframe = { track: FaceTrack; source: { width: number; height: number } };
 
 function VideoLayers({
   src,
@@ -41,6 +46,7 @@ function VideoLayers({
   volume,
   pauseWhenBuffering,
   frontStyle,
+  reframe,
 }: {
   src: string;
   blur: boolean;
@@ -48,7 +54,19 @@ function VideoLayers({
   volume?: (frame: number) => number;
   pauseWhenBuffering?: boolean;
   frontStyle: CSSProperties;
+  reframe?: Reframe | null;
 }) {
+  // inside a segment the frame counts from the segment's start: the source moment adds its trim
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const crop =
+    reframe && !blur
+      ? cropAround(
+          trackAt(reframe.track, (((trimBefore ?? 0) + frame) / fps) * 1000),
+          reframe.source,
+          { width, height },
+        )
+      : null;
   return (
     <>
       {blur ? (
@@ -67,20 +85,39 @@ function VideoLayers({
           />
         </AbsoluteFill>
       ) : null}
-      <AbsoluteFill style={frontStyle}>
+      <AbsoluteFill
+        // the zoom of the auto-edit grows from the face followed
+        style={
+          crop && frontStyle.transform
+            ? { ...frontStyle, transformOrigin: `${crop.originX}% ${crop.originY}%` }
+            : frontStyle
+        }
+      >
         <OffthreadVideo
           src={src}
           trimBefore={trimBefore}
           volume={volume}
           pauseWhenBuffering={pauseWhenBuffering}
-          style={{ width: "100%", height: "100%", objectFit: blur ? "contain" : "cover" }}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: blur ? "contain" : "cover",
+            objectPosition: crop?.objectPosition,
+          }}
         />
       </AbsoluteFill>
     </>
   );
 }
 
-export function EditedVideo({ src, edit, blur, pauseWhenBuffering, soundUrl }: EditedVideoProps) {
+export function EditedVideo({
+  src,
+  edit,
+  blur,
+  pauseWhenBuffering,
+  soundUrl,
+  reframe,
+}: EditedVideoProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = (frame / fps) * 1000;
@@ -115,6 +152,7 @@ export function EditedVideo({ src, edit, blur, pauseWhenBuffering, soundUrl }: E
         blur={blur}
         pauseWhenBuffering={pauseWhenBuffering}
         frontStyle={frontStyle}
+        reframe={reframe}
       />
     );
   } else {
@@ -141,6 +179,7 @@ export function EditedVideo({ src, edit, blur, pauseWhenBuffering, soundUrl }: E
             volume={volume}
             pauseWhenBuffering={pauseWhenBuffering}
             frontStyle={frontStyle}
+            reframe={reframe}
           />
         </Sequence>
       );

@@ -393,8 +393,8 @@
     "format11": "Kare 1:1",
     "format169": "Yatay 16:9",
     "fit": "Kadraj",
-    "fitCrop": "Kırp",
-    "fitCropHint": "Kenarlar kesilir.",
+    "fitCrop": "Ortada",
+    "fitCropHint": "Sabit kadraj, kenarlar kesilir.",
     "fitBlur": "Bulanık arka plan",
     "fitBlurHint": "Video bütün kalır.",
     "quality": "Çözünürlük",
@@ -445,7 +445,7 @@
     "watermarkOff": "Yok",
     "creditsLeft": "Kalan kredi",
     "lastReady": "Son dışa aktarman hazır",
-    "fitCropShort": "Kırpılmış",
+    "fitCropShort": "Ortalanmış",
     "fitBlurShort": "Bulanık",
     "errors": {
       "invalid": "Geçersiz dışa aktarma seçimi.",
@@ -457,7 +457,15 @@
       "download": "İndirme hazırlanamadı. Tekrar dene.",
       "insufficient": "Bu dışa aktarma için yeterli kredi yok.",
       "plan": "60 fps, yakında açılacak Business planına dahildir."
-    }
+    },
+    "fitFollow": "Kişiyi takip et",
+    "fitFollowHint": "Kadraj yüzünü yumuşakça takip eder.",
+    "fitFollowShort": "Takip",
+    "followAnalysing": "Videoda kişi aranıyor…",
+    "followNone": "Yüz bulunamadı: kadraj ortada kalır.",
+    "followFailed": "Arama başarısız: kadraj ortada.",
+    "followRetry": "Tekrar dene",
+    "followWait": "Kişi aranıyor…"
   },
   "translation": {
     "title": "Altyazı dilleri",

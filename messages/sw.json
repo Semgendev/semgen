@@ -393,8 +393,8 @@
     "format11": "Mraba 1:1",
     "format169": "Mlalo 16:9",
     "fit": "Fremu",
-    "fitCrop": "Kata",
-    "fitCropHint": "Kingo zinakatwa.",
+    "fitCrop": "Katikati",
+    "fitCropHint": "Fremu isiyosogea, kingo hukatwa.",
     "fitBlur": "Mandharinyuma hafifu",
     "fitBlurHint": "Video inabaki nzima.",
     "quality": "Ubora",
@@ -445,7 +445,7 @@
     "watermarkOff": "Hakuna",
     "creditsLeft": "Krediti zilizobaki",
     "lastReady": "Uhamishaji wako wa mwisho uko tayari",
-    "fitCropShort": "Imekatwa",
+    "fitCropShort": "Katikati",
     "fitBlurShort": "Ukungu",
     "errors": {
       "invalid": "Chaguo la uhamishaji si sahihi.",
@@ -457,7 +457,15 @@
       "download": "Imeshindwa kuandaa upakuaji. Jaribu tena.",
       "insufficient": "Kredit hazitoshi kwa uhamishaji huu.",
       "plan": "fps 60 ni sehemu ya mpango wa Business, unaokuja hivi karibuni."
-    }
+    },
+    "fitFollow": "Mfuate mtu",
+    "fitFollowHint": "Fremu inafuata uso wake kwa ulaini.",
+    "fitFollowShort": "Kufuata",
+    "followAnalysing": "Tunamtafuta mtu kwenye video…",
+    "followNone": "Hakuna uso uliopatikana: fremu inabaki katikati.",
+    "followFailed": "Utafutaji umeshindwa: fremu katikati.",
+    "followRetry": "Jaribu tena",
+    "followWait": "Tunamtafuta mtu…"
   },
   "translation": {
     "title": "Lugha za manukuu",

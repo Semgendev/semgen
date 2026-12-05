@@ -7,12 +7,13 @@ import {
   Download,
   Loader2,
   Lock,
+  ScanFace,
   TriangleAlert,
   X,
   Zap,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { PopoverClose, PopoverTitle } from "@/components/ui/popover";
@@ -20,6 +21,8 @@ import type { PlanId } from "@/features/billing/plans";
 import { planAllows } from "@/features/billing/plans";
 import { cn } from "@/lib/utils";
 
+import { startFaceTracking } from "../reframe/actions";
+import type { FaceTrackState } from "../reframe/state";
 import { getExportDownloadUrl, startExport } from "./actions";
 import type { ExportPreview } from "./export-preview";
 import {
@@ -48,6 +51,14 @@ const FORMAT_KEYS = {
 } as const;
 
 const QUALITY_KEYS = { "720p": "q720", "1080p": "q1080", "4k": "q4k" } as const;
+
+const FIT_KEYS = {
+  follow: { label: "fitFollow", hint: "fitFollowHint", short: "fitFollowShort" },
+  crop: { label: "fitCrop", hint: "fitCropHint", short: "fitCropShort" },
+  blur: { label: "fitBlur", hint: "fitBlurHint", short: "fitBlurShort" },
+} as const;
+
+const NO_FACE_TRACK: FaceTrackState = { status: null, track: null };
 
 type Notice = "business" | "no_4k_source" | null;
 
@@ -186,6 +197,8 @@ export function ExportPanel({
   job,
   onJob,
   onPreview,
+  faceTrack = NO_FACE_TRACK,
+  onFaceTrack,
   language = null,
 }: {
   projectId: string;
@@ -197,6 +210,9 @@ export function ExportPanel({
   onJob: (job: RenderJob | null) => void;
   // the format being picked, shown live on the video (only while the settings are on screen)
   onPreview?: (preview: ExportPreview | null) => void;
+  // the auto-reframe path of the project ("follow the person"), and where its analysis is
+  faceTrack?: FaceTrackState;
+  onFaceTrack?: (state: FaceTrackState) => void;
   // the captions language shown in the editor (null = original)
   language?: string | null;
 }) {
@@ -204,8 +220,8 @@ export function ExportPanel({
   const noticeId = useId();
   const [options, setOptions] = useState<ExportOptions>({
     format: "original",
-    // another shape is cropped unless the user asks for the blurred background
-    fit: "crop",
+    // another shape is cut around the person, following them (centred when nobody is found)
+    fit: "follow",
     quality: "1080p",
     captions: "burned",
     fps: 30,
@@ -232,16 +248,33 @@ export function ExportPanel({
   const sizeMb = estimateSizeMb(size, durationSeconds, fps);
   const cost = exportCost(options.quality, durationSeconds);
   const needsFit = fitMatters(options.format, source);
+  const following = needsFit && options.fit === "follow";
+  const analysing = following && faceTrack.status === "processing";
+  const track = following ? faceTrack.track : null;
 
   const showForm = !active && !showDone;
   useEffect(() => {
     if (!onPreview) return;
     onPreview(
       showForm && (options.format !== "original" || options.captions === "none")
-        ? { format: options.format, fit: options.fit, captions: options.captions }
+        ? { format: options.format, fit: options.fit, captions: options.captions, track }
         : null,
     );
-  }, [onPreview, showForm, options.format, options.fit, options.captions]);
+  }, [onPreview, showForm, options.format, options.fit, options.captions, track]);
+
+  // An older project was never analysed: the person is looked for the first time "follow" is
+  // needed (once per panel; after a failure the user asks again).
+  const asked = useRef(false);
+  function analyse() {
+    asked.current = true;
+    onFaceTrack?.({ status: "processing", track: null });
+    void startFaceTracking(projectId).then((result) => {
+      if (!result.ok) onFaceTrack?.({ status: "failed", track: null });
+    });
+  }
+  useEffect(() => {
+    if (following && faceTrack.status === null && onFaceTrack && !asked.current) analyse();
+  });
   // the video gets its own shape back when the panel closes
   useEffect(() => () => onPreview?.(null), [onPreview]);
 
@@ -482,7 +515,7 @@ export function ExportPanel({
             options.format === "original"
               ? t("formatOriginal")
               : needsFit
-                ? `${options.format} · ${t(options.fit === "crop" ? "fitCropShort" : "fitBlurShort")}`
+                ? `${options.format} · ${t(FIT_KEYS[options.fit].short)}`
                 : options.format
           }
           open={openRow === "format"}
@@ -529,13 +562,48 @@ export function ExportPanel({
                 {EXPORT_FITS.map((id) => (
                   <Choice
                     key={id}
+                    // the auto-reframe takes the full line, first
+                    className={id === "follow" ? "col-span-2" : undefined}
                     selected={options.fit === id}
                     onPick={() => setOptions((o) => ({ ...o, fit: id }))}
-                    label={t(id === "crop" ? "fitCrop" : "fitBlur")}
-                    hint={t(id === "crop" ? "fitCropHint" : "fitBlurHint")}
+                    label={
+                      <>
+                        {id === "follow" ? (
+                          <ScanFace className="text-brand-text size-3.5" aria-hidden="true" />
+                        ) : null}
+                        {t(FIT_KEYS[id].label)}
+                      </>
+                    }
+                    hint={t(FIT_KEYS[id].hint)}
                   />
                 ))}
               </div>
+              {following && faceTrack.status !== "ready" ? (
+                <p
+                  aria-live="polite"
+                  className="text-text-3 flex items-center gap-1.5 text-[11px]"
+                >
+                  {analysing ? (
+                    <>
+                      <Loader2 className="size-3 shrink-0 animate-spin" aria-hidden="true" />
+                      {t("followAnalysing")}
+                    </>
+                  ) : faceTrack.status === "none" ? (
+                    t("followNone")
+                  ) : faceTrack.status === "failed" ? (
+                    <>
+                      {t("followFailed")}
+                      <button
+                        type="button"
+                        onClick={analyse}
+                        className="text-brand-text focus-visible:ring-focus rounded font-semibold underline-offset-2 outline-none hover:underline focus-visible:ring-2"
+                      >
+                        {t("followRetry")}
+                      </button>
+                    </>
+                  ) : null}
+                </p>
+              ) : null}
             </div>
           ) : null}
         </SettingRow>
@@ -668,15 +736,16 @@ export function ExportPanel({
         ) : null}
         <Button
           onClick={start}
-          disabled={busy}
+          // the export waits for the person to be found (else it would stay centred)
+          disabled={busy || analysing}
           className="h-11 w-full rounded-lg text-sm font-semibold"
         >
-          {busy ? (
+          {busy || analysing ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
           ) : (
             <Zap className="size-4" aria-hidden="true" />
           )}
-          {showFailed ? t("retry") : t("start")}
+          {analysing ? t("followWait") : showFailed ? t("retry") : t("start")}
         </Button>
       </div>
     </>

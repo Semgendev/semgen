@@ -18,7 +18,7 @@ import {
 
 import type { EditedTimeline } from "../../edit/edited";
 
-import { EditedVideo } from "../../edit/remotion/edited-video";
+import { EditedVideo, type Reframe } from "../../edit/remotion/edited-video";
 import { previewSoundUrl } from "../../edit/sounds";
 import { toSource, type KeptSegment } from "../../edit/timeline";
 import { fitScale, MAX_BLOCK_HEIGHT_PCT, measureText, safeCenterY } from "../fit";
@@ -93,7 +93,9 @@ export type CaptionedVideoProps = {
   editor?: CaptionEditor;
   // the frame has another shape than the video (export format previewed): the video is cut to fill
   // it, or shown whole on a blurred copy of itself, as in the export (src/remotion/root.tsx)
-  fit?: "crop" | "blur";
+  fit?: "follow" | "crop" | "blur";
+  // "follow": the path of the person, the frame is cut around them (src/features/reframe/track.ts)
+  reframe?: Reframe | null;
   // the auto-edit: cuts, zoom, transitions and sounds (null = the plain video)
   edit?: EditedTimeline | null;
   // where the sound effects are (the app's server in the preview, the bundle at export)
@@ -1619,6 +1621,7 @@ export function CaptionedVideo({
   fit,
   edit,
   soundUrl = previewSoundUrl,
+  reframe,
 }: CaptionedVideoProps) {
   // Same layers and values as the export (src/remotion/root.tsx), so that the preview is what will
   // be downloaded.
@@ -1633,6 +1636,7 @@ export function CaptionedVideo({
           // ahead of the sound (ignored at export, where every frame is rendered exactly)
           pauseWhenBuffering
           soundUrl={soundUrl}
+          reframe={reframe}
         />
       ) : null}
       <CaptionLayer

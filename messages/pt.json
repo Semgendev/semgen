@@ -393,8 +393,8 @@
     "format11": "Quadrado 1:1",
     "format169": "Horizontal 16:9",
     "fit": "Enquadramento",
-    "fitCrop": "Cortar",
-    "fitCropHint": "As bordas são cortadas.",
+    "fitCrop": "Centralizado",
+    "fitCropHint": "Enquadramento fixo, bordas cortadas.",
     "fitBlur": "Fundo desfocado",
     "fitBlurHint": "O vídeo fica inteiro.",
     "quality": "Resolução",
@@ -445,7 +445,7 @@
     "watermarkOff": "Nenhuma",
     "creditsLeft": "Créditos restantes",
     "lastReady": "Sua última exportação está pronta",
-    "fitCropShort": "Recortado",
+    "fitCropShort": "Centralizado",
     "fitBlurShort": "Desfocado",
     "errors": {
       "invalid": "Opção de exportação inválida.",
@@ -457,7 +457,15 @@
       "download": "Não foi possível preparar o download. Tente novamente.",
       "insufficient": "Créditos insuficientes para esta exportação.",
       "plan": "60 fps faz parte do plano Business, que chega em breve."
-    }
+    },
+    "fitFollow": "Seguir a pessoa",
+    "fitFollowHint": "O enquadramento segue o rosto, com suavidade.",
+    "fitFollowShort": "Seguir",
+    "followAnalysing": "Localizando a pessoa no vídeo…",
+    "followNone": "Nenhum rosto encontrado: o enquadramento fica centralizado.",
+    "followFailed": "A localização falhou: enquadramento centralizado.",
+    "followRetry": "Tentar de novo",
+    "followWait": "Localizando a pessoa…"
   },
   "translation": {
     "title": "Idiomas das legendas",
