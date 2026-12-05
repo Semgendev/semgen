@@ -1,5 +1,5 @@
 import { proposeCuts, type AutoCutKind, type Pace } from "./detect";
-import { planSegments, type EditCut, type EditPlan } from "./plan";
+import { SOUND_DESIGN_ENABLED, planSegments, type EditCut, type EditPlan } from "./plan";
 import { outputDuration } from "./timeline";
 import type { TranscriptWord } from "../transcription/types";
 
@@ -35,7 +35,7 @@ export function magicEdit(plan: EditPlan, words: WordTiming[], durationMs: numbe
     ...analyzed,
     zoom: plan.zoom === "off" ? "subtle" : plan.zoom,
     transitions: plan.transitions === "off" ? "auto" : plan.transitions,
-    sound: { on: true, volume: plan.sound.volume },
+    sound: { on: SOUND_DESIGN_ENABLED, volume: plan.sound.volume },
     textMotion: "varied",
   };
 }

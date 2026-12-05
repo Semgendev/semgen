@@ -48,6 +48,11 @@ export const editPlanSchema = z.object({
 });
 export type EditPlan = z.infer<typeof editPlanSchema>;
 
+// Sound design is switched off everywhere (panel, preview, export) until it is redone properly
+// from Ashanti's reference videos (2026-12-05: the first version was not good enough). The stored
+// choice is kept, so nothing is lost when it comes back.
+export const SOUND_DESIGN_ENABLED = false;
+
 export const EMPTY_EDIT_PLAN: EditPlan = editPlanSchema.parse({});
 
 // The stored value, checked: anything unreadable means "no edit" (the plain video).
@@ -70,7 +75,7 @@ export function hasEdit(plan: EditPlan): boolean {
     plan.cuts.some((cut) => cut.on) ||
     plan.zoom !== "off" ||
     plan.transitions !== "off" ||
-    plan.sound.on ||
+    (SOUND_DESIGN_ENABLED && plan.sound.on) ||
     plan.textMotion !== "style"
   );
 }

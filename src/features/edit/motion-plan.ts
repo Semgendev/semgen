@@ -1,6 +1,6 @@
 import type { CaptionPage } from "../captions/paginate";
 import type { AnimationIn } from "../captions/style";
-import type { EditPlan, TransitionMode, ZoomMode } from "./plan";
+import { SOUND_DESIGN_ENABLED, type EditPlan, type TransitionMode, type ZoomMode } from "./plan";
 import { SFX_MANIFEST } from "./sfx-manifest";
 import { toOutput, type KeptSegment } from "./timeline";
 
@@ -160,7 +160,7 @@ export function buildMotionPlan({
 
   // Sounds: transitions, punches and caption entrances, quieter in that order.
   const sounds: SoundEvent[] = [];
-  if (plan.sound.on) {
+  if (SOUND_DESIGN_ENABLED && plan.sound.on) {
     const volume = plan.sound.volume;
     const wanted: Omit<SoundEvent, "variant">[] = [
       ...transitions.map((t) => ({

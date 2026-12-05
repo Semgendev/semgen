@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { buildMotionPlan } from "@/features/edit/motion-plan";
-import { EMPTY_EDIT_PLAN, resolveEditPlan, type EditPlan } from "@/features/edit/plan";
+import {
+  EMPTY_EDIT_PLAN,
+  SOUND_DESIGN_ENABLED,
+  resolveEditPlan,
+  type EditPlan,
+} from "@/features/edit/plan";
 import {
   analyze,
   cutId,
@@ -61,7 +66,8 @@ describe("magicEdit", () => {
     const plan = magicEdit(EMPTY_EDIT_PLAN, WORDS, DURATION);
     expect(plan.zoom).toBe("subtle");
     expect(plan.transitions).toBe("auto");
-    expect(plan.sound.on).toBe(true);
+    // off until the sound design is redone (plan.ts SOUND_DESIGN_ENABLED)
+    expect(plan.sound.on).toBe(SOUND_DESIGN_ENABLED);
     expect(plan.textMotion).toBe("varied");
     expect(plan.cuts.length).toBeGreaterThan(0);
 
@@ -115,7 +121,7 @@ describe("sounds", () => {
     expect(sfxFile("pop", -1).file).toMatch(/^pop-\d\.mp3$/);
   });
 
-  it("the recordings of a sound take turns", () => {
+  it.skipIf(!SOUND_DESIGN_ENABLED)("the recordings of a sound take turns", () => {
     const pages = [0, 1000, 2000, 3000].map((start) => ({
       start,
       end: start + 800,
@@ -153,5 +159,17 @@ describe("withTextMotion", () => {
     expect(withTextMotion(pop as never, "style")).toBe(pop);
     const still = { animation: { in: "none" as const } };
     expect(withTextMotion(still as never, "varied")).toBe(still);
+  });
+});
+
+describe("sound design switched off", () => {
+  it("plays no sound even when a stored plan asked for it", () => {
+    if (SOUND_DESIGN_ENABLED) return;
+    const motion = buildMotionPlan({
+      plan: { zoom: "dynamic", transitions: "auto", sound: { on: true, volume: 1 } },
+      segments: keptSegments([], 10_000),
+      pages: [],
+    });
+    expect(motion.sounds).toEqual([]);
   });
 });

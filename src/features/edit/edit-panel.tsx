@@ -12,7 +12,14 @@ import type { TranscriptWord } from "@/features/transcription/types";
 
 import { AccordionSection } from "../captions/accordion-section";
 import { AUTO_CUT_KINDS, PACES, type Pace } from "./detect";
-import { TEXT_MOTIONS, TRANSITION_MODES, ZOOM_MODES, type EditCut, type EditPlan } from "./plan";
+import {
+  SOUND_DESIGN_ENABLED,
+  TEXT_MOTIONS,
+  TRANSITION_MODES,
+  ZOOM_MODES,
+  type EditCut,
+  type EditPlan,
+} from "./plan";
 import {
   analyze,
   cutId,
@@ -252,42 +259,46 @@ export function EditPanel({
         </ChoiceGroup>
       </AccordionSection>
 
-      <AccordionSection
-        title={t("soundTitle")}
-        summary={plan.sound.on ? t("on") : t("off")}
-        help={t("soundHelp")}
-      >
-        <div className="flex flex-col gap-3">
-          <Toggle
-            checked={plan.sound.on}
-            onChange={(on) => onChange({ ...plan, sound: { ...plan.sound, on } })}
-            label={t("soundToggle")}
-          />
-          <label className="flex flex-col gap-1.5">
-            <span className="flex items-center justify-between">
-              <span className="text-text-2 text-sm font-medium">{t("soundVolume")}</span>
-              <output className="text-text text-sm font-semibold tabular-nums">
-                {Math.round(plan.sound.volume * 100)} %
-              </output>
-            </span>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={5}
-              disabled={!plan.sound.on}
-              value={Math.round(plan.sound.volume * 100)}
-              onChange={(event) =>
-                onChange({
-                  ...plan,
-                  sound: { ...plan.sound, volume: Number(event.target.value) / 100 },
-                })
-              }
-              className="accent-brand h-11 w-full cursor-pointer disabled:opacity-50"
-            />
-          </label>
-        </div>
-      </AccordionSection>
+      {SOUND_DESIGN_ENABLED ? (
+        <>
+          <AccordionSection
+            title={t("soundTitle")}
+            summary={plan.sound.on ? t("on") : t("off")}
+            help={t("soundHelp")}
+          >
+            <div className="flex flex-col gap-3">
+              <Toggle
+                checked={plan.sound.on}
+                onChange={(on) => onChange({ ...plan, sound: { ...plan.sound, on } })}
+                label={t("soundToggle")}
+              />
+              <label className="flex flex-col gap-1.5">
+                <span className="flex items-center justify-between">
+                  <span className="text-text-2 text-sm font-medium">{t("soundVolume")}</span>
+                  <output className="text-text text-sm font-semibold tabular-nums">
+                    {Math.round(plan.sound.volume * 100)} %
+                  </output>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  disabled={!plan.sound.on}
+                  value={Math.round(plan.sound.volume * 100)}
+                  onChange={(event) =>
+                    onChange({
+                      ...plan,
+                      sound: { ...plan.sound, volume: Number(event.target.value) / 100 },
+                    })
+                  }
+                  className="accent-brand h-11 w-full cursor-pointer disabled:opacity-50"
+                />
+              </label>
+            </div>
+          </AccordionSection>
+        </>
+      ) : null}
 
       <AccordionSection
         title={t("textMotionTitle")}
