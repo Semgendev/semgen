@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState, type RefObject } from "react";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 // 0:07.35 : minutes, seconds and hundredths, like the time of a video editor.
 export function formatClock(seconds: number): string {
@@ -32,6 +33,13 @@ export function PlayerControls({
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+  // iPhones have no fullscreen for page elements (only for a bare video, without the captions)
+  const [canFullscreen, setCanFullscreen] = useState(true);
+  useEffect(() => {
+    const doc = document as Document & { webkitFullscreenEnabled?: boolean };
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the browser
+    setCanFullscreen(Boolean(doc.fullscreenEnabled || doc.webkitFullscreenEnabled));
+  }, []);
 
   // The player tells what it does; the controls only show it. The frame is shown at most about
   // every 60 ms: the bar does not need all 60 images per second.
@@ -121,18 +129,23 @@ export function PlayerControls({
           >
             {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
           </Button>
+          {/* iPhones cannot put a page element in full screen (only a bare video): no button there */}
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            className="max-lg:size-11"
+            className={cn("max-lg:size-11", !canFullscreen && "hidden")}
             aria-label={fullscreen ? t("exitFullscreen") : t("enterFullscreen")}
             title={fullscreen ? t("exitFullscreen") : t("enterFullscreen")}
             onClick={() => {
               const current = player.current;
               if (!current) return;
-              if (current.isFullscreen()) current.exitFullscreen();
-              else current.requestFullscreen();
+              try {
+                if (current.isFullscreen()) current.exitFullscreen();
+                else current.requestFullscreen();
+              } catch {
+                // not supported by this browser: the button is hidden there
+              }
             }}
           >
             {fullscreen ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}
