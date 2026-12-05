@@ -515,8 +515,41 @@ export function isActiveWord(page: CaptionPage, wordIndex: number, timeMs: numbe
   return timeMs >= window.start && timeMs < window.end;
 }
 
+const GREEK = /[Ͱ-Ͽἀ-῿]/;
+// accents dropped in Greek capitals: acute/tonos, grave, perispomeni, breathings, iota subscript
+const GREEK_CAPS_DROPPED = /[̀́̓̔͂ͅ]/;
+const DIALYTIKA = "̈";
+
+// Greek all-caps take no accents ("καλημέρα" -> "ΚΑΛΗΜΕΡΑ"). When the dropped accent sat on the first
+// vowel of a would-be diphthong ("κέικ"), the next vowel gets a dialytika so it is still read apart
+// ("ΚΕΪΚ").
+function greekUpper(text: string): string {
+  const chars = [...text.normalize("NFD")];
+  let out = "";
+  let accentedDiphthongStart = false;
+  for (let index = 0; index < chars.length; index++) {
+    const char = chars[index] ?? "";
+    if (GREEK_CAPS_DROPPED.test(char)) {
+      const base = out.at(-1)?.toLowerCase() ?? "";
+      accentedDiphthongStart = "αεου".includes(base) && base !== "";
+      continue;
+    }
+    if (/\p{M}/u.test(char)) {
+      out += char;
+      continue;
+    }
+    const lower = char.toLowerCase();
+    out += char.toUpperCase();
+    if (accentedDiphthongStart && (lower === "ι" || lower === "υ") && chars[index + 1] !== DIALYTIKA) {
+      out += DIALYTIKA;
+    }
+    accentedDiphthongStart = false;
+  }
+  return out.normalize("NFC");
+}
+
 export function applyCase(text: string, textCase: CaptionStyle["textCase"]): string {
-  if (textCase === "upper") return text.toLocaleUpperCase();
+  if (textCase === "upper") return GREEK.test(text) ? greekUpper(text) : text.toLocaleUpperCase();
   if (textCase === "lower") return text.toLocaleLowerCase();
   return text;
 }
