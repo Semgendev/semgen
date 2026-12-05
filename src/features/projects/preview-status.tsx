@@ -26,14 +26,21 @@ export function PreviewStatusPanel({
   const router = useRouter();
   const [retrying, startTransition] = useTransition();
   const [requestFailed, setRequestFailed] = useState(false);
+  // After a retry the server still says "failed" until the worker picks the job up: keep polling
+  // and show the spinner until it is seen working (then a new "failed" is real).
+  const [waiting, setWaiting] = useState(false);
+  const sawProcessing = useRef(false);
   const started = useRef(false);
 
   function start() {
     setRequestFailed(false);
     startTransition(async () => {
       const result = await requestPreview(projectId);
-      if (result.ok) router.refresh();
-      else setRequestFailed(true);
+      if (result.ok) {
+        sawProcessing.current = false;
+        setWaiting(true);
+        router.refresh();
+      } else setRequestFailed(true);
     });
   }
 
@@ -46,12 +53,17 @@ export function PreviewStatusPanel({
   }, [status]);
 
   useEffect(() => {
-    if (status === "failed" || requestFailed) return;
+    if (status === "processing") sawProcessing.current = true;
+    else if (status === "failed" && sawProcessing.current) setWaiting(false);
+  }, [status]);
+
+  useEffect(() => {
+    if ((status === "failed" && !waiting) || requestFailed) return;
     const timer = setInterval(() => router.refresh(), REFRESH_MS);
     return () => clearInterval(timer);
-  }, [status, requestFailed, router]);
+  }, [status, waiting, requestFailed, router]);
 
-  const failed = status === "failed" || requestFailed;
+  const failed = (status === "failed" && !waiting) || requestFailed;
 
   return (
     <div
