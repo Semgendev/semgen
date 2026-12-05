@@ -156,8 +156,3 @@
   --info: #7dd3fc;
   color-scheme: dark;
 }
-
-/* Pure black, the same in every palette and mode: backgrounds that must stay black (login page). */
-:root {
-  --pitch: #000000;
-}

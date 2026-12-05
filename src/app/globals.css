@@ -16,7 +16,8 @@
 
   /* SemGen tokens */
   --color-bg: var(--bg);
-  --color-pitch: var(--pitch);
+  /* pure black, the same in every palette and mode (login page background) */
+  --color-pitch: black;
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-text: var(--text);
