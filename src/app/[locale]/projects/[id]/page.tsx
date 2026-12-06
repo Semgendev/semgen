@@ -18,11 +18,18 @@ import { PlayerProvider } from "@/features/projects/player";
 import { PreviewStatusPanel } from "@/features/projects/preview-status";
 import { ProjectTitle } from "@/features/projects/project-title";
 import { isPreviewStale } from "@/features/projects/preview-stale";
-import { getProject, getVideoUrls } from "@/features/projects/service";
+import {
+  getProject,
+  getVideoUrls,
+  parseProjects,
+  PROJECT_LIST_COLUMNS,
+} from "@/features/projects/service";
 import { getCustomColors } from "@/features/preferences/queries";
 import { getLatestTranscriptionJob, getTranscript } from "@/features/transcription/queries";
 import { TranscriptionSection } from "@/features/transcription/transcription-section";
 import { resolveBroll } from "@/features/broll/plan";
+import { ClipsPanel } from "@/features/clips/clips-panel";
+import { resolveClipping } from "@/features/clips/plan";
 import { signBrollUrls } from "@/features/broll/urls";
 import { resolveSceneLuma } from "@/features/captions/readable";
 import { faceTrackStateSchema } from "@/features/reframe/state";
@@ -60,6 +67,39 @@ async function ProjectContent({
       getLatestTranslationJob(supabase, id),
     ]);
   if (!project) notFound();
+  // a clipping request: its progress, then its clips (each an ordinary project)
+  const clipping = project.kind === "clips" ? resolveClipping(project.clipping) : null;
+  if (clipping) {
+    const [{ data: clipJob }, { data: clipRows }] = await Promise.all([
+      supabase
+        .from("jobs")
+        .select("status, progress, error_code")
+        .eq("project_id", project.id)
+        .eq("type", "clip")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      supabase.from("projects").select(PROJECT_LIST_COLUMNS).eq("clip_of", project.id),
+    ]);
+    const previews = await getVideoUrls(supabase, parseProjects(clipRows ?? []));
+    return (
+      <div className="flex flex-col gap-6 py-2">
+        <ClipsPanel
+          clipping={clipping}
+          job={
+            clipJob
+              ? {
+                  status: String(clipJob.status),
+                  progress: Number(clipJob.progress),
+                  error_code: clipJob.error_code ? String(clipJob.error_code) : null,
+                }
+              : null
+          }
+          previews={previews}
+        />
+      </div>
+    );
+  }
   const urls = await getVideoUrls(supabase, [project]);
   const videoUrl = urls[project.id];
   // the user's b-roll and links to its files (storage RLS: their own folder)

@@ -662,5 +662,45 @@
       "place": "L'IA n'a pas pu placer tes images. Réessaie.",
       "daily": "Tu as atteint la limite du jour pour le placement automatique."
     }
+  },
+  "clips": {
+    "formTitle": "Des clips à partir d'un lien",
+    "formSubtitle": "Colle le lien d'une longue vidéo : l'IA trouve les meilleurs moments, les découpe et prépare les sous-titres de chaque clip.",
+    "link": "Lien de la vidéo",
+    "linkHelp": "Google Drive ou Dropbox, partagé avec « Tous les utilisateurs disposant du lien ». Jusqu'à 2 heures.",
+    "count": "Nombre de clips",
+    "fewer": "Un clip de moins",
+    "more": "Un clip de plus",
+    "length": "Durée de chaque clip",
+    "seconds": "{value} s",
+    "costHelp": "Coût : 1 crédit par minute de la vidéo longue (la transcription), remboursé si ça échoue. Le découpage est offert.",
+    "sending": "Envoi…",
+    "submit": "{count, plural, =1 {Créer 1 clip} other {Créer # clips}}",
+    "defaultTitle": "{count, plural, =1 {1 clip} other {# clips}} depuis un lien",
+    "pageTitle": "{count, plural, =1 {1 clip} other {# clips}} depuis un lien",
+    "progress": "Avancement",
+    "steps": {
+      "downloading": "Téléchargement de la vidéo",
+      "transcribing": "Transcription de ce qui est dit",
+      "choosing": "L'IA choisit les meilleurs moments",
+      "cutting": "Découpage des clips"
+    },
+    "waitHelp": "Tu peux fermer cette page : les clips apparaîtront ici et dans tes projets.",
+    "again": "Faire d'autres clips",
+    "errors": {
+      "unsupported_link": "Ce lien n'est pas pris en charge. Colle un lien Google Drive ou Dropbox.",
+      "not_public": "La vidéo n'est pas accessible. Partage-la avec « Tous les utilisateurs disposant du lien », puis réessaie.",
+      "too_large": "Vidéo trop lourde (4 Go au maximum).",
+      "too_long": "Vidéo trop longue (2 heures au maximum).",
+      "no_audio": "Cette vidéo n'a pas de son : impossible de trouver les meilleurs moments.",
+      "no_speech": "Aucune parole détectée dans la vidéo.",
+      "not_a_video": "Le fichier du lien n'est pas une vidéo.",
+      "insufficient_credits": "Pas assez de crédits pour transcrire cette vidéo.",
+      "invalid": "Vérifie le lien, le nombre et la durée des clips.",
+      "unauthorized": "Connecte-toi pour créer des clips.",
+      "already_running": "Des clips sont déjà en cours de préparation. Attends qu'ils soient prêts.",
+      "daily_limit": "Tu as atteint la limite du jour (5 demandes de clips).",
+      "unknown": "Une erreur est survenue. Réessaie."
+    }
   }
 }

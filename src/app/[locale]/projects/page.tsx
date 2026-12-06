@@ -1,4 +1,4 @@
-import { Film } from "lucide-react";
+import { Film, Scissors } from "lucide-react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -49,7 +49,11 @@ async function ProjectsContent({ locale }: { locale: string }) {
             className="focus-visible:ring-ring relative block aspect-square focus-visible:ring-2 focus-visible:outline-none"
           >
             <div className="bg-surface-2 absolute inset-0">
-              {urls[project.id] ? (
+              {project.kind === "clips" ? (
+                <div className="flex size-full items-center justify-center">
+                  <Scissors className="text-brand size-10" aria-hidden />
+                </div>
+              ) : urls[project.id] ? (
                 <video
                   src={`${urls[project.id]}#t=0.1`}
                   preload="metadata"

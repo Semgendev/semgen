@@ -662,5 +662,45 @@
       "place": "L'IA non è riuscita a posizionare le tue immagini. Riprova.",
       "daily": "Hai raggiunto il limite giornaliero di posizionamento automatico."
     }
+  },
+  "clips": {
+    "formTitle": "Clip da un link",
+    "formSubtitle": "Incolla il link di un video lungo: l'IA trova i momenti migliori, li taglia e prepara i sottotitoli di ogni clip.",
+    "link": "Link del video",
+    "linkHelp": "Google Drive o Dropbox, condiviso con «Chiunque abbia il link». Fino a 2 ore.",
+    "count": "Numero di clip",
+    "fewer": "Una clip in meno",
+    "more": "Una clip in più",
+    "length": "Durata di ogni clip",
+    "seconds": "{value} s",
+    "costHelp": "Costo: 1 credito per minuto del video lungo (la trascrizione), rimborsato in caso di errore. Il taglio è gratuito.",
+    "sending": "Invio…",
+    "submit": "{count, plural, =1 {Crea 1 clip} other {Crea # clip}}",
+    "defaultTitle": "{count, plural, =1 {1 clip} other {# clip}} da un link",
+    "pageTitle": "{count, plural, =1 {1 clip} other {# clip}} da un link",
+    "progress": "Avanzamento",
+    "steps": {
+      "downloading": "Download del video",
+      "transcribing": "Trascrizione di ciò che viene detto",
+      "choosing": "L'IA sceglie i momenti migliori",
+      "cutting": "Taglio delle clip"
+    },
+    "waitHelp": "Puoi chiudere questa pagina: le clip compariranno qui e nei tuoi progetti.",
+    "again": "Crea altre clip",
+    "errors": {
+      "unsupported_link": "Questo link non è supportato. Incolla un link di Google Drive o Dropbox.",
+      "not_public": "Il video non è accessibile. Condividilo con «Chiunque abbia il link» e riprova.",
+      "too_large": "Video troppo pesante (massimo 4 GB).",
+      "too_long": "Video troppo lungo (massimo 2 ore).",
+      "no_audio": "Questo video non ha audio: impossibile trovare i momenti migliori.",
+      "no_speech": "Nessun parlato rilevato nel video.",
+      "not_a_video": "Il file del link non è un video.",
+      "insufficient_credits": "Crediti insufficienti per trascrivere questo video.",
+      "invalid": "Controlla il link, il numero e la durata delle clip.",
+      "unauthorized": "Accedi per creare clip.",
+      "already_running": "Delle clip sono già in preparazione. Attendi che siano pronte.",
+      "daily_limit": "Hai raggiunto il limite di oggi (5 richieste di clip).",
+      "unknown": "Qualcosa è andato storto. Riprova."
+    }
   }
 }

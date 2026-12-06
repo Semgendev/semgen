@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 import { Link, usePathname } from "@/i18n/routing";
 
@@ -13,12 +13,30 @@ export function useInEditor(): boolean {
   return EDITOR_PATH.test(usePathname());
 }
 
-export function OutsideEditor({ children }: { children: ReactNode }) {
+function OutsideEditorInner({ children }: { children: ReactNode }) {
   return useInEditor() ? null : children;
+}
+
+// The page's address is only known at request time: these parts stream in (Next.js prerendering
+// refuses usePathname outside a Suspense boundary).
+export function OutsideEditor({ children }: { children: ReactNode }) {
+  return (
+    <Suspense fallback={null}>
+      <OutsideEditorInner>{children}</OutsideEditorInner>
+    </Suspense>
+  );
 }
 
 // The cross in the top-left corner: straight back to the list of the user's projects.
 export function CloseEditor({ label }: { label: string }) {
+  return (
+    <Suspense fallback={null}>
+      <CloseEditorInner label={label} />
+    </Suspense>
+  );
+}
+
+function CloseEditorInner({ label }: { label: string }) {
   if (!useInEditor()) return null;
   return (
     <Link

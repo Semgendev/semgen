@@ -662,5 +662,45 @@
       "place": "Yapay zekâ görsellerini yerleştiremedi. Tekrar dene.",
       "daily": "Otomatik yerleştirme için günlük sınıra ulaştın."
     }
+  },
+  "clips": {
+    "formTitle": "Bir bağlantıdan klipler",
+    "formSubtitle": "Uzun bir videonun bağlantısını yapıştır: yapay zekâ en iyi anları bulur, keser ve her klibin altyazılarını hazırlar.",
+    "link": "Video bağlantısı",
+    "linkHelp": "Google Drive veya Dropbox, «Bağlantıya sahip olan herkes» ile paylaşılmış. En fazla 2 saat.",
+    "count": "Klip sayısı",
+    "fewer": "Bir klip az",
+    "more": "Bir klip fazla",
+    "length": "Her klibin süresi",
+    "seconds": "{value} sn",
+    "costHelp": "Ücret: uzun videonun dakikası başına 1 kredi (transkripsiyon), başarısız olursa iade edilir. Kesim ücretsizdir.",
+    "sending": "Gönderiliyor…",
+    "submit": "{count, plural, =1 {1 klip oluştur} other {# klip oluştur}}",
+    "defaultTitle": "Bir bağlantıdan {count, plural, =1 {1 klip} other {# klip}}",
+    "pageTitle": "Bir bağlantıdan {count, plural, =1 {1 klip} other {# klip}}",
+    "progress": "İlerleme",
+    "steps": {
+      "downloading": "Video indiriliyor",
+      "transcribing": "Söylenenler yazıya dökülüyor",
+      "choosing": "Yapay zekâ en iyi anları seçiyor",
+      "cutting": "Klipler kesiliyor"
+    },
+    "waitHelp": "Bu sayfayı kapatabilirsin: klipler burada ve projelerinde görünecek.",
+    "again": "Daha fazla klip yap",
+    "errors": {
+      "unsupported_link": "Bu bağlantı desteklenmiyor. Bir Google Drive veya Dropbox bağlantısı yapıştır.",
+      "not_public": "Videoya erişilemiyor. «Bağlantıya sahip olan herkes» ile paylaş ve tekrar dene.",
+      "too_large": "Video çok büyük (en fazla 4 GB).",
+      "too_long": "Video çok uzun (en fazla 2 saat).",
+      "no_audio": "Bu videoda ses yok: en iyi anlar bulunamıyor.",
+      "no_speech": "Videoda konuşma algılanmadı.",
+      "not_a_video": "Bağlantıdaki dosya bir video değil.",
+      "insufficient_credits": "Bu videoyu yazıya dökmek için yeterli kredin yok.",
+      "invalid": "Bağlantıyı, klip sayısını ve süresini kontrol et.",
+      "unauthorized": "Klip oluşturmak için giriş yap.",
+      "already_running": "Zaten klipler hazırlanıyor. Hazır olmalarını bekle.",
+      "daily_limit": "Bugünkü sınıra ulaştın (5 klip isteği).",
+      "unknown": "Bir şeyler ters gitti. Tekrar dene."
+    }
   }
 }

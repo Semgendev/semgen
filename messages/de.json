@@ -662,5 +662,45 @@
       "place": "Die KI konnte deine Medien nicht platzieren. Versuch es erneut.",
       "daily": "Du hast das Tageslimit für die automatische Platzierung erreicht."
     }
+  },
+  "clips": {
+    "formTitle": "Clips aus einem Link",
+    "formSubtitle": "Füge den Link eines langen Videos ein: Die KI findet die besten Momente, schneidet sie und bereitet die Untertitel jedes Clips vor.",
+    "link": "Video-Link",
+    "linkHelp": "Google Drive oder Dropbox, freigegeben für „Jeder mit dem Link“. Bis zu 2 Stunden.",
+    "count": "Anzahl der Clips",
+    "fewer": "Ein Clip weniger",
+    "more": "Ein Clip mehr",
+    "length": "Länge jedes Clips",
+    "seconds": "{value} s",
+    "costHelp": "Kosten: 1 Credit pro Minute des langen Videos (die Transkription), bei Fehlschlag erstattet. Das Schneiden ist kostenlos.",
+    "sending": "Wird gesendet…",
+    "submit": "{count, plural, =1 {1 Clip erstellen} other {# Clips erstellen}}",
+    "defaultTitle": "{count, plural, =1 {1 Clip} other {# Clips}} aus einem Link",
+    "pageTitle": "{count, plural, =1 {1 Clip} other {# Clips}} aus einem Link",
+    "progress": "Fortschritt",
+    "steps": {
+      "downloading": "Video wird heruntergeladen",
+      "transcribing": "Gesprochenes wird transkribiert",
+      "choosing": "Die KI wählt die besten Momente",
+      "cutting": "Clips werden geschnitten"
+    },
+    "waitHelp": "Du kannst diese Seite schließen: Die Clips erscheinen hier und in deinen Projekten.",
+    "again": "Weitere Clips erstellen",
+    "errors": {
+      "unsupported_link": "Dieser Link wird nicht unterstützt. Füge einen Google-Drive- oder Dropbox-Link ein.",
+      "not_public": "Das Video ist nicht erreichbar. Gib es für „Jeder mit dem Link“ frei und versuche es erneut.",
+      "too_large": "Video zu groß (höchstens 4 GB).",
+      "too_long": "Video zu lang (höchstens 2 Stunden).",
+      "no_audio": "Dieses Video hat keinen Ton: Die besten Momente können nicht gefunden werden.",
+      "no_speech": "Im Video wurde keine Sprache erkannt.",
+      "not_a_video": "Die Datei hinter dem Link ist kein Video.",
+      "insufficient_credits": "Nicht genug Credits, um dieses Video zu transkribieren.",
+      "invalid": "Prüfe den Link, die Anzahl und die Länge der Clips.",
+      "unauthorized": "Melde dich an, um Clips zu erstellen.",
+      "already_running": "Es werden bereits Clips vorbereitet. Warte, bis sie fertig sind.",
+      "daily_limit": "Du hast das heutige Limit erreicht (5 Clip-Anfragen).",
+      "unknown": "Etwas ist schiefgelaufen. Versuche es erneut."
+    }
   }
 }

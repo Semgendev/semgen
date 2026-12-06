@@ -43,14 +43,20 @@ export const projectSummarySchema = z.object({
   scene_luma: z.unknown().optional(),
   // validated by features/broll/plan.ts when used
   broll: z.unknown().optional(),
+  // "clips" = a clipping request (features/clips), no video of its own
+  kind: z.enum(["video", "clips"]).catch("video").optional(),
+  // validated by features/clips/plan.ts when used
+  clipping: z.unknown().optional(),
+  // the clipping request this project was cut from
+  clip_of: z.uuid().nullable().optional(),
 });
 
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;
 
-const COLUMNS =
-  "id, title, status, source_video_key, preview_status, preview_video_key, source_size_bytes, duration_s, width, height, detected_language, created_at, updated_at, caption_style";
+export const PROJECT_LIST_COLUMNS =
+  "id, title, status, source_video_key, preview_status, preview_video_key, source_size_bytes, duration_s, width, height, detected_language, created_at, updated_at, caption_style, kind, clipping, clip_of";
 // one project page also reads its auto-edit and its auto-reframe path (never for the whole list)
-const PROJECT_COLUMNS = `${COLUMNS}, edit_plan, face_track, face_track_status, scene_luma, broll`;
+const PROJECT_COLUMNS = `${PROJECT_LIST_COLUMNS}, edit_plan, face_track, face_track_status, scene_luma, broll`;
 
 const SIGNED_URL_SECONDS = 60 * 60;
 
@@ -61,7 +67,7 @@ export function parseProjects(rows: unknown): ProjectSummary[] {
 export async function listProjects(supabase: SupabaseClient, limit = 100) {
   const { data, error } = await supabase
     .from("projects")
-    .select(COLUMNS)
+    .select(PROJECT_LIST_COLUMNS)
     .order("created_at", { ascending: false })
     .limit(limit);
   if (error) throw error;

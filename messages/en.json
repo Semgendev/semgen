@@ -662,5 +662,45 @@
       "place": "The AI could not place your media. Try again.",
       "daily": "You have reached today's limit for automatic placement."
     }
+  },
+  "clips": {
+    "formTitle": "Clips from a link",
+    "formSubtitle": "Paste the link of a long video: the AI finds the best moments, cuts them and prepares the captions of each clip.",
+    "link": "Video link",
+    "linkHelp": "Google Drive or Dropbox, shared with \"Anyone with the link\". Up to 2 hours.",
+    "count": "Number of clips",
+    "fewer": "One clip less",
+    "more": "One more clip",
+    "length": "Length of each clip",
+    "seconds": "{value}s",
+    "costHelp": "Cost: 1 credit per minute of the long video (the transcription), refunded if it fails. Cutting is free.",
+    "sending": "Sending…",
+    "submit": "{count, plural, =1 {Create 1 clip} other {Create # clips}}",
+    "defaultTitle": "{count, plural, =1 {1 clip} other {# clips}} from a link",
+    "pageTitle": "{count, plural, =1 {1 clip} other {# clips}} from a link",
+    "progress": "Progress",
+    "steps": {
+      "downloading": "Downloading the video",
+      "transcribing": "Transcribing what is said",
+      "choosing": "The AI picks the best moments",
+      "cutting": "Cutting the clips"
+    },
+    "waitHelp": "You can close this page: the clips will show up here and in your projects.",
+    "again": "Make more clips",
+    "errors": {
+      "unsupported_link": "This link is not supported. Paste a Google Drive or Dropbox link.",
+      "not_public": "The video can't be reached. Share it with \"Anyone with the link\", then try again.",
+      "too_large": "Video too large (4 GB at most).",
+      "too_long": "Video too long (2 hours at most).",
+      "no_audio": "This video has no sound: the best moments can't be found.",
+      "no_speech": "No speech was found in the video.",
+      "not_a_video": "The file behind the link is not a video.",
+      "insufficient_credits": "Not enough credits to transcribe this video.",
+      "invalid": "Check the link, the number and the length of the clips.",
+      "unauthorized": "Sign in to create clips.",
+      "already_running": "Clips are already being prepared. Wait until they are ready.",
+      "daily_limit": "You reached today's limit (5 clip requests).",
+      "unknown": "Something went wrong. Try again."
+    }
   }
 }

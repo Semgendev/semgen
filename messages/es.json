@@ -662,5 +662,45 @@
       "place": "La IA no pudo colocar tus imágenes. Inténtalo de nuevo.",
       "daily": "Has alcanzado el límite diario de colocación automática."
     }
+  },
+  "clips": {
+    "formTitle": "Clips a partir de un enlace",
+    "formSubtitle": "Pega el enlace de un vídeo largo: la IA encuentra los mejores momentos, los corta y prepara los subtítulos de cada clip.",
+    "link": "Enlace del vídeo",
+    "linkHelp": "Google Drive o Dropbox, compartido con «Cualquier persona con el enlace». Hasta 2 horas.",
+    "count": "Número de clips",
+    "fewer": "Un clip menos",
+    "more": "Un clip más",
+    "length": "Duración de cada clip",
+    "seconds": "{value} s",
+    "costHelp": "Coste: 1 crédito por minuto del vídeo largo (la transcripción), reembolsado si falla. El corte es gratis.",
+    "sending": "Enviando…",
+    "submit": "{count, plural, =1 {Crear 1 clip} other {Crear # clips}}",
+    "defaultTitle": "{count, plural, =1 {1 clip} other {# clips}} desde un enlace",
+    "pageTitle": "{count, plural, =1 {1 clip} other {# clips}} desde un enlace",
+    "progress": "Progreso",
+    "steps": {
+      "downloading": "Descargando el vídeo",
+      "transcribing": "Transcribiendo lo que se dice",
+      "choosing": "La IA elige los mejores momentos",
+      "cutting": "Cortando los clips"
+    },
+    "waitHelp": "Puedes cerrar esta página: los clips aparecerán aquí y en tus proyectos.",
+    "again": "Hacer más clips",
+    "errors": {
+      "unsupported_link": "Este enlace no es compatible. Pega un enlace de Google Drive o Dropbox.",
+      "not_public": "No se puede acceder al vídeo. Compártelo con «Cualquier persona con el enlace» y vuelve a intentarlo.",
+      "too_large": "Vídeo demasiado pesado (4 GB como máximo).",
+      "too_long": "Vídeo demasiado largo (2 horas como máximo).",
+      "no_audio": "Este vídeo no tiene sonido: no se pueden encontrar los mejores momentos.",
+      "no_speech": "No se detectó voz en el vídeo.",
+      "not_a_video": "El archivo del enlace no es un vídeo.",
+      "insufficient_credits": "No tienes créditos suficientes para transcribir este vídeo.",
+      "invalid": "Revisa el enlace, el número y la duración de los clips.",
+      "unauthorized": "Inicia sesión para crear clips.",
+      "already_running": "Ya se están preparando clips. Espera a que estén listos.",
+      "daily_limit": "Has alcanzado el límite de hoy (5 solicitudes de clips).",
+      "unknown": "Algo salió mal. Inténtalo de nuevo."
+    }
   }
 }

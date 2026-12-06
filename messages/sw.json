@@ -662,5 +662,45 @@
       "place": "AI haikuweza kuweka picha zako. Jaribu tena.",
       "daily": "Umefikia kikomo cha leo cha kuweka kiotomatiki."
     }
+  },
+  "clips": {
+    "formTitle": "Klipu kutoka kwa kiungo",
+    "formSubtitle": "Bandika kiungo cha video ndefu: AI inapata nyakati bora, inazikata na kuandaa manukuu ya kila klipu.",
+    "link": "Kiungo cha video",
+    "linkHelp": "Google Drive au Dropbox, imeshirikiwa na «Mtu yeyote mwenye kiungo». Hadi saa 2.",
+    "count": "Idadi ya klipu",
+    "fewer": "Klipu moja pungufu",
+    "more": "Klipu moja zaidi",
+    "length": "Urefu wa kila klipu",
+    "seconds": "Sek {value}",
+    "costHelp": "Gharama: krediti 1 kwa kila dakika ya video ndefu (unukuzi), hurejeshwa ikishindikana. Ukataji ni bure.",
+    "sending": "Inatuma…",
+    "submit": "{count, plural, =1 {Tengeneza klipu 1} other {Tengeneza klipu #}}",
+    "defaultTitle": "{count, plural, =1 {Klipu 1} other {Klipu #}} kutoka kwa kiungo",
+    "pageTitle": "{count, plural, =1 {Klipu 1} other {Klipu #}} kutoka kwa kiungo",
+    "progress": "Maendeleo",
+    "steps": {
+      "downloading": "Inapakua video",
+      "transcribing": "Inanukuu kinachosemwa",
+      "choosing": "AI inachagua nyakati bora",
+      "cutting": "Inakata klipu"
+    },
+    "waitHelp": "Unaweza kufunga ukurasa huu: klipu zitaonekana hapa na kwenye miradi yako.",
+    "again": "Tengeneza klipu zaidi",
+    "errors": {
+      "unsupported_link": "Kiungo hiki hakitumiki. Bandika kiungo cha Google Drive au Dropbox.",
+      "not_public": "Video haifikiki. Ishiriki na «Mtu yeyote mwenye kiungo», kisha ujaribu tena.",
+      "too_large": "Video ni nzito mno (GB 4 zaidi).",
+      "too_long": "Video ni ndefu mno (saa 2 zaidi).",
+      "no_audio": "Video hii haina sauti: nyakati bora haziwezi kupatikana.",
+      "no_speech": "Hakuna maneno yaliyogunduliwa kwenye video.",
+      "not_a_video": "Faili la kiungo si video.",
+      "insufficient_credits": "Krediti hazitoshi kunukuu video hii.",
+      "invalid": "Kagua kiungo, idadi na urefu wa klipu.",
+      "unauthorized": "Ingia ili kutengeneza klipu.",
+      "already_running": "Klipu tayari zinaandaliwa. Subiri ziwe tayari.",
+      "daily_limit": "Umefikia kikomo cha leo (maombi 5 ya klipu).",
+      "unknown": "Hitilafu imetokea. Jaribu tena."
+    }
   }
 }
