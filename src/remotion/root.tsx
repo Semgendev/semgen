@@ -14,6 +14,8 @@ import {
 import { Watermark } from "../features/captions/remotion/watermark";
 import { EditedVideo } from "../features/edit/remotion/edited-video";
 import { previewSoundUrl } from "../features/edit/sounds";
+import { brollPlacementSchema } from "../features/broll/plan";
+import { BrollLayer } from "../features/broll/remotion/broll-layer";
 import { resolveSceneLuma } from "../features/captions/readable";
 import { resolveFaceTrack } from "../features/reframe/track";
 
@@ -30,6 +32,10 @@ function ExportVideo(props: ExportProps) {
     [fills, props.fit, props.faceTrack],
   );
   const scene = useMemo(() => resolveSceneLuma(props.sceneLuma), [props.sceneLuma]);
+  const placements = useMemo(() => {
+    const parsed = brollPlacementSchema.array().safeParse(props.broll?.placements);
+    return parsed.success ? parsed.data : [];
+  }, [props.broll?.placements]);
   return (
     <AbsoluteFill>
       <EditedVideo
@@ -39,6 +45,13 @@ function ExportVideo(props: ExportProps) {
         soundUrl={previewSoundUrl}
         reframe={track && props.source ? { track, source: props.source } : null}
       />
+      {props.broll && placements.length > 0 ? (
+        <BrollLayer
+          placements={placements}
+          sources={props.broll.sources}
+          segments={edit?.segments}
+        />
+      ) : null}
       {props.captions === "none" ? null : (
         <CaptionLayer
           pages={pages}

@@ -622,5 +622,35 @@
       "style": "Quella dello stile",
       "varied": "Varia"
     }
+  },
+  "broll": {
+    "title": "Le tue foto e clip (b-roll)",
+    "help": "Aggiungi foto e brevi clip: l'IA ascolta ciò che dici e posiziona ognuna al momento giusto, con un'animazione professionale.",
+    "add": "Aggiungi foto o clip",
+    "sending": "Caricamento {done}/{total}…",
+    "place": "Posiziona con l'IA",
+    "placing": "L'IA sta posizionando le tue immagini…",
+    "mediaList": "Le tue foto e clip",
+    "placements": "Dove appaiono",
+    "remove": "Rimuovi {name}",
+    "placeHere": "Inserisci {name} in questo momento",
+    "watch": "Guarda a {time}",
+    "removePlacement": "Rimuovi l'immagine a {time}",
+    "layout": "Layout",
+    "limit": "Al massimo {max} foto o clip per progetto.",
+    "layouts": {
+      "full": "Schermo intero",
+      "card": "Cartolina",
+      "split": "Metà superiore"
+    },
+    "errors": {
+      "unsupported_type": "Formato non supportato (JPG, PNG, WebP, MP4, MOV, WebM).",
+      "too_large": "File troppo grande (max 50 MB).",
+      "too_long": "Clip troppo lunga (max 60 secondi).",
+      "unreadable": "Impossibile leggere questo file. Riprova.",
+      "save": "Salvataggio non riuscito. Riprova.",
+      "place": "L'IA non è riuscita a posizionare le tue immagini. Riprova.",
+      "daily": "Hai raggiunto il limite giornaliero di posizionamento automatico."
+    }
   }
 }

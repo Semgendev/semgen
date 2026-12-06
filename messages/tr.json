@@ -622,5 +622,35 @@
       "style": "Stilin kendi animasyonu",
       "varied": "Karışık"
     }
+  },
+  "broll": {
+    "title": "Fotoğrafların ve kliplerin (b-roll)",
+    "help": "Fotoğraflarını ve kısa kliplerini ekle: yapay zekâ söylediklerini dinler ve her birini doğru anda, profesyonel bir animasyonla yerleştirir.",
+    "add": "Fotoğraf veya klip ekle",
+    "sending": "Yükleniyor {done}/{total}…",
+    "place": "Yapay zekâ ile yerleştir",
+    "placing": "Yapay zekâ görsellerini yerleştiriyor…",
+    "mediaList": "Fotoğrafların ve kliplerin",
+    "placements": "Nerede görünüyorlar",
+    "remove": "{name} kaldır",
+    "placeHere": "{name} şu ana yerleştir",
+    "watch": "{time} anında izle",
+    "removePlacement": "{time} anındaki görseli kaldır",
+    "layout": "Yerleşim",
+    "limit": "Proje başına en fazla {max} fotoğraf veya klip.",
+    "layouts": {
+      "full": "Tam ekran",
+      "card": "Fotoğraf kartı",
+      "split": "Üst yarı"
+    },
+    "errors": {
+      "unsupported_type": "Desteklenmeyen biçim (JPG, PNG, WebP, MP4, MOV, WebM).",
+      "too_large": "Dosya çok büyük (en fazla 50 MB).",
+      "too_long": "Klip çok uzun (en fazla 60 saniye).",
+      "unreadable": "Bu dosya okunamadı. Tekrar dene.",
+      "save": "Kaydedilemedi. Tekrar dene.",
+      "place": "Yapay zekâ görsellerini yerleştiremedi. Tekrar dene.",
+      "daily": "Otomatik yerleştirme için günlük sınıra ulaştın."
+    }
   }
 }

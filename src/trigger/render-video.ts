@@ -1,3 +1,5 @@
+import { resolveBroll } from "@/features/broll/plan";
+import { signBrollUrls } from "@/features/broll/urls";
 import {
   getRenderProgress,
   presignUrl,
@@ -42,6 +44,7 @@ const projectSchema = z.object({
   edit_plan: z.unknown(),
   face_track: z.unknown(),
   scene_luma: z.unknown().optional(),
+  broll: z.unknown().optional(),
 });
 
 const lambdaConfigSchema = z.object({
@@ -123,7 +126,7 @@ export const renderVideo = task({
       const { data: rawProject, error: projectError } = await supabase
         .from("projects")
         .select(
-          "title, source_video_key, working_video_key, width, height, duration_s, caption_style, edit_plan, face_track, scene_luma",
+          "title, source_video_key, working_video_key, width, height, duration_s, caption_style, edit_plan, face_track, scene_luma, broll",
         )
         .eq("id", job.project_id)
         .single();
@@ -189,6 +192,20 @@ export const renderVideo = task({
       }
 
       const size = exportSize(job.options, source);
+      // the b-roll placed on the video: a link to each file used, valid for the whole render
+      const broll = resolveBroll(project.broll);
+      const used = broll.media.filter((one) =>
+        broll.placements.some((placement) => placement.media === one.id),
+      );
+      const brollUrls = await signBrollUrls(supabase, job.user_id, job.project_id, used, 4 * 3600);
+      const brollSources = Object.fromEntries(
+        used.flatMap((one) => {
+          const url = brollUrls[one.id];
+          return url
+            ? [[one.id, { src: url.src, kind: one.kind, width: one.width, height: one.height }]]
+            : [];
+        }),
+      );
       const { renderId, bucketName } = await renderMediaOnLambda({
         region: config.region,
         functionName: config.functionName,
@@ -212,6 +229,10 @@ export const renderVideo = task({
           // the camera path of the auto-reframe (none yet: the frame stays centred)
           faceTrack: job.options.fit === "follow" ? project.face_track : undefined,
           sceneLuma: project.scene_luma ?? undefined,
+          broll:
+            Object.keys(brollSources).length > 0
+              ? { placements: broll.placements, sources: brollSources }
+              : undefined,
         },
         codec: "h264",
         // only the owner gets the file, through a short-lived link

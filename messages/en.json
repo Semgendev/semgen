@@ -622,5 +622,35 @@
       "style": "The style's own",
       "varied": "Mixed"
     }
+  },
+  "broll": {
+    "title": "Your photos and clips (b-roll)",
+    "help": "Add your photos and short clips: the AI listens to what you say and places each one at the right moment, with a pro animation.",
+    "add": "Add photos or clips",
+    "sending": "Uploading {done}/{total}…",
+    "place": "Place with AI",
+    "placing": "The AI is placing your media…",
+    "mediaList": "Your photos and clips",
+    "placements": "Where they appear",
+    "remove": "Remove {name}",
+    "placeHere": "Place {name} at the current moment",
+    "watch": "Watch at {time}",
+    "removePlacement": "Remove the picture at {time}",
+    "layout": "Layout",
+    "limit": "{max} photos or clips at most per project.",
+    "layouts": {
+      "full": "Full screen",
+      "card": "Photo card",
+      "split": "Top half"
+    },
+    "errors": {
+      "unsupported_type": "Unsupported format (JPG, PNG, WebP, MP4, MOV, WebM).",
+      "too_large": "File too large (50 MB max).",
+      "too_long": "Clip too long (60 seconds max).",
+      "unreadable": "This file could not be read. Try again.",
+      "save": "Saving failed. Try again.",
+      "place": "The AI could not place your media. Try again.",
+      "daily": "You have reached today's limit for automatic placement."
+    }
   }
 }

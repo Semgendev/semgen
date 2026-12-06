@@ -1,5 +1,6 @@
 "use client";
 
+import type { BrollProps } from "../broll/remotion/broll-layer";
 import type { SceneLuma } from "./readable";
 import { Player, type PlayerRef } from "@remotion/player";
 import { useTranslations } from "next-intl";
@@ -105,6 +106,7 @@ export function CaptionPlayer({
   editor,
   editPlan = EMPTY_EDIT_PLAN,
   scene,
+  broll = null,
 }: {
   src: string;
   style: CaptionStyle;
@@ -116,6 +118,8 @@ export function CaptionPlayer({
   editor?: CaptionEditor;
   // how bright the video is behind the captions (readable colours)
   scene?: SceneLuma | null;
+  // the user's photos and clips placed over the video
+  broll?: BrollProps | null;
 }) {
   const meta = useVideoMeta(src);
   // the export panel is open on another shape: the video takes it, live (cropped or blurred); on the
@@ -243,8 +247,9 @@ export function CaptionPlayer({
       edit,
       reframe,
       scene,
+      broll,
     }),
-    [src, shownPages, shownStyle, moves, pausingEditor, fit, edit, reframe, scene],
+    [src, shownPages, shownStyle, moves, pausingEditor, fit, edit, reframe, scene, broll],
   );
 
   // The player draws its own buttons with English labels: they are written again in the language of

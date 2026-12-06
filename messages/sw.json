@@ -622,5 +622,35 @@
       "style": "Ya mtindo",
       "varied": "Mchanganyiko"
     }
+  },
+  "broll": {
+    "title": "Picha na video zako (b-roll)",
+    "help": "Ongeza picha na video fupi: AI inasikiliza unachosema na kuweka kila moja wakati sahihi, kwa uhuishaji wa kitaalamu.",
+    "add": "Ongeza picha au video",
+    "sending": "Inapakia {done}/{total}…",
+    "place": "Weka kwa AI",
+    "placing": "AI inaweka picha zako…",
+    "mediaList": "Picha na video zako",
+    "placements": "Zinapoonekana",
+    "remove": "Ondoa {name}",
+    "placeHere": "Weka {name} wakati huu",
+    "watch": "Tazama {time}",
+    "removePlacement": "Ondoa picha ya {time}",
+    "layout": "Mpangilio",
+    "limit": "Picha au video {max} zaidi kwa kila mradi.",
+    "layouts": {
+      "full": "Skrini nzima",
+      "card": "Kadi ya picha",
+      "split": "Nusu ya juu"
+    },
+    "errors": {
+      "unsupported_type": "Muundo hautumiki (JPG, PNG, WebP, MP4, MOV, WebM).",
+      "too_large": "Faili ni kubwa mno (MB 50 zaidi).",
+      "too_long": "Video ni ndefu mno (sekunde 60 zaidi).",
+      "unreadable": "Faili hii haikuweza kusomwa. Jaribu tena.",
+      "save": "Kuhifadhi kumeshindikana. Jaribu tena.",
+      "place": "AI haikuweza kuweka picha zako. Jaribu tena.",
+      "daily": "Umefikia kikomo cha leo cha kuweka kiotomatiki."
+    }
   }
 }

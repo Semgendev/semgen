@@ -622,5 +622,35 @@
       "style": "Die des Stils",
       "varied": "Gemischt"
     }
+  },
+  "broll": {
+    "title": "Deine Fotos und Clips (B-Roll)",
+    "help": "Füge Fotos und kurze Clips hinzu: Die KI hört zu, was du sagst, und setzt jedes an die richtige Stelle, mit einer Profi-Animation.",
+    "add": "Fotos oder Clips hinzufügen",
+    "sending": "Hochladen {done}/{total}…",
+    "place": "Mit KI platzieren",
+    "placing": "Die KI platziert deine Medien…",
+    "mediaList": "Deine Fotos und Clips",
+    "placements": "Wo sie erscheinen",
+    "remove": "{name} entfernen",
+    "placeHere": "{name} an dieser Stelle einfügen",
+    "watch": "Bei {time} ansehen",
+    "removePlacement": "Bild bei {time} entfernen",
+    "layout": "Layout",
+    "limit": "Höchstens {max} Fotos oder Clips pro Projekt.",
+    "layouts": {
+      "full": "Vollbild",
+      "card": "Fotokarte",
+      "split": "Obere Hälfte"
+    },
+    "errors": {
+      "unsupported_type": "Format nicht unterstützt (JPG, PNG, WebP, MP4, MOV, WebM).",
+      "too_large": "Datei zu groß (max. 50 MB).",
+      "too_long": "Clip zu lang (max. 60 Sekunden).",
+      "unreadable": "Diese Datei konnte nicht gelesen werden. Versuch es erneut.",
+      "save": "Speichern fehlgeschlagen. Versuch es erneut.",
+      "place": "Die KI konnte deine Medien nicht platzieren. Versuch es erneut.",
+      "daily": "Du hast das Tageslimit für die automatische Platzierung erreicht."
+    }
   }
 }

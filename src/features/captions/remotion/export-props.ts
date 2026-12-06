@@ -49,6 +49,21 @@ export const exportPropsSchema = z.object({
   faceTrack: z.unknown().optional(),
   // projects.scene_luma as stored (checked by resolveSceneLuma): readable caption colours
   sceneLuma: z.unknown().optional(),
+  // the b-roll: placements as stored (sanitized again in the render), and a signed link per media
+  broll: z
+    .object({
+      placements: z.unknown(),
+      sources: z.record(
+        z.string(),
+        z.object({
+          src: z.url(),
+          kind: z.enum(["image", "video"]),
+          width: z.number().int().min(16).max(16_384),
+          height: z.number().int().min(16).max(16_384),
+        }),
+      ),
+    })
+    .optional(),
 });
 export type ExportProps = z.input<typeof exportPropsSchema>;
 

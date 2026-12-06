@@ -30,7 +30,6 @@ import {
   type TweakPosition,
 } from "./tweaks";
 
-
 // A choice button: big enough for a finger, clear when chosen.
 function Choice({
   chosen,

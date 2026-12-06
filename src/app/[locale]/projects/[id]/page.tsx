@@ -22,6 +22,8 @@ import { getProject, getVideoUrls } from "@/features/projects/service";
 import { getCustomColors } from "@/features/preferences/queries";
 import { getLatestTranscriptionJob, getTranscript } from "@/features/transcription/queries";
 import { TranscriptionSection } from "@/features/transcription/transcription-section";
+import { resolveBroll } from "@/features/broll/plan";
+import { signBrollUrls } from "@/features/broll/urls";
 import { resolveSceneLuma } from "@/features/captions/readable";
 import { faceTrackStateSchema } from "@/features/reframe/state";
 import { getLatestTranslationJob, getTranslationTracks } from "@/features/translation/queries";
@@ -60,6 +62,9 @@ async function ProjectContent({
   if (!project) notFound();
   const urls = await getVideoUrls(supabase, [project]);
   const videoUrl = urls[project.id];
+  // the user's b-roll and links to its files (storage RLS: their own folder)
+  const broll = resolveBroll(project.broll);
+  const brollUrls = await signBrollUrls(supabase, String(data.claims.sub), project.id, broll.media);
 
   const title = <ProjectTitle projectId={project.id} title={project.title} />;
   // ?lang=xx shows (and exports) a translated track instead of the original one.
@@ -148,6 +153,8 @@ async function ProjectContent({
               }
               sourceWords={transcript?.words ?? []}
               scene={resolveSceneLuma(project.scene_luma)}
+              initialBroll={broll}
+              initialBrollUrls={brollUrls}
             />
           ) : (
             <div className="flex flex-col gap-6">

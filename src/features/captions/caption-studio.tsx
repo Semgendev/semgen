@@ -1,5 +1,11 @@
 "use client";
 
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+
+import { BrollPanel } from "../broll/broll-panel";
+import { EMPTY_BROLL, resolveBroll, type Broll } from "../broll/plan";
+import type { BrollProps, BrollSource } from "../broll/remotion/broll-layer";
+import type { BrollUrls } from "../broll/urls";
 import type { SceneLuma } from "./readable";
 import { useTranslations } from "next-intl";
 import { createPortal } from "react-dom";
@@ -95,6 +101,9 @@ type StudioLook = {
   editPlan: EditPlan;
 };
 
+const NO_BROLL_URLS: BrollUrls = {};
+const BROLL_POLL_MS = 2500;
+
 export function CaptionStudio({
   projectId,
   src,
@@ -109,6 +118,8 @@ export function CaptionStudio({
   durationMs,
   sourceWords,
   scene = null,
+  initialBroll = EMPTY_BROLL,
+  initialBrollUrls = NO_BROLL_URLS,
 }: {
   projectId: string;
   src: string;
@@ -126,6 +137,9 @@ export function CaptionStudio({
   sourceWords: Pick<TranscriptWord, "text" | "start" | "end">[];
   // how bright the video is behind the captions (readable colours, readable.ts)
   scene?: SceneLuma | null;
+  // the user's photos and clips placed over the video, and links to their files
+  initialBroll?: Broll;
+  initialBrollUrls?: BrollUrls;
 }) {
   const t = useTranslations("captions");
   const words = useCaptionWords();
@@ -200,6 +214,38 @@ export function CaptionStudio({
 
   // The auto-edit: applied at once on the video, saved a moment after the last change.
   const [editPlan, setEditPlanState] = useState<EditPlan>(initialEditPlan);
+  const [broll, setBroll] = useState<Broll>(initialBroll);
+  const [brollUrls, setBrollUrls] = useState<BrollUrls>(initialBrollUrls);
+  const changeBroll = useCallback((next: Broll, urls?: BrollUrls) => {
+    setBroll(next);
+    if (urls) setBrollUrls(urls);
+  }, []);
+  // Claude is placing the b-roll: read the project (RLS: its owner) until it is done
+  const brollPlacing = broll.status === "placing";
+  useEffect(() => {
+    if (!brollPlacing) return;
+    const supabase = createSupabaseBrowserClient();
+    const timer = setInterval(async () => {
+      const { data } = await supabase.from("projects").select("broll").eq("id", projectId).single();
+      const latest = resolveBroll(data?.broll);
+      if (latest.status !== "placing") setBroll(latest);
+    }, BROLL_POLL_MS);
+    return () => clearInterval(timer);
+  }, [brollPlacing, projectId]);
+  const brollShown = useMemo<BrollProps | null>(() => {
+    const sources: Record<string, BrollSource> = {};
+    for (const item of broll.media) {
+      const url = brollUrls[item.id];
+      if (url)
+        sources[item.id] = {
+          src: url.src,
+          kind: item.kind,
+          width: item.width,
+          height: item.height,
+        };
+    }
+    return broll.placements.length > 0 ? { placements: broll.placements, sources } : null;
+  }, [broll, brollUrls]);
   const [editSave, setEditSave] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const editTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const editPending = useRef<EditPlan | null>(null);
@@ -759,9 +805,9 @@ export function CaptionStudio({
         look={wordLookOf(styleMoves, colorWord)}
         hasBand={Boolean(
           current.rows?.band.box ??
-            current.emphasis.box ??
-            current.base.box ??
-            current.closing?.box,
+          current.emphasis.box ??
+          current.base.box ??
+          current.closing?.box,
         )}
         scope={wordScope}
         onScope={setWordScope}
@@ -851,6 +897,14 @@ export function CaptionStudio({
                 durationMs={durationMs}
                 saveState={editSave}
               />
+              <div className="border-border mt-6 border-t pt-5">
+                <BrollPanel
+                  projectId={projectId}
+                  broll={broll}
+                  urls={brollUrls}
+                  onChange={changeBroll}
+                />
+              </div>
             </div>
           ) : null}
           {(tab === "transcription" && transcriptionSlot) || tab === "edit" || panelOpen ? null : (
@@ -913,6 +967,7 @@ export function CaptionStudio({
           editor={editor}
           editPlan={editPlan}
           scene={scene}
+          broll={brollShown}
         />
         {/* keeps its room while a text is moved: the video does not jump */}
         {words.length > 0 ? (

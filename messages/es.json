@@ -622,5 +622,35 @@
       "style": "La del estilo",
       "varied": "Variada"
     }
+  },
+  "broll": {
+    "title": "Tus fotos y vídeos (b-roll)",
+    "help": "Añade tus fotos y vídeos cortos: la IA escucha lo que dices y coloca cada uno en el momento justo, con una animación profesional.",
+    "add": "Añadir fotos o vídeos",
+    "sending": "Subiendo {done}/{total}…",
+    "place": "Colocar con IA",
+    "placing": "La IA está colocando tus imágenes…",
+    "mediaList": "Tus fotos y vídeos",
+    "placements": "Dónde aparecen",
+    "remove": "Quitar {name}",
+    "placeHere": "Colocar {name} en este momento",
+    "watch": "Ver en {time}",
+    "removePlacement": "Quitar la imagen de {time}",
+    "layout": "Diseño",
+    "limit": "{max} fotos o vídeos como máximo por proyecto.",
+    "layouts": {
+      "full": "Pantalla completa",
+      "card": "Tarjeta foto",
+      "split": "Mitad superior"
+    },
+    "errors": {
+      "unsupported_type": "Formato no compatible (JPG, PNG, WebP, MP4, MOV, WebM).",
+      "too_large": "Archivo demasiado grande (50 MB máx.).",
+      "too_long": "Vídeo demasiado largo (60 segundos máx.).",
+      "unreadable": "No se pudo leer este archivo. Inténtalo de nuevo.",
+      "save": "No se pudo guardar. Inténtalo de nuevo.",
+      "place": "La IA no pudo colocar tus imágenes. Inténtalo de nuevo.",
+      "daily": "Has alcanzado el límite diario de colocación automática."
+    }
   }
 }

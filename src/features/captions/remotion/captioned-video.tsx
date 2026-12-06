@@ -17,6 +17,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
+import { BrollLayer, type BrollProps } from "../../broll/remotion/broll-layer";
 import { applyWordLook } from "../word-look";
 import { readableStyle, sceneLumaAt, type SceneLuma } from "../readable";
 import type { EditedTimeline } from "../../edit/edited";
@@ -112,6 +113,8 @@ export type CaptionedVideoProps = {
   // how bright the video is behind the captions: colours that would not stand out are adjusted
   // (readable.ts); null = not measured (an average dark video is assumed)
   scene?: SceneLuma | null;
+  // the user's photos and clips placed over the video (under the captions)
+  broll?: BrollProps | null;
 };
 
 // Look of a text the user can touch. The cursor stays an arrow until the text is selected: only
@@ -1932,6 +1935,7 @@ export function CaptionedVideo({
   soundUrl = previewSoundUrl,
   reframe,
   scene,
+  broll,
 }: CaptionedVideoProps) {
   // Same layers and values as the export (src/remotion/root.tsx), so that the preview is what will
   // be downloaded.
@@ -1948,6 +1952,9 @@ export function CaptionedVideo({
           soundUrl={soundUrl}
           reframe={reframe}
         />
+      ) : null}
+      {broll && broll.placements.length > 0 ? (
+        <BrollLayer {...broll} segments={edit?.segments} />
       ) : null}
       <CaptionLayer
         pages={pages}

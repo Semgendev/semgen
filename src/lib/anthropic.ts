@@ -28,6 +28,8 @@ export type CompletionRequest = {
   user: string;
   maxTokens: number;
   model?: string;
+  // pictures Claude looks at before the text (public or signed URLs)
+  imageUrls?: readonly string[];
 };
 
 export async function complete(
@@ -47,7 +49,20 @@ export async function complete(
       model: request.model ?? TRANSLATION_MODEL,
       max_tokens: request.maxTokens,
       system: request.system,
-      messages: [{ role: "user", content: request.user }],
+      messages: [
+        {
+          role: "user",
+          content: request.imageUrls?.length
+            ? [
+                ...request.imageUrls.map((url) => ({
+                  type: "image",
+                  source: { type: "url", url },
+                })),
+                { type: "text", text: request.user },
+              ]
+            : request.user,
+        },
+      ],
     }),
     signal: AbortSignal.timeout(120_000),
   });

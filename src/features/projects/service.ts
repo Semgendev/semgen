@@ -41,6 +41,8 @@ export const projectSummarySchema = z.object({
   face_track_status: z.enum(["processing", "ready", "none", "failed"]).nullable().optional(),
   // validated by features/captions/readable.ts when used
   scene_luma: z.unknown().optional(),
+  // validated by features/broll/plan.ts when used
+  broll: z.unknown().optional(),
 });
 
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;
@@ -48,7 +50,7 @@ export type ProjectSummary = z.infer<typeof projectSummarySchema>;
 const COLUMNS =
   "id, title, status, source_video_key, preview_status, preview_video_key, source_size_bytes, duration_s, width, height, detected_language, created_at, updated_at, caption_style";
 // one project page also reads its auto-edit and its auto-reframe path (never for the whole list)
-const PROJECT_COLUMNS = `${COLUMNS}, edit_plan, face_track, face_track_status, scene_luma`;
+const PROJECT_COLUMNS = `${COLUMNS}, edit_plan, face_track, face_track_status, scene_luma, broll`;
 
 const SIGNED_URL_SECONDS = 60 * 60;
 
@@ -152,10 +154,16 @@ export async function deleteProjectWithFiles(
   const { data: files, error: listError } = await supabase.storage.from("videos").list(folder);
   if (listError) return { ok: false, code: "unknown" };
 
-  if (files.length > 0) {
-    const { error: removeError } = await supabase.storage
-      .from("videos")
-      .remove(files.map((file) => `${folder}/${file.name}`));
+  // the b-roll photos and clips sit one folder down (list is not recursive)
+  const { data: brollFiles } = await supabase.storage.from("videos").list(`${folder}/broll`, {
+    limit: 1000,
+  });
+  const paths = [
+    ...files.filter((file) => file.id !== null).map((file) => `${folder}/${file.name}`),
+    ...(brollFiles ?? []).map((file) => `${folder}/broll/${file.name}`),
+  ];
+  if (paths.length > 0) {
+    const { error: removeError } = await supabase.storage.from("videos").remove(paths);
     if (removeError) return { ok: false, code: "unknown" };
   }
 
