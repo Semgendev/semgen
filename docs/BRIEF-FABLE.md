@@ -14,6 +14,7 @@
 
 ## 1. Ordre de travail
 
+0. **Audit complet de tout SemGen + plan de montée en niveau** (section 1bis) — AVANT tout le reste.
 1. **Refaire le b-roll au niveau pro** (section 2).
 2. **Finir le détourage + texte derrière la personne** (section 3 — plan décidé, rien de codé sauf le modèle).
 3. **Passe design du site et de l'éditeur** (section 4).
@@ -21,6 +22,32 @@
 
 Une tâche à la fois ; `npm run lint && npm run typecheck && npm run test` verts ; commit ; déploiement ; vérif prod ;
 mise à jour `docs/PROGRESS.md` + mémoire **tout de suite** (le chat peut être coupé à tout moment).
+
+## 1bis. Chantier 0 — audit complet de SemGen (demande d'Ashanti, 06/12)
+
+Ashanti veut « passer à un niveau supérieur » : tout le site, l'organisation, et des outils plus performants.
+Avant de coder, faire un état des lieux honnête, sans complaisance, et en tirer un plan. Durée visée : une session.
+
+1. **Parcours réel de bout en bout, en prod** (likolight.com/semgen), sur mobile ET ordinateur, avec une vraie
+   vidéo (personne réelle) : connexion → envoi → transcription → correction → styles → montage auto → b-roll →
+   traduction → export → téléchargement. Captures + chronomètre à chaque étape.
+2. **Note sur 10 de chaque outil** (transcription, correction, styles de sous-titres, montage auto/coupes, zoom,
+   recadrage, b-roll, traduction, export, tableau de bord, connexion, accueil) selon : qualité du résultat,
+   facilité (Ashanti débutant = l'utilisateur type), vitesse, beauté, fiabilité. Pour chacun : ce qui est faible,
+   ce que ferait un outil haut de gamme (Submagic, Caption Studio, cardboard.ai, CapCut desktop — s'inspirer, ne
+   jamais copier), et ce que SemGen peut faire de MIEUX.
+3. **Vitesse mesurée** : temps de chargement de chaque page (mobile 4G simulée), délai avant aperçu vidéo,
+   durée transcription / montage / export pour 1 min de vidéo, poids du JavaScript. Fixer des objectifs chiffrés.
+4. **Organisation du code et du projet** : dossiers en double ou morts, composants trop gros
+   (`captioned-video.tsx` ≈ 2 000 lignes, l'éditeur), tests manquants (E2E du parcours principal), erreurs Sentry,
+   dette à rembourser. Proposer un rangement simple, sans tout réécrire.
+5. **Chemin vers le lancement payant** : ce qui manque pour encaisser (offres/abonnements, page de prix,
+   FedaPay/pawaPay, crédits, e-mails Resend, mentions légales, filigrane IA) — voir `docs/ROADMAP.md`,
+   `docs/COSTS.md`, `memory/project_idee-offres-abonnements.md`. Les prix restent la décision d'Ashanti.
+6. **Livrable** : `docs/AUDIT-2026-12.md` = tableau des notes + top 10 des améliorations à plus fort effet
+   (effet / effort / coût) + plan par étapes. Puis un **résumé en français simple pour Ashanti** (10 lignes max)
+   et la mise à jour de `docs/ROADMAP.md`. Ensuite enchaîner directement sur les chantiers 1 à 3 en tenant compte
+   de l'audit (l'ordre peut changer si l'audit le justifie : le dire clairement).
 
 ## 2. B-roll : ce qui ne va pas et ce qu'il faut faire
 
