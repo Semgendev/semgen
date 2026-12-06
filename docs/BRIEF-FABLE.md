@@ -73,7 +73,12 @@ le code lu par Remotion utilise des imports **relatifs** (pas `@/`) ; redéploye
   zoom et recadrage ; le poser AU-DESSUS des sous-titres dans `captioned-video.tsx` quand le réglage
   « Texte derrière la personne » est actif ; masqué pendant les b-roll. Le texte doit alors être placé plus haut /
   plus gros (derrière la tête), comme dans les références cardboard.
-- Safari ne lit pas le WebM alpha : en aperçu iPhone, garder le texte devant (acceptable) ; l'export est correct.
+- **Décision d'Ashanti (06/12) : le texte doit être DERRIÈRE la personne aussi dans l'aperçu iPhone** (il teste sur
+  son téléphone ; aperçu = export). Safari ne lit pas le WebM alpha → produire plutôt un **masque noir et blanc en
+  MP4 H.264** (`mask.mp4`, lisible partout) et, dans l'aperçu, redessiner la personne par-dessus le texte dans un
+  `<canvas>` (image de la vidéo + masque, `globalCompositeOperation`) synchronisé sur l'image courante. À l'export
+  (Lambda, Chrome), même rendu (même composant, ou WebM alpha si plus simple — le résultat doit être identique).
+  Vérifier en vrai sur iPhone/Safari (Playwright WebKit) ET Chrome.
 - Coût CPU ≈ 0,06 $ / 3 min ; gratuit avec limite par jour (le prix est une décision d'Ashanti, ne pas facturer).
 
 ## 4. Design du site et de l'éditeur
