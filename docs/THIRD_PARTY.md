@@ -44,6 +44,7 @@
 | Effets sonores du montage auto (18 fichiers : pop, whoosh, hit, glitch, tick, swell × 3) | aperçus HQ Freesound, nettoyés par `scripts/fetch-sfx.mjs` | **CC0 1.0** (domaine public : usage commercial et redistribution libres, sans attribution) — licence vérifiée page par page par le script | https://freesound.org (liste exacte + auteurs : `public/sfx/CREDITS.md`) | 2026-12-05 | `public/sfx/`, `src/features/edit/sfx-manifest.ts` |
 | onnxruntime-node 1.31.1 (moteur du détecteur de visages, côté serveur Trigger.dev) | Microsoft | **MIT** | https://github.com/microsoft/onnxruntime | 2026-12-05 | `src/server/detect-faces.ts`, `trigger.config.ts` (external) |
 | YuNet `face_detection_yunet_2023mar.onnx` (détecteur de visages, 232 Ko) | Shiqi Yu / OpenCV Zoo | **MIT** (texte : `models/LICENSE-yunet`) | https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet | 2026-12-05 | `models/`, `src/features/reframe/yunet.ts` |
+| MODNet `modnet.onnx` (détourage de la personne, 25 Mo, conversion ONNX Xenova/modnet) | Zhanghan Ke et al. (ZHKKKe/MODNet) | **Apache-2.0** (texte : `models/LICENSE-modnet`) | https://huggingface.co/Xenova/modnet | 2026-12-06 | `models/` (tâche `cutout-person`, à coder) |
 
 ## Rappels
 - MIT / ISC : conserver la mention de copyright et le texte de la licence dans le code copié.
