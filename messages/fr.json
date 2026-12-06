@@ -568,6 +568,7 @@
     "cutsTitle": "Coupes",
     "cutsSummary": "{count, plural, one {# coupe} other {# coupes}} · {saved}",
     "notAnalyzed": "Pas encore analysé",
+    "noCutsNeeded": "Aucune coupe nécessaire",
     "cutsHelp": "Chaque coupe peut être désactivée. Le casque fait écouter le passage.",
     "paceTitle": "Rythme",
     "paces": {

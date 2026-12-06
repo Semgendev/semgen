@@ -57,7 +57,7 @@ export function EditPanel({
   const player = usePlayerControls();
   const [shown, setShown] = useState(LIST_STEP);
   const summary = useMemo(() => summarize(plan, durationMs), [plan, durationMs]);
-  const analyzed = plan.cuts.length > 0;
+  const analyzed = plan.analyzed || plan.cuts.length > 0;
   const canAnalyze = words.length > 0 && durationMs > 0;
 
   function listen(cut: EditCut) {
@@ -101,9 +101,11 @@ export function EditPanel({
       <AccordionSection
         title={t("cutsTitle")}
         summary={
-          analyzed
-            ? t("cutsSummary", { count: summary.on, saved: seconds(summary.savedMs) })
-            : t("notAnalyzed")
+          !analyzed
+            ? t("notAnalyzed")
+            : plan.cuts.length === 0
+              ? t("noCutsNeeded")
+              : t("cutsSummary", { count: summary.on, saved: seconds(summary.savedMs) })
         }
         help={t("cutsHelp")}
         defaultOpen

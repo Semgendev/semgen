@@ -568,6 +568,7 @@
     "cutsTitle": "Cuts",
     "cutsSummary": "{count, plural, one {# cut} other {# cuts}} · {saved}",
     "notAnalyzed": "Not analyzed yet",
+    "noCutsNeeded": "No cut needed",
     "cutsHelp": "Each cut can be turned off. The headphones play the passage.",
     "paceTitle": "Pace",
     "paces": {

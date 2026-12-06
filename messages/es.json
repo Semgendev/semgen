@@ -568,6 +568,7 @@
     "cutsTitle": "Cortes",
     "cutsSummary": "{count, plural, one {# corte} other {# cortes}} · {saved}",
     "notAnalyzed": "Aún sin analizar",
+    "noCutsNeeded": "No hace falta cortar",
     "cutsHelp": "Cada corte se puede desactivar. Los auriculares reproducen el pasaje.",
     "paceTitle": "Ritmo",
     "paces": {

@@ -568,6 +568,7 @@
     "cutsTitle": "Kesimler",
     "cutsSummary": "{count, plural, one {# kesim} other {# kesim}} · {saved}",
     "notAnalyzed": "Henüz analiz edilmedi",
+    "noCutsNeeded": "Kesmeye gerek yok",
     "cutsHelp": "Her kesim kapatılabilir. Kulaklık o bölümü çalar.",
     "paceTitle": "Tempo",
     "paces": {

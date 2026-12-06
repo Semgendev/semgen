@@ -568,6 +568,7 @@
     "cutsTitle": "القصّات",
     "cutsSummary": "{count, plural, one {قصّة واحدة} two {قصّتان} few {# قصّات} many {# قصّة} other {# قصّة}} · {saved}",
     "notAnalyzed": "لم يُحلَّل بعد",
+    "noCutsNeeded": "لا حاجة إلى قصّ",
     "cutsHelp": "يمكن إيقاف كل قصّة. السماعة تُسمعك المقطع.",
     "paceTitle": "الإيقاع",
     "paces": {

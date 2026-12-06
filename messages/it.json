@@ -568,6 +568,7 @@
     "cutsTitle": "Tagli",
     "cutsSummary": "{count, plural, one {# taglio} other {# tagli}} · {saved}",
     "notAnalyzed": "Non ancora analizzato",
+    "noCutsNeeded": "Nessun taglio necessario",
     "cutsHelp": "Ogni taglio si può disattivare. Le cuffie fanno ascoltare il passaggio.",
     "paceTitle": "Ritmo",
     "paces": {

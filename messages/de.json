@@ -568,6 +568,7 @@
     "cutsTitle": "Schnitte",
     "cutsSummary": "{count, plural, one {# Schnitt} other {# Schnitte}} · {saved}",
     "notAnalyzed": "Noch nicht analysiert",
+    "noCutsNeeded": "Kein Schnitt nötig",
     "cutsHelp": "Jeder Schnitt lässt sich abschalten. Der Kopfhörer spielt die Stelle ab.",
     "paceTitle": "Tempo",
     "paces": {

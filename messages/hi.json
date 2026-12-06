@@ -568,6 +568,7 @@
     "cutsTitle": "कट",
     "cutsSummary": "{count, plural, one {# कट} other {# कट}} · {saved}",
     "notAnalyzed": "अभी विश्लेषण नहीं हुआ",
+    "noCutsNeeded": "कोई कट ज़रूरी नहीं",
     "cutsHelp": "हर कट बंद किया जा सकता है। हेडफ़ोन वह हिस्सा सुनाता है।",
     "paceTitle": "रफ़्तार",
     "paces": {

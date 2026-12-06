@@ -39,6 +39,8 @@ export type EditCut = z.infer<typeof editCutSchema>;
 export const editPlanSchema = z.object({
   pace: z.enum(PACES).default("normal"),
   cuts: z.array(editCutSchema).max(MAX_CUTS).default([]),
+  // True once the video was analyzed, even when nothing had to be cut.
+  analyzed: z.boolean().default(false),
   zoom: z.enum(ZOOM_MODES).default("off"),
   transitions: z.enum(TRANSITION_MODES).default("off"),
   sound: z

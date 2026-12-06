@@ -2,6 +2,14 @@
 
 Légende modèle conseillé : 🟣 Opus · 🔵 Sonnet · 🟢 Haiku
 
+## Chantiers en cours (audit du 2026-12-06 : `docs/AUDIT-2026-12.md`)
+- [x] C0 Audit complet de SemGen
+- [ ] C1 🟣 B-roll v2 : catalogue image par image des références + ≥ 12 mises en page calées sur la voix
+- [ ] C2 🟣 Détourage MODNet + texte derrière la personne (aperçu iPhone = export)
+- [ ] C3 🔵 Accueil vitrine + passe design du site et de l'éditeur
+- [ ] C4 🟣 Paiement (T8.1 → T8.3) — juste après C3, prix = décision d'Ashanti
+- [ ] C5 🔵 Gros fichiers R2 (> 50 Mo / 3 min), e-mails Resend, sound design refait
+
 ## Phase 0 — Fondations
 - [x] T0.1 🔵 Initialiser Next.js + TypeScript strict + Tailwind + shadcn/ui + ESLint/Prettier + Vitest + Playwright
 - [x] T0.2 🔵 Thème clair/sombre (`next-themes`) + design system (couleurs, typos, composants de base)
@@ -13,7 +21,7 @@ Légende modèle conseillé : 🟣 Opus · 🔵 Sonnet · 🟢 Haiku
 
 ## Phase 1 — Comptes et crédits (F1)
 - [x] T1.1 🟣 Schéma Supabase + RLS + `credit_ledger` + fonctions `reserve_credits` / `refund_credits`
-- [ ] T1.2 🔵 Auth email + Google, pages connexion/inscription, 10 crédits offerts à l'inscription
+- [x] T1.2 🔵 Auth email + Google, pages connexion/inscription, 10 crédits offerts à l'inscription
 - [x] T1.3 🔵 Affichage du solde + historique des crédits
 
 ## Phase 2 — Upload et projets (F2)
@@ -28,24 +36,24 @@ Légende modèle conseillé : 🟣 Opus · 🔵 Sonnet · 🟢 Haiku
 - [x] T3.2 🔵 Éditeur de transcription (corriger un mot, fusionner/scinder)
 
 ## Phase 4 — Sous-titres animés (F4, F8)
-- [ ] T4.1 🟣 Composition Remotion unique (aperçu = export) + moteur de styles
-- [ ] T4.2 🔵 20 styles premium + personnalisation (police, couleurs, contour, ombre, mots forts, emojis)
-- [ ] T4.3 🔵 Éditeur : timeline, glisser la position, ajuster le timing
-- [ ] T4.4 🔵 Export Remotion Lambda (9:16, 1:1, 16:9) + filigrane plan gratuit
+- [x] T4.1 🟣 Composition Remotion unique (aperçu = export) + moteur de styles
+- [x] T4.2 🔵 20 styles premium + personnalisation (police, couleurs, contour, ombre, mots forts, emojis)
+- [x] T4.3 🔵 Éditeur : timeline, glisser la position, ajuster le timing
+- [x] T4.4 🔵 Export Remotion Lambda (9:16, 1:1, 16:9) + filigrane plan gratuit
 
 ## Phase 5 — Traduction (F5)
-- [ ] T5.1 🔵 Traduction par segment (Claude Haiku) + redistribution du timing
+- [x] T5.1 🔵 Traduction par segment (Claude Haiku) + redistribution du timing
 - [x] T5.2 🔵 (2026-12-05, complet : 118 langues, packs, polices de toutes les écritures, correction à la main) Sélecteur multi-langues « tout traduire en 1 clic » (100+ langues, groupes par région, langues africaines) + bascule de langue dans l'éditeur
 - [ ] T5.3 🟢 Interface en plusieurs langues : ES, PT, AR (droite à gauche) d'abord, puis la liste de `docs/features/languages.md`
 
 ## Phase 6 — Montage automatique (F6)
-- [ ] T6.1 🔵 Détection silences + mots de remplissage
-- [ ] T6.2 🟣 Détection répétitions / prises ratées (Claude) + score de confiance
-- [ ] T6.3 🔵 Interface de validation des coupes (avant/après, annuler une coupe) + export
+- [x] T6.1 🔵 Détection silences + mots de remplissage
+- [x] T6.2 🟣 Détection répétitions / prises ratées (Claude) + score de confiance
+- [x] T6.3 🔵 Interface de validation des coupes (avant/après, annuler une coupe) + export
 
 ## Phase 6b — Recadrage intelligent (F12)
-- [ ] T6b.1 🔵 Recadrage manuel : choix du format (9:16, 1:1, 4:5, 4:3, 16:9, 21:9) + cadre déplaçable + fond flou / couleur
-- [ ] T6b.2 🟣 Recadrage auto : suivi du visage / de la personne qui parle, mouvements de caméra lissés
+- [x] T6b.1 🔵 Recadrage manuel : choix du format (9:16, 1:1, 4:5, 4:3, 16:9, 21:9) + cadre déplaçable + fond flou / couleur
+- [x] T6b.2 🟣 Recadrage auto : suivi du visage / de la personne qui parle, mouvements de caméra lissés
 - [ ] T6b.3 🔵 Export multi-formats en un clic (même projet, plusieurs formats)
 
 ## Phase 7 — Doublage (F7)

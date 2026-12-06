@@ -568,6 +568,7 @@
     "cutsTitle": "Cortes",
     "cutsSummary": "{count, plural, one {# corte} other {# cortes}} · {saved}",
     "notAnalyzed": "Ainda não analisado",
+    "noCutsNeeded": "Nenhum corte necessário",
     "cutsHelp": "Cada corte pode ser desativado. O fone toca o trecho.",
     "paceTitle": "Ritmo",
     "paces": {

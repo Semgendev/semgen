@@ -568,6 +568,7 @@
     "cutsTitle": "Mikato",
     "cutsSummary": "{count, plural, one {mkato #} other {mikato #}} · {saved}",
     "notAnalyzed": "Bado haijachambuliwa",
+    "noCutsNeeded": "Hakuna haja ya kukata",
     "cutsHelp": "Kila mkato unaweza kuzimwa. Vipokea sauti vinacheza sehemu hiyo.",
     "paceTitle": "Kasi",
     "paces": {

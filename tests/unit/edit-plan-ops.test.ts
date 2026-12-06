@@ -55,6 +55,21 @@ describe("analyze", () => {
     expect(starts).toEqual([...starts].sort((a, b) => a - b));
   });
 
+  it("remembers the analysis even when nothing has to be cut", () => {
+    expect(EMPTY_EDIT_PLAN.analyzed).toBe(false);
+    const fluent = say(
+      ["Bonjour", 0, 400],
+      ["tout", 420, 700],
+      ["le", 720, 850],
+      ["monde.", 870, 1300],
+    );
+    const plan = analyze(EMPTY_EDIT_PLAN, fluent, 1300, "normal");
+    expect(plan.cuts).toEqual([]);
+    expect(plan.analyzed).toBe(true);
+    // old stored plans (without the field) still read
+    expect(resolveEditPlan({ pace: "normal", cuts: [] }).analyzed).toBe(false);
+  });
+
   it("the result is a valid stored plan", () => {
     const plan = analyze(EMPTY_EDIT_PLAN, WORDS, DURATION, "dynamic");
     expect(resolveEditPlan(JSON.parse(JSON.stringify(plan)))).toEqual(plan);

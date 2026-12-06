@@ -25,7 +25,7 @@ export function analyze(
     on: !refused.has(cutId(cut)),
   }));
   const cuts = [...found, ...manual].sort((a, b) => a.start - b.start);
-  return { ...plan, pace, cuts };
+  return { ...plan, pace, cuts, analyzed: true };
 }
 
 // The one-click edit: cuts, gentle zoom, transitions, sound design and varied text motion.
