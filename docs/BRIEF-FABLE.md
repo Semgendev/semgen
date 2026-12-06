@@ -99,4 +99,4 @@ le code lu par Remotion utilise des imports **relatifs** (pas `@/`) ; redéploye
 - Tout est en ligne jusqu'au commit b-roll (00bc344) : Worker Cloudflare du 06/12 02 h 10, site Remotion et
   Trigger PROD redéployés le 06/12 matin.
 - B-roll : pas encore testé EN PROD (testé en DEV seulement) → le tester en prod en premier.
-- Détourage : seul le modèle est téléchargé (`models/modnet.onnx`), aucun code.
+- Détourage : modèle téléchargé (`models/modnet.onnx`) + aides pures testées `src/features/cutout/modnet.ts` (taille d entrée, conversion RGB → tenseur, masque → octets gris, mélange de 2 masques). Reste : tâche `cutout-person`, migration, rendu, réglage dans l éditeur.
