@@ -14,6 +14,7 @@ import {
 import { Watermark } from "../features/captions/remotion/watermark";
 import { EditedVideo } from "../features/edit/remotion/edited-video";
 import { previewSoundUrl } from "../features/edit/sounds";
+import { resolveSceneLuma } from "../features/captions/readable";
 import { resolveFaceTrack } from "../features/reframe/track";
 
 // The video rendered by the export: the project video with its captions, in the chosen format. When
@@ -28,6 +29,7 @@ function ExportVideo(props: ExportProps) {
     () => (!fills && props.fit === "follow" ? resolveFaceTrack(props.faceTrack) : null),
     [fills, props.fit, props.faceTrack],
   );
+  const scene = useMemo(() => resolveSceneLuma(props.sceneLuma), [props.sceneLuma]);
   return (
     <AbsoluteFill>
       <EditedVideo
@@ -44,6 +46,7 @@ function ExportVideo(props: ExportProps) {
           moves={moves}
           segments={edit?.segments}
           face={track && props.source ? { track, source: props.source } : null}
+          scene={scene}
         />
       )}
       {props.watermark ? <Watermark width={props.width} height={props.height} /> : null}

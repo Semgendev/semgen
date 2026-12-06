@@ -47,6 +47,8 @@ export const exportPropsSchema = z.object({
   // projects.face_track as stored, when the export follows the person (checked by resolveFaceTrack,
   // which falls back on a centred frame)
   faceTrack: z.unknown().optional(),
+  // projects.scene_luma as stored (checked by resolveSceneLuma): readable caption colours
+  sceneLuma: z.unknown().optional(),
 });
 export type ExportProps = z.input<typeof exportPropsSchema>;
 

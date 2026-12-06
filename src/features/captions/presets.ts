@@ -2039,6 +2039,8 @@ export const ACCENT_SWATCHES = [
 // Reference colours for blending (lighter / deeper tones of a user colour).
 export const MIX_WHITE = "#FFFFFF";
 export const MIX_BLACK = "#000000";
+// Dark halo given to light text on a bright video (readable.ts).
+export const READABLE_HALO_COLOR = "#000000CC";
 
 // Colours offered for one word (double tap on the word): video colours, like the styles.
 export const WORD_COLOR_SWATCHES = [

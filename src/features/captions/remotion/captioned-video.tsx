@@ -17,6 +17,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
+import { readableStyle, sceneLumaAt, type SceneLuma } from "../readable";
 import type { EditedTimeline } from "../../edit/edited";
 
 import { EditedVideo, type Reframe } from "../../edit/remotion/edited-video";
@@ -107,6 +108,9 @@ export type CaptionedVideoProps = {
   edit?: EditedTimeline | null;
   // where the sound effects are (the app's server in the preview, the bundle at export)
   soundUrl?: (file: string) => string;
+  // how bright the video is behind the captions: colours that would not stand out are adjusted
+  // (readable.ts); null = not measured (an average dark video is assumed)
+  scene?: SceneLuma | null;
 };
 
 // Look of a text the user can touch. The cursor stays an arrow until the text is selected: only
@@ -1711,6 +1715,7 @@ export function CaptionLayer({
   editor,
   segments,
   face,
+  scene,
 }: Omit<CaptionedVideoProps, "videoSrc" | "edit" | "soundUrl" | "fit" | "reframe"> & {
   // parts of the source kept by the auto-edit: the captions follow the source time, so they stay
   // with the voice (and moved texts keep their keys) whatever is cut
@@ -1748,10 +1753,13 @@ export function CaptionLayer({
     // picture, like, share) sit there and would hide the words
     const maxWidthPct =
       width < height ? Math.min(style.maxWidthPct, SOCIAL_SAFE_WIDTH_PCT) : style.maxWidthPct;
-    const placed =
+    const moved =
       y === style.position.y && maxWidthPct === style.maxWidthPct
         ? style
         : { ...style, maxWidthPct, position: { ...style.position, y } };
+    // every colour checked against the video behind the caption (its card), while it is on screen
+    const until = page.card ? (pages[page.card.last]?.end ?? page.end) : page.end;
+    const placed = readableStyle(moved, sceneLumaAt(scene, since, until, y));
     return (
       <PageBlock
         key={index}
@@ -1919,6 +1927,7 @@ export function CaptionedVideo({
   edit,
   soundUrl = previewSoundUrl,
   reframe,
+  scene,
 }: CaptionedVideoProps) {
   // Same layers and values as the export (src/remotion/root.tsx), so that the preview is what will
   // be downloaded.
@@ -1943,6 +1952,7 @@ export function CaptionedVideo({
         editor={editor}
         segments={edit?.segments}
         face={fit === "blur" ? null : reframe}
+        scene={scene}
       />
     </AbsoluteFill>
   );

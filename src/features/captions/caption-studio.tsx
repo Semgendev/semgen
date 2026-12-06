@@ -1,5 +1,6 @@
 "use client";
 
+import type { SceneLuma } from "./readable";
 import { useTranslations } from "next-intl";
 import { createPortal } from "react-dom";
 import {
@@ -107,6 +108,7 @@ export function CaptionStudio({
   initialEditPlan,
   durationMs,
   sourceWords,
+  scene = null,
 }: {
   projectId: string;
   src: string;
@@ -122,6 +124,8 @@ export function CaptionStudio({
   initialEditPlan: EditPlan;
   durationMs: number;
   sourceWords: Pick<TranscriptWord, "text" | "start" | "end">[];
+  // how bright the video is behind the captions (readable colours, readable.ts)
+  scene?: SceneLuma | null;
 }) {
   const t = useTranslations("captions");
   const words = useCaptionWords();
@@ -891,6 +895,7 @@ export function CaptionStudio({
           moves={styleMoves}
           editor={editor}
           editPlan={editPlan}
+          scene={scene}
         />
         {/* keeps its room while a text is moved: the video does not jump */}
         {words.length > 0 ? (

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import * as ort from "onnxruntime-node";
 
 import type { FaceFrame } from "@/features/reframe/track";
+import { bandLuma } from "@/features/captions/readable";
 import { decodeYunet, toYunetInput, YUNET_SIZE } from "@/features/reframe/yunet";
 
 // Looks for faces in a video, a few times a second: FFmpeg decodes it and hands over small 640 x 640
@@ -75,7 +76,12 @@ export async function detectFaces(
         if (tensor.data instanceof Float32Array) outputs[name] = tensor.data;
       }
       const t = Math.round((frames.length / FACE_SAMPLES_PER_SECOND) * 1000);
-      frames.push({ t, faces: decodeYunet(outputs, shown) });
+      frames.push({
+        t,
+        faces: decodeYunet(outputs, shown),
+        // how bright the picture is, band by band: the captions keep readable colours on it
+        bands: bandLuma(image, YUNET_SIZE, shown.width, shown.height),
+      });
       if (frames.length % 20 === 0) options.onProgress?.(t / 1000);
     }
   }

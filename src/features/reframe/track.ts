@@ -10,7 +10,8 @@ import { z } from "zod";
 
 // A face found in one image, in fractions of the source picture (centre x / y, width, height).
 export type FaceBox = { x: number; y: number; w: number; h: number; score: number };
-export type FaceFrame = { t: number; faces: FaceBox[] };
+// bands: brightness of the picture, band by band (captions/readable.ts), when it was measured
+export type FaceFrame = { t: number; faces: FaceBox[]; bands?: number[] };
 
 // One point of the camera path: at t (ms of the source video) the camera looks at (x, y).
 const pointSchema = z.tuple([

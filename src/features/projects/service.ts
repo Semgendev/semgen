@@ -39,6 +39,8 @@ export const projectSummarySchema = z.object({
   // validated by features/reframe/track.ts when used
   face_track: z.unknown().optional(),
   face_track_status: z.enum(["processing", "ready", "none", "failed"]).nullable().optional(),
+  // validated by features/captions/readable.ts when used
+  scene_luma: z.unknown().optional(),
 });
 
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;
@@ -46,7 +48,7 @@ export type ProjectSummary = z.infer<typeof projectSummarySchema>;
 const COLUMNS =
   "id, title, status, source_video_key, preview_status, preview_video_key, source_size_bytes, duration_s, width, height, detected_language, created_at, updated_at, caption_style";
 // one project page also reads its auto-edit and its auto-reframe path (never for the whole list)
-const PROJECT_COLUMNS = `${COLUMNS}, edit_plan, face_track, face_track_status`;
+const PROJECT_COLUMNS = `${COLUMNS}, edit_plan, face_track, face_track_status, scene_luma`;
 
 const SIGNED_URL_SECONDS = 60 * 60;
 

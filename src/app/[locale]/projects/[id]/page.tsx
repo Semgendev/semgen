@@ -22,6 +22,7 @@ import { getProject, getVideoUrls } from "@/features/projects/service";
 import { getCustomColors } from "@/features/preferences/queries";
 import { getLatestTranscriptionJob, getTranscript } from "@/features/transcription/queries";
 import { TranscriptionSection } from "@/features/transcription/transcription-section";
+import { resolveSceneLuma } from "@/features/captions/readable";
 import { faceTrackStateSchema } from "@/features/reframe/state";
 import { getLatestTranslationJob, getTranslationTracks } from "@/features/translation/queries";
 import { TranslationBar } from "@/features/translation/translation-bar";
@@ -146,6 +147,7 @@ async function ProjectContent({
                   : (transcript?.words.at(-1)?.end ?? 0)
               }
               sourceWords={transcript?.words ?? []}
+              scene={resolveSceneLuma(project.scene_luma)}
             />
           ) : (
             <div className="flex flex-col gap-6">

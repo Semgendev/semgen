@@ -1,9 +1,10 @@
 import { logger, task } from "@trigger.dev/sdk";
 import { z } from "zod";
 
+import { buildSceneLuma } from "@/features/captions/readable";
 import { buildFaceTrack } from "@/features/reframe/track";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { detectFaces } from "@/server/detect-faces";
+import { detectFaces, FACE_SAMPLES_PER_SECOND } from "@/server/detect-faces";
 
 const payloadSchema = z.object({ projectId: z.uuid() });
 
@@ -70,9 +71,17 @@ export const trackFaces = task({
         { onProgress: (seconds) => logger.info("Faces", { seconds }) },
       );
       const track = buildFaceTrack(frames);
+      const scene = buildSceneLuma(
+        frames.map((frame) => frame.bands ?? []),
+        Math.round(1000 / FACE_SAMPLES_PER_SECOND),
+      );
       const { error: updateError } = await supabase
         .from("projects")
-        .update({ face_track: track, face_track_status: track ? "ready" : "none" })
+        .update({
+          face_track: track,
+          face_track_status: track ? "ready" : "none",
+          scene_luma: scene,
+        })
         .eq("id", projectId);
       if (updateError) throw updateError;
       return { frames: frames.length, points: track?.points.length ?? 0 };

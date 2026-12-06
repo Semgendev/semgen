@@ -1,5 +1,6 @@
 "use client";
 
+import type { SceneLuma } from "./readable";
 import { Player, type PlayerRef } from "@remotion/player";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
@@ -103,6 +104,7 @@ export function CaptionPlayer({
   moves,
   editor,
   editPlan = EMPTY_EDIT_PLAN,
+  scene,
 }: {
   src: string;
   style: CaptionStyle;
@@ -112,6 +114,8 @@ export function CaptionPlayer({
   // texts moved by hand, and touching / dragging them on the video
   moves?: StyleMoves;
   editor?: CaptionEditor;
+  // how bright the video is behind the captions (readable colours)
+  scene?: SceneLuma | null;
 }) {
   const meta = useVideoMeta(src);
   // the export panel is open on another shape: the video takes it, live (cropped or blurred); on the
@@ -238,8 +242,9 @@ export function CaptionPlayer({
       fit,
       edit,
       reframe,
+      scene,
     }),
-    [src, shownPages, shownStyle, moves, pausingEditor, fit, edit, reframe],
+    [src, shownPages, shownStyle, moves, pausingEditor, fit, edit, reframe, scene],
   );
 
   // The player draws its own buttons with English labels: they are written again in the language of
