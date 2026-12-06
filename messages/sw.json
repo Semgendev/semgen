@@ -402,12 +402,26 @@
     "drawerClose": "Punguza paneli",
     "tabsLabel": "Zana za kihariri",
     "wordColor": {
-      "title": "Rangi ya “{word}”",
-      "hint": "Gusa neno mara mbili kwenye video ili kubadilisha rangi yake.",
+      "title": "Hariri “{word}”",
+      "hint": "Gusa neno kwenye video mara mbili ili kubadilisha rangi, fonti au utepe wake.",
       "custom": "Rangi nyingine",
       "reset": "Rangi ya mtindo",
       "done": "Imekamilika",
-      "swatch": "Rangi {color}"
+      "swatch": "Rangi {color}",
+      "scopeLabel": "Tumia kwa",
+      "scopeWord": "Neno hili",
+      "scopeCaption": "Sentensi nzima",
+      "colorTitle": "Rangi ya maandishi",
+      "bandTitle": "Rangi ya utepe",
+      "fontTitle": "Fonti",
+      "fontReset": "Fonti ya mtindo"
+    },
+    "fontGroups": {
+      "serif": "Serif",
+      "sans": "Bila serif",
+      "display": "Bango",
+      "script": "Mwandiko",
+      "mono": "Mono"
     }
   },
   "export": {

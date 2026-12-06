@@ -26,6 +26,27 @@ export const FONT_IDS = [
   "bodoni",
   "great-vibes",
   "arimo",
+  // premium library (2026-12-06)
+  "gloock",
+  "cormorant",
+  "caslon",
+  "young-serif",
+  "italiana",
+  "gilda",
+  "space-grotesk",
+  "unbounded",
+  "big-shoulders",
+  "oswald",
+  "archivo-black",
+  "instrument-sans",
+  "geist",
+  "dela-gothic",
+  "shrikhand",
+  "permanent-marker",
+  "caveat",
+  "space-mono",
+  "syncopate",
+  "michroma",
 ] as const;
 export type FontId = (typeof FONT_IDS)[number];
 

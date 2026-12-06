@@ -402,12 +402,26 @@
     "drawerClose": "Riduci il pannello",
     "tabsLabel": "Strumenti dell’editor",
     "wordColor": {
-      "title": "Colore di «{word}»",
-      "hint": "Tocca due volte una parola nel video per cambiarne il colore.",
+      "title": "Modifica «{word}»",
+      "hint": "Tocca due volte una parola nel video per cambiarne colore, font o banda.",
       "custom": "Altro colore",
       "reset": "Colore dello stile",
       "done": "Fatto",
-      "swatch": "Colore {color}"
+      "swatch": "Colore {color}",
+      "scopeLabel": "Applica a",
+      "scopeWord": "Questa parola",
+      "scopeCaption": "Tutta la frase",
+      "colorTitle": "Colore del testo",
+      "bandTitle": "Colore della banda",
+      "fontTitle": "Font",
+      "fontReset": "Font dello stile"
+    },
+    "fontGroups": {
+      "serif": "Serif",
+      "sans": "Sans serif",
+      "display": "Manifesto",
+      "script": "Scritta a mano",
+      "mono": "Mono"
     }
   },
   "export": {

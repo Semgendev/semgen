@@ -402,12 +402,26 @@
     "drawerClose": "Bereich einklappen",
     "tabsLabel": "Werkzeuge des Editors",
     "wordColor": {
-      "title": "Farbe von „{word}“",
-      "hint": "Tippe zweimal auf ein Wort im Video, um seine Farbe zu ändern.",
+      "title": "„{word}“ bearbeiten",
+      "hint": "Tippe zweimal auf ein Wort im Video, um Farbe, Schrift oder Band zu ändern.",
       "custom": "Andere Farbe",
-      "reset": "Stilfarbe",
+      "reset": "Farbe des Stils",
       "done": "Fertig",
-      "swatch": "Farbe {color}"
+      "swatch": "Farbe {color}",
+      "scopeLabel": "Anwenden auf",
+      "scopeWord": "Dieses Wort",
+      "scopeCaption": "Ganzer Satz",
+      "colorTitle": "Textfarbe",
+      "bandTitle": "Bandfarbe",
+      "fontTitle": "Schrift",
+      "fontReset": "Schrift des Stils"
+    },
+    "fontGroups": {
+      "serif": "Serif",
+      "sans": "Serifenlos",
+      "display": "Plakat",
+      "script": "Handschrift",
+      "mono": "Mono"
     }
   },
   "export": {

@@ -35,6 +35,28 @@ const FONTS = [
   // Arial-like grotesque (Apache-2.0): the bold of newsroom titles (composed style)
   ["arimo", "Arimo", { normal: ["700"] }],
   ["bodoni", "BodoniModa", { normal: ["400", "700"], italic: ["500", "700", "900"] }],
+  // premium library (2026-12-06, Ashanti: "fonts that do not all look alike"), all SIL OFL 1.1
+  // except Permanent Marker (Apache-2.0); offered in the word / caption font picker
+  ["gloock", "Gloock", { normal: ["400"] }],
+  ["cormorant", "CormorantGaramond", { normal: ["700"], italic: ["500", "700"] }],
+  ["caslon", "LibreCaslonDisplay", { normal: ["400"] }],
+  ["young-serif", "YoungSerif", { normal: ["400"] }],
+  ["italiana", "Italiana", { normal: ["400"] }],
+  ["gilda", "GildaDisplay", { normal: ["400"] }],
+  ["space-grotesk", "SpaceGrotesk", { normal: ["500", "700"] }],
+  ["unbounded", "Unbounded", { normal: ["600", "800"] }],
+  ["big-shoulders", "BigShoulders", { normal: ["800", "900"] }],
+  ["oswald", "Oswald", { normal: ["600", "700"] }],
+  ["archivo-black", "ArchivoBlack", { normal: ["400"] }],
+  ["instrument-sans", "InstrumentSans", { normal: ["600", "700"], italic: ["600"] }],
+  ["geist", "Geist", { normal: ["500", "700", "900"] }],
+  ["dela-gothic", "DelaGothicOne", { normal: ["400"] }],
+  ["shrikhand", "Shrikhand", { normal: ["400"] }],
+  ["permanent-marker", "PermanentMarker", { normal: ["400"] }],
+  ["caveat", "Caveat", { normal: ["700"] }],
+  ["space-mono", "SpaceMono", { normal: ["700"] }],
+  ["syncopate", "Syncopate", { normal: ["700"] }],
+  ["michroma", "Michroma", { normal: ["400"] }],
   // Arabic letters of every style (variable font: one file for all the weights)
   ["cairo", "Cairo", { normal: ["500", "600", "700", "800", "900"] }, ["arabic"]],
   // Devanagari letters (Hindi, Marathi, Nepali) of every style

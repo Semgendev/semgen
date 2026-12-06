@@ -2178,6 +2178,872 @@ export const FONT_FACES: FontFaceData[] = [
       "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
   },
   {
+    id: "gloock",
+    family: "Gloock",
+    style: "normal",
+    weight: "400",
+    file: "Iurb6YFw84WUY4NJiBak.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "gloock",
+    family: "Gloock",
+    style: "normal",
+    weight: "400",
+    file: "Iurb6YFw84WUY4NJhhakNrc.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "gloock",
+    family: "Gloock",
+    style: "normal",
+    weight: "400",
+    file: "Iurb6YFw84WUY4NJhRakNrc.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "normal",
+    weight: "700",
+    file: "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "normal",
+    weight: "700",
+    file: "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "normal",
+    weight: "700",
+    file: "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYpntKgS4.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "normal",
+    weight: "700",
+    file: "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYrXtKgS4.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "normal",
+    weight: "700",
+    file: "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYpHtKgS4.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "500",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "500",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtGmSq17w.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "500",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtHmSq17w.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "500",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtMmSq17w.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "500",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtFmSq17w.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "700",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "700",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtGmSq17w.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "700",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtHmSq17w.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "700",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtMmSq17w.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "cormorant",
+    family: "Cormorant Garamond",
+    style: "italic",
+    weight: "700",
+    file: "co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtFmSq17w.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "caslon",
+    family: "Libre Caslon Display",
+    style: "normal",
+    weight: "400",
+    file: "TuGOUUFxWphYQ6YI6q9Xp61FQzxDRKmzr1lWfxk.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "caslon",
+    family: "Libre Caslon Display",
+    style: "normal",
+    weight: "400",
+    file: "TuGOUUFxWphYQ6YI6q9Xp61FQzxDRKmzr1lYfxldCA.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "young-serif",
+    family: "Young Serif",
+    style: "normal",
+    weight: "400",
+    file: "3qTpojO2nS2VtkB3KtkQZ1t93kY.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "young-serif",
+    family: "Young Serif",
+    style: "normal",
+    weight: "400",
+    file: "3qTpojO2nS2VtkB3KtkQZ1tz3kYoaQ.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "italiana",
+    family: "Italiana",
+    style: "normal",
+    weight: "400",
+    file: "QldNNTtLsx4E__B0XQmWaXw.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "gilda",
+    family: "Gilda Display",
+    style: "normal",
+    weight: "400",
+    file: "t5tmIRoYMoaYG0WEOh7HwMeR3T7Prw.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "gilda",
+    family: "Gilda Display",
+    style: "normal",
+    weight: "400",
+    file: "t5tmIRoYMoaYG0WEOh7HwMeR3TDPr6OH.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "space-grotesk",
+    family: "Space Grotesk",
+    style: "normal",
+    weight: "500",
+    file: "V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "space-grotesk",
+    family: "Space Grotesk",
+    style: "normal",
+    weight: "500",
+    file: "V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "space-grotesk",
+    family: "Space Grotesk",
+    style: "normal",
+    weight: "500",
+    file: "V8mDoQDjQSkFtoMM3T6r8E7mPb54C-s0.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "space-grotesk",
+    family: "Space Grotesk",
+    style: "normal",
+    weight: "700",
+    file: "V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "space-grotesk",
+    family: "Space Grotesk",
+    style: "normal",
+    weight: "700",
+    file: "V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "space-grotesk",
+    family: "Space Grotesk",
+    style: "normal",
+    weight: "700",
+    file: "V8mDoQDjQSkFtoMM3T6r8E7mPb54C-s0.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "600",
+    file: "Yq6W-LOTXCb04q32xlpwu8Zf.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "600",
+    file: "Yq6W-LOTXCb04q32xlpwtcZfrxE.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "600",
+    file: "Yq6W-LOTXCb04q32xlpwtMZfrxE.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "600",
+    file: "Yq6W-LOTXCb04q32xlpwv8ZfrxE.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "600",
+    file: "Yq6W-LOTXCb04q32xlpwtsZfrxE.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "800",
+    file: "Yq6W-LOTXCb04q32xlpwu8Zf.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "800",
+    file: "Yq6W-LOTXCb04q32xlpwtcZfrxE.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "800",
+    file: "Yq6W-LOTXCb04q32xlpwtMZfrxE.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "800",
+    file: "Yq6W-LOTXCb04q32xlpwv8ZfrxE.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "unbounded",
+    family: "Unbounded",
+    style: "normal",
+    weight: "800",
+    file: "Yq6W-LOTXCb04q32xlpwtsZfrxE.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "big-shoulders",
+    family: "Big Shoulders",
+    style: "normal",
+    weight: "800",
+    file: "qFdR35CPh40oITJ69S3GFqy5-BQAcbz7z7beObrv_Nahg9U.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "big-shoulders",
+    family: "Big Shoulders",
+    style: "normal",
+    weight: "800",
+    file: "qFdR35CPh40oITJ69S3GFqy5-BQAcbz7z7beObrv_Navg9UKQw.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "big-shoulders",
+    family: "Big Shoulders",
+    style: "normal",
+    weight: "800",
+    file: "qFdR35CPh40oITJ69S3GFqy5-BQAcbz7z7beObrv_Naug9UKQw.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "big-shoulders",
+    family: "Big Shoulders",
+    style: "normal",
+    weight: "900",
+    file: "qFdR35CPh40oITJ69S3GFqy5-BQAcbz7z7beObrv_Nahg9U.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "big-shoulders",
+    family: "Big Shoulders",
+    style: "normal",
+    weight: "900",
+    file: "qFdR35CPh40oITJ69S3GFqy5-BQAcbz7z7beObrv_Navg9UKQw.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "big-shoulders",
+    family: "Big Shoulders",
+    style: "normal",
+    weight: "900",
+    file: "qFdR35CPh40oITJ69S3GFqy5-BQAcbz7z7beObrv_Naug9UKQw.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "600",
+    file: "TK3iWkUHHAIjg752GT8G.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "600",
+    file: "TK3iWkUHHAIjg752Fz8Ghe4.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "600",
+    file: "TK3iWkUHHAIjg752Fj8Ghe4.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "600",
+    file: "TK3iWkUHHAIjg752HT8Ghe4.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "600",
+    file: "TK3iWkUHHAIjg752FD8Ghe4.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "700",
+    file: "TK3iWkUHHAIjg752GT8G.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "700",
+    file: "TK3iWkUHHAIjg752Fz8Ghe4.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "700",
+    file: "TK3iWkUHHAIjg752Fj8Ghe4.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "700",
+    file: "TK3iWkUHHAIjg752HT8Ghe4.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "oswald",
+    family: "Oswald",
+    style: "normal",
+    weight: "700",
+    file: "TK3iWkUHHAIjg752FD8Ghe4.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "archivo-black",
+    family: "Archivo Black",
+    style: "normal",
+    weight: "400",
+    file: "HTxqL289NzCGg4MzN6KJ7eW6CYyF_g.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "archivo-black",
+    family: "Archivo Black",
+    style: "normal",
+    weight: "400",
+    file: "HTxqL289NzCGg4MzN6KJ7eW6CYKF_i7y.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "instrument-sans",
+    family: "Instrument Sans",
+    style: "normal",
+    weight: "600",
+    file: "pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "instrument-sans",
+    family: "Instrument Sans",
+    style: "normal",
+    weight: "600",
+    file: "pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0She1YmV.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "instrument-sans",
+    family: "Instrument Sans",
+    style: "normal",
+    weight: "700",
+    file: "pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "instrument-sans",
+    family: "Instrument Sans",
+    style: "normal",
+    weight: "700",
+    file: "pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0She1YmV.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "instrument-sans",
+    family: "Instrument Sans",
+    style: "italic",
+    weight: "600",
+    file: "pxitypc9vsFDm051Uf6KVwgkfoSbSnNPooZAN0lInHGpCWNu15GR.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "instrument-sans",
+    family: "Instrument Sans",
+    style: "italic",
+    weight: "600",
+    file: "pxitypc9vsFDm051Uf6KVwgkfoSbSnNPooZAN0lInHGpCWNu2ZGRu3k.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "500",
+    file: "gyByhwUxId8gMEwcGFU.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "500",
+    file: "gyByhwUxId8gMEwSGFWfOw.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "500",
+    file: "gyByhwUxId8gMEwTGFWfOw.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "500",
+    file: "gyByhwUxId8gMEwYGFWfOw.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "500",
+    file: "gyByhwUxId8gMEwRGFWfOw.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "700",
+    file: "gyByhwUxId8gMEwcGFU.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "700",
+    file: "gyByhwUxId8gMEwSGFWfOw.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "700",
+    file: "gyByhwUxId8gMEwTGFWfOw.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "700",
+    file: "gyByhwUxId8gMEwYGFWfOw.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "700",
+    file: "gyByhwUxId8gMEwRGFWfOw.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "900",
+    file: "gyByhwUxId8gMEwcGFU.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "900",
+    file: "gyByhwUxId8gMEwSGFWfOw.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "900",
+    file: "gyByhwUxId8gMEwTGFWfOw.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "900",
+    file: "gyByhwUxId8gMEwYGFWfOw.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "geist",
+    family: "Geist",
+    style: "normal",
+    weight: "900",
+    file: "gyByhwUxId8gMEwRGFWfOw.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "dela-gothic",
+    family: "Dela Gothic One",
+    style: "normal",
+    weight: "400",
+    file: "hESp6XxvMDRA-2eD0lXpDa6QkBA2QkEI.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "dela-gothic",
+    family: "Dela Gothic One",
+    style: "normal",
+    weight: "400",
+    file: "hESp6XxvMDRA-2eD0lXpDa6QkBA2TEEIcAk.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "dela-gothic",
+    family: "Dela Gothic One",
+    style: "normal",
+    weight: "400",
+    file: "hESp6XxvMDRA-2eD0lXpDa6QkBA2TUEIcAk.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "dela-gothic",
+    family: "Dela Gothic One",
+    style: "normal",
+    weight: "400",
+    file: "hESp6XxvMDRA-2eD0lXpDa6QkBA2RkEIcAk.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "dela-gothic",
+    family: "Dela Gothic One",
+    style: "normal",
+    weight: "400",
+    file: "hESp6XxvMDRA-2eD0lXpDa6QkBA2QUEIcAk.woff2",
+    unicodeRange: "U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF",
+  },
+  {
+    id: "shrikhand",
+    family: "Shrikhand",
+    style: "normal",
+    weight: "400",
+    file: "a8IbNovtLWfR7T7bMJwrA4KR.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "shrikhand",
+    family: "Shrikhand",
+    style: "normal",
+    weight: "400",
+    file: "a8IbNovtLWfR7T7bMJwrDYKR4zg.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "permanent-marker",
+    family: "Permanent Marker",
+    style: "normal",
+    weight: "400",
+    file: "Fh4uPib9Iyv2ucM6pGQMWimMp004La2Cfw.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "caveat",
+    family: "Caveat",
+    style: "normal",
+    weight: "700",
+    file: "Wnz6HAc5bAfYB2Q7ZjYY.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "caveat",
+    family: "Caveat",
+    style: "normal",
+    weight: "700",
+    file: "Wnz6HAc5bAfYB2Q7aDYYmg8.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "caveat",
+    family: "Caveat",
+    style: "normal",
+    weight: "700",
+    file: "Wnz6HAc5bAfYB2Q7YjYYmg8.woff2",
+    unicodeRange: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+  },
+  {
+    id: "caveat",
+    family: "Caveat",
+    style: "normal",
+    weight: "700",
+    file: "Wnz6HAc5bAfYB2Q7azYYmg8.woff2",
+    unicodeRange: "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+  },
+  {
+    id: "space-mono",
+    family: "Space Mono",
+    style: "normal",
+    weight: "700",
+    file: "i7dMIFZifjKcF5UAWdDRaPpZUFWaHg.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "space-mono",
+    family: "Space Mono",
+    style: "normal",
+    weight: "700",
+    file: "i7dMIFZifjKcF5UAWdDRaPpZUFuaHjyV.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "space-mono",
+    family: "Space Mono",
+    style: "normal",
+    weight: "700",
+    file: "i7dMIFZifjKcF5UAWdDRaPpZUFqaHjyV.woff2",
+    unicodeRange:
+      "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+  },
+  {
+    id: "syncopate",
+    family: "Syncopate",
+    style: "normal",
+    weight: "700",
+    file: "pe0pMIuPIYBCpEV5eFdKvtKqBP5v.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "syncopate",
+    family: "Syncopate",
+    style: "normal",
+    weight: "700",
+    file: "pe0pMIuPIYBCpEV5eFdKvtKqCv5vS1U.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
+    id: "michroma",
+    family: "Michroma",
+    style: "normal",
+    weight: "400",
+    file: "PN_zRfy9qWD8fEagAPg9pTk.woff2",
+    unicodeRange:
+      "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  },
+  {
+    id: "michroma",
+    family: "Michroma",
+    style: "normal",
+    weight: "400",
+    file: "PN_zRfy9qWD8fEagAPgzpTnr_w.woff2",
+    unicodeRange:
+      "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  },
+  {
     id: "cairo",
     family: "Cairo",
     style: "normal",

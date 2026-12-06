@@ -5,7 +5,8 @@ import { composeRows, type RowRole } from "../compose";
 import { fitScale, MAX_BLOCK_HEIGHT_PCT, measureText, safeCenterY } from "../fit";
 import { fontFamily } from "../fonts";
 import { exitMs } from "../motion";
-import { wordColorOf, type StyleMoves } from "../moves";
+import { wordLookOf, type StyleMoves } from "../moves";
+import { applyWordLook } from "../word-look";
 import { TEXT_LEAD_MS, type CaptionPage } from "../paginate";
 import { MIX_BAND, MIX_BLACK } from "../presets";
 import type { CaptionFill, CaptionStyle, TextLook } from "../style";
@@ -106,6 +107,8 @@ export function composedLayout(
   style: CaptionStyle,
   width: number,
   height: number,
+  // words given their own font are measured with it
+  moves?: StyleMoves,
 ): ComposedLayout {
   let ordered: Omit<ComposedRow, "fontPx" | "gapPx" | "look" | "appearAt" | "doneAt">[] = [];
   for (const page of cardPages) {
@@ -122,10 +125,24 @@ export function composedLayout(
       .map((wordIndex) => cardText(page.words[wordIndex]?.text ?? ""))
       .join(" ");
     const pad = row.role === "band" ? (look.box?.paddingXEm ?? 0.2) * 2 * fontPx : 0;
-    blockWidth = Math.max(
-      blockWidth,
-      measureText(text, fontOf(look, fontPx), look.letterSpacingEm * fontPx) + pad,
-    );
+    const ownFont = row.words.some((wordIndex) => {
+      const start = page.words[wordIndex]?.start;
+      return start !== undefined && Boolean(wordLookOf(moves, start)?.font);
+    });
+    // a word in another font: the row is measured word by word
+    const rowWidth = ownFont
+      ? row.words.reduce((sum, wordIndex, position) => {
+          const word = page.words[wordIndex];
+          if (!word) return sum;
+          const own = applyWordLook(look, wordLookOf(moves, word.start));
+          return (
+            sum +
+            (position > 0 ? WORD_GAP_EM * fontPx : 0) +
+            measureText(cardText(word.text), fontOf(own, fontPx), own.letterSpacingEm * fontPx)
+          );
+        }, 0)
+      : measureText(text, fontOf(look, fontPx), look.letterSpacingEm * fontPx);
+    blockWidth = Math.max(blockWidth, rowWidth + pad);
     const gapPx = gapEm(ordered[index - 1]?.role, row.role) * fontPx;
     blockHeight += fontPx * ROW_HEIGHT + gapPx;
     const first = page.words[row.words[0] ?? 0];
@@ -160,14 +177,14 @@ export function composedLayout(
   };
 }
 
-function textLookCss(look: RowLook, fontPx: number, color: string | undefined): CSSProperties {
+function textLookCss(look: RowLook, fontPx: number): CSSProperties {
   return {
     fontFamily: fontFamily(look),
     fontWeight: look.weight,
     fontStyle: look.italic ? "italic" : "normal",
     fontSize: fontPx,
     letterSpacing: `${look.letterSpacingEm}em`,
-    color: color ?? fillColor(look.fill),
+    color: fillColor(look.fill),
     textShadow: look.shadow
       ? `0 ${look.shadow.offsetYEm}em ${look.shadow.blurEm}em ${look.shadow.color}`
       : undefined,
@@ -212,7 +229,7 @@ function BoldRow({ page, row, fontPx, timeMs, moves, pickWords }: RowProps) {
           <span
             key={wordIndex}
             {...wordAttrs(pickWords, word.start)}
-            style={textLookCss(row.look, fontPx, wordColorOf(moves, word.start))}
+            style={textLookCss(applyWordLook(row.look, wordLookOf(moves, word.start)), fontPx)}
           >
             {cardText(word.text)}
           </span>
@@ -238,7 +255,7 @@ function SerifRow({ page, row, fontPx, timeMs, moves, pickWords }: RowProps) {
       {row.words.map((wordIndex) => {
         const word = page.words[wordIndex];
         if (!word) return null;
-        const css = textLookCss(row.look, fontPx, wordColorOf(moves, word.start));
+        const css = textLookCss(applyWordLook(row.look, wordLookOf(moves, word.start)), fontPx);
         return (
           <span key={wordIndex} {...wordAttrs(pickWords, word.start)} style={css}>
             {Array.from(cardText(word.text)).map((letter, index) => {
@@ -264,7 +281,14 @@ function SerifRow({ page, row, fontPx, timeMs, moves, pickWords }: RowProps) {
 
 function BandRow({ page, row, fontPx, timeMs, moves, pickWords }: RowProps) {
   const look = row.look;
-  const box = look.box;
+  // the band takes the colour the user gave to one of its words
+  const ownBand = row.words
+    .map((wordIndex) => {
+      const start = page.words[wordIndex]?.start;
+      return start === undefined ? undefined : wordLookOf(moves, start)?.band;
+    })
+    .find(Boolean);
+  const box = look.box && ownBand ? { ...look.box, color: ownBand } : look.box;
   const padX = (box?.paddingXEm ?? 0.2) * fontPx;
   const padY = (box?.paddingYEm ?? 0.04) * fontPx;
   const since = timeMs - row.appearAt;
@@ -328,7 +352,7 @@ function BandRow({ page, row, fontPx, timeMs, moves, pickWords }: RowProps) {
             <span
               key={wordIndex}
               {...wordAttrs(pickWords, one.start)}
-              style={textLookCss(look, fontPx, wordColorOf(moves, one.start))}
+              style={textLookCss(applyWordLook(look, wordLookOf(moves, one.start)), fontPx)}
             >
               {cardText(one.text)}
             </span>

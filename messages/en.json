@@ -402,12 +402,26 @@
     "drawerClose": "Collapse the panel",
     "tabsLabel": "Editor tools",
     "wordColor": {
-      "title": "Colour of “{word}”",
-      "hint": "Double-tap a word on the video to change its colour.",
+      "title": "Edit “{word}”",
+      "hint": "Double-tap a word on the video to change its colour, font or band.",
       "custom": "Other colour",
       "reset": "Style colour",
       "done": "Done",
-      "swatch": "Colour {color}"
+      "swatch": "Colour {color}",
+      "scopeLabel": "Apply to",
+      "scopeWord": "This word",
+      "scopeCaption": "Whole caption",
+      "colorTitle": "Text colour",
+      "bandTitle": "Band colour",
+      "fontTitle": "Font",
+      "fontReset": "Style font"
+    },
+    "fontGroups": {
+      "serif": "Serif",
+      "sans": "Sans serif",
+      "display": "Display",
+      "script": "Handwritten",
+      "mono": "Mono"
     }
   },
   "export": {

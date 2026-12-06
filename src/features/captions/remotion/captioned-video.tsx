@@ -17,6 +17,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
+import { applyWordLook } from "../word-look";
 import { readableStyle, sceneLumaAt, type SceneLuma } from "../readable";
 import type { EditedTimeline } from "../../edit/edited";
 
@@ -61,7 +62,7 @@ import {
   layerIndex,
   lineElements,
   placementOf,
-  wordColorOf,
+  wordLookOf,
   type ElementId,
   type Placement,
   type StyleMoves,
@@ -1203,6 +1204,7 @@ function fitPage(
   style: CaptionStyle,
   width: number,
   height: number,
+  moves?: StyleMoves,
 ): { scale: number; centerY: number } {
   const baseFontPx = (style.base.sizePct / 100) * height;
   const linePad = style.lineBox ? style.lineBox.paddingXEm * baseFontPx * 2 : 0;
@@ -1215,11 +1217,14 @@ function fitPage(
     for (const wordIndex of line) {
       const word = page.words[wordIndex];
       if (!word) continue;
-      const look = standsOut(page, wordIndex, style)
-        ? style.emphasis
-        : style.closing && wordIndex === closingIndex(page, style)
-          ? style.closing
-          : style.base;
+      const look = applyWordLook(
+        standsOut(page, wordIndex, style)
+          ? style.emphasis
+          : style.closing && wordIndex === closingIndex(page, style)
+            ? style.closing
+            : style.base,
+        wordLookOf(moves, word.start),
+      );
       const fontPx = (look.sizePct / 100) * height * grow;
       const font = `${look.italic && !ARABIC_TEXT.test(word.text) ? "italic " : ""}${look.weight} ${fontPx}px ${fontFamily(look)}`;
       const box = style.active?.box ?? look.box;
@@ -1375,12 +1380,14 @@ function PageBlock({
 }) {
   // a composed style gives this caption its own layout
   // a style composed row by row draws its own rows (composed-rows.tsx); the block stays movable
-  const composed = shared.rows ? composedLayout(cardPages ?? [page], shared, width, height) : null;
+  const composed = shared.rows
+    ? composedLayout(cardPages ?? [page], shared, width, height, moves)
+    : null;
   const style = composed ? shared : composedStyle(shared, page.compose);
   const lines = layoutLines(page.words, style);
   const fit = composed
     ? { scale: composed.scale, centerY: composed.centerY }
-    : fitPage(page, lines, style, width, height);
+    : fitPage(page, lines, style, width, height, moves);
   // left-aligned styles hang their lines from the left edge of the block
   const left = style.align === "left";
   const emphasisLook = emphasisLookOf(page, style);
@@ -1579,11 +1586,8 @@ function PageBlock({
                     ? style.closing
                     : style.base;
                 const ownKeyWord = word.emphasis && element !== "emphasis";
-                // a word given its own colour by the user
-                const ownColor = wordColorOf(moves, word.start);
-                const shownLook: TextLook = ownColor
-                  ? { ...look, fill: { type: "solid", color: ownColor } }
-                  : look;
+                // a word given its own colour / font / band by the user
+                const shownLook: TextLook = applyWordLook(look, wordLookOf(moves, word.start));
                 return (
                   <Word
                     pickWord={Boolean(editor)}

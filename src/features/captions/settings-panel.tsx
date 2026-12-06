@@ -2,16 +2,17 @@
 
 import { RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 import { AccordionSection } from "./accordion-section";
 import { ColorField } from "./color-field";
 import type { CaptionColors } from "./colors";
-import { loadPreviewFont, previewFamily } from "./fonts";
 import { ACCENT_SWATCHES, DEFAULT_OUTLINE_COLOR, OUTLINE_SWATCHES, TEXT_SWATCHES } from "./presets";
-import { FONT_IDS, type FontId } from "./style";
+import { FONT_NAMES } from "./font-choices";
+import { FontPicker } from "./font-picker";
+import type { FontId } from "./style";
 import {
   OUTLINE_SIZES,
   SIZE_DEFAULT,
@@ -29,31 +30,6 @@ import {
   type TweakPosition,
 } from "./tweaks";
 
-// Readable names of the fonts (proper names: not translated).
-const FONT_NAMES: Record<FontId, string> = {
-  anton: "Anton",
-  bebas: "Bebas Neue",
-  montserrat: "Montserrat",
-  playfair: "Playfair",
-  poppins: "Poppins",
-  instrument: "Instrument Serif",
-  "inter-tight": "Inter Tight",
-  pinyon: "Pinyon Script",
-  manrope: "Manrope",
-  bricolage: "Bricolage",
-  fraunces: "Fraunces",
-  syne: "Syne",
-  sora: "Sora",
-  "dm-serif": "DM Serif",
-  outfit: "Outfit",
-  anybody: "Anybody",
-  inter: "Inter",
-  figtree: "Figtree",
-  newsreader: "Newsreader",
-  bodoni: "Bodoni Moda",
-  "great-vibes": "Great Vibes",
-  arimo: "Arimo",
-};
 
 // A choice button: big enough for a finger, clear when chosen.
 function Choice({
@@ -215,11 +191,6 @@ export function SettingsPanel({
   const fonts = chosenFonts(tweaks);
   const original = t("tweaks.original");
 
-  // the fonts are written in themselves: fetch their letters when the settings open
-  useEffect(() => {
-    for (const id of FONT_IDS) loadPreviewFont(id);
-  }, []);
-
   function setTweaks(patch: Partial<CaptionTweaks>) {
     const next: CaptionTweaks = { ...tweaks, ...patch };
     // an empty group is no group
@@ -325,19 +296,11 @@ export function SettingsPanel({
             onClick={() => setFont(fontTarget, undefined)}
             label={original}
           />
-          <div className="grid grid-cols-2 gap-2">
-            {FONT_IDS.map((id) => (
-              <Choice
-                key={id}
-                chosen={fonts[fontTarget] === id}
-                onClick={() => setFont(fontTarget, id)}
-                className="min-h-12 text-base"
-                style={{ fontFamily: previewFamily(id), fontWeight: 700 }}
-              >
-                {FONT_NAMES[id]}
-              </Choice>
-            ))}
-          </div>
+          <FontPicker
+            value={fonts[fontTarget]}
+            onPick={(id) => setFont(fontTarget, id)}
+            label={t("tweaks.fontTitle")}
+          />
         </div>
       </AccordionSection>
 

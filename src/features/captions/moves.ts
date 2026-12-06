@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { PRESET_IDS } from "./presets";
-import { colorSchema } from "./style";
+import { colorSchema, FONT_IDS } from "./style";
 
 // Texts moved by hand on the video. A caption (block) is made of elements: its lines ("line-0" is the
 // top one, the key word's own line excluded) and its key word ("emphasis"). Each element can be
@@ -59,8 +59,13 @@ const blockMovesSchema = z.object({
 });
 export type BlockMoves = z.infer<typeof blockMovesSchema>;
 
-// A word given its own colour (double tap on the word on the video), key = its start in ms.
-const wordLookSchema = z.object({ color: colorSchema });
+// A word given its own look (double tap on the word on the video), key = its start in ms: its
+// colour, its font, the colour of the band (box) under it.
+const wordLookSchema = z.object({
+  color: colorSchema.optional(),
+  font: z.enum(FONT_IDS).optional(),
+  band: colorSchema.optional(),
+});
 export type WordLook = z.infer<typeof wordLookSchema>;
 
 export const styleMovesSchema = z.object({
@@ -331,9 +336,33 @@ export function withStyleMoves(
   return next;
 }
 
+// The look the user gave to one word, if any.
+export function wordLookOf(moves: StyleMoves | undefined, start: number): WordLook | undefined {
+  return moves?.words?.[String(start)];
+}
+
 // The colour the user gave to one word, if any.
 export function wordColorOf(moves: StyleMoves | undefined, start: number): string | undefined {
-  return moves?.words?.[String(start)]?.color;
+  return wordLookOf(moves, start)?.color;
+}
+
+// Changes the look of some words (one word, or every word of a caption). A field set to undefined
+// goes back to the style's own.
+export function setWordLook(
+  moves: StyleMoves,
+  starts: readonly number[],
+  patch: Partial<Record<keyof WordLook, string | undefined>>,
+): StyleMoves {
+  const words = { ...moves.words };
+  for (const start of starts) {
+    const key = String(start);
+    const next: Record<string, string | undefined> = { ...words[key], ...patch };
+    for (const field of Object.keys(next)) if (next[field] === undefined) delete next[field];
+    const parsed = wordLookSchema.safeParse(next);
+    if (parsed.success && Object.keys(parsed.data).length > 0) words[key] = parsed.data;
+    else delete words[key];
+  }
+  return { ...moves, words: Object.keys(words).length > 0 ? words : undefined };
 }
 
 // Gives a word its own colour (undefined: back to the style's colour).
@@ -342,8 +371,5 @@ export function setWordColor(
   start: number,
   color: string | undefined,
 ): StyleMoves {
-  const words = { ...moves.words };
-  if (color) words[String(start)] = { color };
-  else delete words[String(start)];
-  return { ...moves, words: Object.keys(words).length > 0 ? words : undefined };
+  return setWordLook(moves, [start], { color });
 }

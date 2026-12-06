@@ -55,9 +55,9 @@ import {
   setApart,
   setHidden,
   setSplit,
-  setWordColor,
+  setWordLook,
   shiftElement,
-  wordColorOf,
+  wordLookOf,
   withStyleMoves,
   type CaptionMoves,
   type PartId,
@@ -65,7 +65,7 @@ import {
   type MoveTarget,
   type StyleMoves,
 } from "./moves";
-import { WordColorPanel } from "./word-color-panel";
+import { WordColorPanel, type WordScope } from "./word-color-panel";
 import type { SplitBlocks } from "./caption-words";
 import { paginate } from "./paginate";
 import type { CaptionEditor } from "./remotion/captioned-video";
@@ -140,6 +140,8 @@ export function CaptionStudio({
   const [picked, setPicked] = useState<{ key: string; element: ElementId } | null>(null);
   // the word tapped twice on the video, whose colour is being chosen (its start, in ms)
   const [colorWord, setColorWord] = useState<number | null>(null);
+  // a double tap changes the word, or its whole caption
+  const [wordScope, setWordScope] = useState<WordScope>("word");
   // "this block only" is chosen by default, each time another text is picked
   const [scope, setScope] = useState<{ id: string; all: boolean }>({ id: "", all: false });
   const pickedId = picked ? `${picked.key}|${picked.element}` : "";
@@ -754,8 +756,23 @@ export function CaptionStudio({
     colorWord !== null && colorWordText !== null ? (
       <WordColorPanel
         word={colorWordText}
-        color={wordColorOf(styleMoves, colorWord)}
-        onColor={(color) => updateMoves(setWordColor(freshMoves() ?? {}, colorWord, color), 0)}
+        look={wordLookOf(styleMoves, colorWord)}
+        hasBand={Boolean(
+          current.rows?.band.box ??
+            current.emphasis.box ??
+            current.base.box ??
+            current.closing?.box,
+        )}
+        scope={wordScope}
+        onScope={setWordScope}
+        onChange={(patch) => {
+          const caption = pages.find((page) => page.words.some((one) => one.start === colorWord));
+          const starts =
+            wordScope === "caption" && caption
+              ? caption.words.map((one) => one.start)
+              : [colorWord];
+          updateMoves(setWordLook(freshMoves() ?? {}, starts, patch), 0);
+        }}
         onDone={() => setColorWord(null)}
       />
     ) : (

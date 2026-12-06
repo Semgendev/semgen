@@ -402,12 +402,26 @@
     "drawerClose": "صغّر اللوحة",
     "tabsLabel": "أدوات المحرر",
     "wordColor": {
-      "title": "لون «{word}»",
-      "hint": "انقر مرتين على كلمة في الفيديو لتغيير لونها.",
+      "title": "تعديل «{word}»",
+      "hint": "انقر مرتين على كلمة في الفيديو لتغيير لونها أو خطها أو شريطها.",
       "custom": "لون آخر",
       "reset": "لون النمط",
       "done": "تم",
-      "swatch": "اللون {color}"
+      "swatch": "اللون {color}",
+      "scopeLabel": "تطبيق على",
+      "scopeWord": "هذه الكلمة",
+      "scopeCaption": "الجملة كاملة",
+      "colorTitle": "لون النص",
+      "bandTitle": "لون الشريط",
+      "fontTitle": "الخط",
+      "fontReset": "خط النمط"
+    },
+    "fontGroups": {
+      "serif": "مذيّل",
+      "sans": "بلا تذييل",
+      "display": "ملصق",
+      "script": "خط يدوي",
+      "mono": "أحادي المسافة"
     }
   },
   "export": {

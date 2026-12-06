@@ -402,12 +402,26 @@
     "drawerClose": "Paneli küçült",
     "tabsLabel": "Düzenleyici araçları",
     "wordColor": {
-      "title": "“{word}” rengi",
-      "hint": "Rengini değiştirmek için videodaki bir kelimeye iki kez dokun.",
+      "title": "“{word}” düzenle",
+      "hint": "Rengini, yazı tipini veya bandını değiştirmek için videodaki bir kelimeye iki kez dokun.",
       "custom": "Başka renk",
-      "reset": "Stil rengi",
+      "reset": "Stilin rengi",
       "done": "Tamam",
-      "swatch": "Renk {color}"
+      "swatch": "Renk {color}",
+      "scopeLabel": "Uygula",
+      "scopeWord": "Bu kelime",
+      "scopeCaption": "Tüm cümle",
+      "colorTitle": "Metin rengi",
+      "bandTitle": "Bant rengi",
+      "fontTitle": "Yazı tipi",
+      "fontReset": "Stilin yazı tipi"
+    },
+    "fontGroups": {
+      "serif": "Serifli",
+      "sans": "Serifsiz",
+      "display": "Afiş",
+      "script": "El yazısı",
+      "mono": "Mono"
     }
   },
   "export": {
