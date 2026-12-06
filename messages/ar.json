@@ -642,7 +642,16 @@
     "layouts": {
       "full": "ملء الشاشة",
       "card": "بطاقة صورة",
-      "split": "النصف العلوي"
+      "split": "النصف العلوي",
+      "band": "شريط علوي",
+      "side": "بطاقة جانبية",
+      "corner": "صورة دائرية",
+      "window": "نافذة",
+      "leak": "وميض ضوئي",
+      "circle": "دائرة",
+      "editorial": "مجلة",
+      "object": "ورق مربعات",
+      "mono": "أبيض وأسود"
     },
     "errors": {
       "unsupported_type": "صيغة غير مدعومة (JPG وPNG وWebP وMP4 وMOV وWebM).",

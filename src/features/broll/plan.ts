@@ -6,8 +6,36 @@ import { z } from "zod";
 // media list and where they go. Times are in ms of the SOURCE video, like the captions, so the
 // auto-edit's cuts never move a picture away from the words it illustrates.
 
-export const BROLL_LAYOUTS = ["full", "card", "split"] as const;
+// Twelve layouts, taken from the reference edits Ashanti gave (docs/features/broll-catalogue.md).
+export const BROLL_LAYOUTS = [
+  "full", // hard cut to the media, full screen, slow push-in
+  "card", // framed photo card over the speaker, slightly turned
+  "split", // the media on top, the speaker below, soft seam
+  "band", // a band at the top, melting into the video; the speaker stays seen
+  "side", // a rounded card next to the face, springs in from the side
+  "corner", // a round inset in a top corner (picture in picture)
+  "window", // a rounded window that unfolds from a line, on the blurred speaker
+  "leak", // a warm light leak flashes, the media is behind it
+  "circle", // an iris opens on a paper background; the words are written around it
+  "editorial", // a magazine page: headline (the key word), photo, small words
+  "object", // the photo on squared paper: small words above, the key word big below
+  "mono", // black and white photo melting into white, the key word above it
+] as const;
 export type BrollLayout = (typeof BROLL_LAYOUTS)[number];
+
+// layouts that show the spoken words themselves, on a light page: the captions step aside
+export const TEXT_LAYOUTS: readonly BrollLayout[] = ["circle", "editorial", "object", "mono"];
+export function ownsWords(layout: BrollLayout): boolean {
+  return TEXT_LAYOUTS.includes(layout);
+}
+
+// what suits a media by its shape, best first (used to vary the layouts)
+const LANDSCAPE_FIT: readonly BrollLayout[] = [
+  "full", "window", "editorial", "band", "mono", "leak", "object", "card", "circle", "split",
+];
+const PORTRAIT_FIT: readonly BrollLayout[] = [
+  "full", "side", "object", "circle", "leak", "card", "corner", "split", "mono", "editorial",
+];
 
 export const BROLL_IMAGE_TYPES = {
   jpg: "image/jpeg",
@@ -60,6 +88,8 @@ export const brollPlacementSchema = z.object({
   start: z.number().int().min(0),
   end: z.number().int().min(1),
   layout: z.enum(BROLL_LAYOUTS),
+  // when the key word is said (source ms): the text layouts write it big
+  key: z.number().int().min(0).optional(),
 });
 export type BrollPlacement = z.infer<typeof brollPlacementSchema>;
 
@@ -155,7 +185,8 @@ export function sanitizePlacements(
       Math.max(Math.round(one.end), start + MIN_SHOT_MS),
     );
     if (end - start < Math.min(MIN_SHOT_MS, longest)) continue;
-    kept.push({ ...one, start, end });
+    const { key, ...rest } = one;
+    kept.push(key !== undefined && key >= start - 400 && key < end ? { ...rest, start, end, key } : { ...rest, start, end });
   }
   return kept;
 }
@@ -221,15 +252,29 @@ export function sentencesOf(
   return sentences;
 }
 
-export const BROLL_SYSTEM = `You are a senior short-form video editor. A person talks to the camera. The user gave you their own photos and video clips (b-roll), shown as numbered images. Decide where each one goes, so that it illustrates exactly what is being said at that moment, like a professional editor.
+export const BROLL_SYSTEM = `You are a senior short-form video editor (motion design level, not a template app). A person talks to the camera. The user gave you their own photos and video clips (b-roll), shown as numbered images. Decide where each one goes, so that it lands exactly on the word that names what it shows.
 
 Rules:
 - Each media is used once (twice only if it clearly fits two different moments). A media that fits nothing may be skipped.
 - Never cover the first sentence (the hook shows the speaker). Keep the speaker on screen most of the time: at most one b-roll every ~6 seconds.
-- Pick the sentence where the thing in the picture is named or described.
-- layout: "full" = the media fills the screen (landscapes, places, products, action, screen recordings); "card" = a framed photo card over the speaker (portraits, people, documents, archive photos, screenshots, logos); "split" = the media in the top half, the speaker below (a vertical clip, or when the speaker's reaction matters).
+- Pick the sentence where the thing in the picture is named or described, and the key word: the exact word of that sentence (copied as written) on which the picture must appear.
+- Vary the layouts like a real edit: never the same layout twice in a row, mix full-screen moments with lighter ones that keep the face visible.
 
-Answer with JSON only, no prose: {"placements":[{"media":<media number>,"sentence":<sentence number>,"layout":"full"|"card"|"split"}]}`;
+Layouts:
+- "full": hard cut, the media fills the screen. Action, places, products, screen recordings.
+- "window": a rounded window unfolds over the blurred speaker. Landscape photos and clips, screenshots.
+- "split": the media on top, the speaker below. When the speaker's reaction matters.
+- "band": a band at the top, the speaker stays fully seen. Wide scenery, logos, skylines.
+- "side": a rounded card next to the face. Portraits, people, phone screenshots, book or product covers.
+- "corner": a small round inset in a corner. A face, a logo, a detail; short mentions.
+- "card": a white-framed photo card, slightly turned. Memories, archive photos, documents.
+- "leak": a warm light flash reveals the media full screen. Emotional or turning-point moments.
+- "circle": an iris opens on a paper page, the words written around it. Objects, faces, icons.
+- "editorial": a magazine page with the key word as headline. Statements, numbers, news, products.
+- "object": the photo on squared paper, small words above, the key word big below. Objects, ideas, cut-outs on plain backgrounds.
+- "mono": black and white photo melting into white, the key word above. Concepts, people, crowds, serious moments.
+
+Answer with JSON only, no prose: {"placements":[{"media":<media number>,"sentence":<sentence number>,"word":"<key word>","layout":"<layout>"}]}`;
 
 export function brollUserPrompt(
   sentences: readonly Sentence[],
@@ -241,7 +286,7 @@ export function brollUserPrompt(
   );
   const list = media.map(
     (one, index) =>
-      `media ${index}: ${one.kind}${one.kind === "video" && one.durationMs ? ` (${(one.durationMs / 1000).toFixed(1)}s)` : ""}, ${one.width}x${one.height}, file "${one.name}"`,
+      `media ${index}: ${one.kind}${one.kind === "video" && one.durationMs ? ` (${(one.durationMs / 1000).toFixed(1)}s)` : ""}, ${one.width}x${one.height}${one.height > one.width ? " (vertical)" : ""}, file "${one.name}"`,
   );
   return `The images above are the media, in this order:\n${list.join("\n")}\n\nWhat is said, sentence by sentence:\n${lines.join("\n")}`;
 }
@@ -252,17 +297,58 @@ const answerSchema = z.object({
       z.object({
         media: z.number().int().min(0),
         sentence: z.number().int().min(0),
+        word: z.string().max(60).optional().catch(undefined),
         layout: z.enum(BROLL_LAYOUTS).catch("full"),
       }),
     )
     .max(100),
 });
 
-// Claude's answer → placements on the sentences it chose (null = not usable).
+type TimedWord = { text: string; start: number; end: number };
+
+// a word without its case, accents and punctuation: "Eiffel." = "eiffel", "Été" = "ete"
+export function plainWord(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+// The word of a sentence that Claude named (or the start of a several-word name), null if absent.
+export function findKeyWord(
+  words: readonly TimedWord[],
+  sentence: Sentence,
+  key: string | undefined,
+): TimedWord | null {
+  if (!key) return null;
+  const wanted = key.split(/\s+/).map(plainWord).filter(Boolean);
+  if (wanted.length === 0) return null;
+  const inside = words.filter((word) => word.start >= sentence.start && word.end <= sentence.end);
+  const plain = inside.map((word) => plainWord(word.text));
+  for (let at = 0; at < inside.length; at++) {
+    if (wanted.every((one, offset) => plain[at + offset] === one)) return inside[at] ?? null;
+  }
+  // a close form ("photos" for "photo"): same beginning of at least 4 letters
+  const first = wanted[0] ?? "";
+  const close = plain.findIndex(
+    (one) =>
+      one.length >= 4 && first.length >= 4 && (one.startsWith(first) || first.startsWith(one)),
+  );
+  return close >= 0 ? (inside[close] ?? null) : null;
+}
+
+// the picture lands a hair before the word (the eye reads it as "on" the word)
+export const KEY_LEAD_MS = 100;
+// and stays until the end of the sentence, a little after
+export const SENTENCE_TAIL_MS = 250;
+
+// Claude's answer → placements on the words it chose (null = not usable). words = the transcript.
 export function parseBrollAnswer(
   text: string,
   sentences: readonly Sentence[],
   media: readonly BrollMedia[],
+  words: readonly TimedWord[] = [],
 ): BrollPlacement[] | null {
   const json = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
   if (!json) return null;
@@ -279,18 +365,57 @@ export function parseBrollAnswer(
     const item = media[one.media];
     const sentence = sentences[one.sentence];
     if (!item || !sentence) continue;
-    // starts a little after the sentence does (the word is heard, then seen)
-    const start = sentence.start + Math.min(300, (sentence.end - sentence.start) / 4);
+    const key = findKeyWord(words, sentence, one.word);
+    // on the key word; without one, a little after the sentence starts (the word is heard, then seen)
+    const start = key
+      ? Math.max(0, key.start - KEY_LEAD_MS)
+      : sentence.start + Math.min(300, (sentence.end - sentence.start) / 4);
     const end = Math.max(
-      start + MIN_SHOT_MS + 300,
-      Math.min(sentence.end + 200, start + MAX_SHOT_MS),
+      start + MIN_SHOT_MS + 600,
+      Math.min(sentence.end + SENTENCE_TAIL_MS, start + MAX_SHOT_MS),
     );
     placements.push({
       media: item.id,
       start: Math.round(start),
       end: Math.round(end),
       layout: one.layout,
+      ...(key ? { key: key.start } : {}),
     });
   }
   return placements;
+}
+
+// Never the same layout twice in a row, nor the same one over and over: a repeated layout is
+// replaced by the one that suits the media best among the least used. Order kept.
+export function varyLayouts(
+  placements: readonly BrollPlacement[],
+  media: readonly BrollMedia[],
+): BrollPlacement[] {
+  const byId = new Map(media.map((one) => [one.id, one]));
+  const used = new Map<BrollLayout, number>();
+  const result: BrollPlacement[] = [];
+  for (const one of placements) {
+    const previous = result[result.length - 1]?.layout;
+    const item = byId.get(one.media);
+    const fit = item && item.height > item.width ? PORTRAIT_FIT : LANDSCAPE_FIT;
+    const tooOften = (used.get(one.layout) ?? 0) >= 2;
+    const twoPages = previous !== undefined && ownsWords(previous) && ownsWords(one.layout);
+    let layout = one.layout;
+    if (layout === previous || tooOften || twoPages) {
+      const fewest = Math.min(...fit.map((candidate) => used.get(candidate) ?? 0));
+      layout =
+        fit.find(
+          (candidate) =>
+            candidate !== previous &&
+            (used.get(candidate) ?? 0) === fewest &&
+            // two light pages in a row read as one: alternate with the speaker's own picture
+            !(previous && ownsWords(previous) && ownsWords(candidate)),
+        ) ??
+        fit.find((candidate) => candidate !== previous) ??
+        layout;
+    }
+    used.set(layout, (used.get(layout) ?? 0) + 1);
+    result.push({ ...one, layout });
+  }
+  return result;
 }

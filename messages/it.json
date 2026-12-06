@@ -642,7 +642,16 @@
     "layouts": {
       "full": "Schermo intero",
       "card": "Cartolina",
-      "split": "Metà superiore"
+      "split": "Metà superiore",
+      "band": "Fascia in alto",
+      "side": "Scheda laterale",
+      "corner": "Medaglione",
+      "window": "Finestra",
+      "leak": "Lampo di luce",
+      "circle": "Cerchio",
+      "editorial": "Rivista",
+      "object": "Carta a quadretti",
+      "mono": "Bianco e nero"
     },
     "errors": {
       "unsupported_type": "Formato non supportato (JPG, PNG, WebP, MP4, MOV, WebM).",

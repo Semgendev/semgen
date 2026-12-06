@@ -642,7 +642,16 @@
     "layouts": {
       "full": "Plein écran",
       "card": "Carte photo",
-      "split": "Moitié haute"
+      "split": "Moitié haute",
+      "band": "Bandeau",
+      "side": "Carte à côté",
+      "corner": "Médaillon",
+      "window": "Fenêtre",
+      "leak": "Flash lumineux",
+      "circle": "Cercle",
+      "editorial": "Magazine",
+      "object": "Papier quadrillé",
+      "mono": "Noir et blanc"
     },
     "errors": {
       "unsupported_type": "Format non pris en charge (JPG, PNG, WebP, MP4, MOV, WebM).",

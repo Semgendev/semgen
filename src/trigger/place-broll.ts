@@ -9,6 +9,7 @@ import {
   resolveBroll,
   sanitizePlacements,
   sentencesOf,
+  varyLayouts,
   type Broll,
 } from "@/features/broll/plan";
 import { signBrollUrls } from "@/features/broll/urls";
@@ -106,13 +107,16 @@ export const placeBroll = task({
           system: BROLL_SYSTEM,
           user: brollUserPrompt(sentences, media),
           imageUrls,
-          maxTokens: 1_500,
+          maxTokens: 2_000,
           model: BROLL_MODEL,
         });
-        const placed = truncated ? null : parseBrollAnswer(text, sentences, media);
+        const placed = truncated ? null : parseBrollAnswer(text, sentences, media, words.data);
         if (placed) {
           const durationMs = Math.round((project.duration_s ?? 0) * 1000);
-          const placements = sanitizePlacements(placed, broll.media, durationMs);
+          const placements = varyLayouts(
+            sanitizePlacements(placed, broll.media, durationMs),
+            broll.media,
+          );
           await finish({ ...broll, placements, status: "ready" });
           logger.info("B-roll placed", { media: media.length, placements: placements.length });
           return { placements: placements.length };

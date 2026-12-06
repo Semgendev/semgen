@@ -642,7 +642,16 @@
     "layouts": {
       "full": "पूरी स्क्रीन",
       "card": "फ़ोटो कार्ड",
-      "split": "ऊपरी आधा"
+      "split": "ऊपरी आधा",
+      "band": "ऊपरी पट्टी",
+      "side": "बगल का कार्ड",
+      "corner": "गोल चित्र",
+      "window": "खिड़की",
+      "leak": "रोशनी की चमक",
+      "circle": "वृत्त",
+      "editorial": "पत्रिका",
+      "object": "ग्राफ़ पेपर",
+      "mono": "श्वेत-श्याम"
     },
     "errors": {
       "unsupported_type": "यह फ़ॉर्मेट समर्थित नहीं है (JPG, PNG, WebP, MP4, MOV, WebM)।",

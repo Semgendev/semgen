@@ -17,7 +17,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
-import { BrollLayer, type BrollProps } from "../../broll/remotion/broll-layer";
+import { BrollLayer, CaptionVeil, type BrollProps } from "../../broll/remotion/broll-layer";
 import { applyWordLook } from "../word-look";
 import { readableStyle, sceneLumaAt, type SceneLuma } from "../readable";
 import type { EditedTimeline } from "../../edit/edited";
@@ -1937,6 +1937,8 @@ export function CaptionedVideo({
   scene,
   broll,
 }: CaptionedVideoProps) {
+  // the words the text layouts of the b-roll write themselves
+  const spokenWords = useMemo(() => pages.flatMap((page) => page.words), [pages]);
   // Same layers and values as the export (src/remotion/root.tsx), so that the preview is what will
   // be downloaded.
   return (
@@ -1954,17 +1956,19 @@ export function CaptionedVideo({
         />
       ) : null}
       {broll && broll.placements.length > 0 ? (
-        <BrollLayer {...broll} segments={edit?.segments} />
+        <BrollLayer {...broll} segments={edit?.segments} words={spokenWords} />
       ) : null}
-      <CaptionLayer
-        pages={pages}
-        style={style}
-        moves={moves}
-        editor={editor}
-        segments={edit?.segments}
-        face={fit === "blur" ? null : reframe}
-        scene={scene}
-      />
+      <CaptionVeil placements={broll?.placements ?? []} segments={edit?.segments}>
+        <CaptionLayer
+          pages={pages}
+          style={style}
+          moves={moves}
+          editor={editor}
+          segments={edit?.segments}
+          face={fit === "blur" ? null : reframe}
+          scene={scene}
+        />
+      </CaptionVeil>
     </AbsoluteFill>
   );
 }

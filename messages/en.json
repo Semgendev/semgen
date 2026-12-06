@@ -642,7 +642,16 @@
     "layouts": {
       "full": "Full screen",
       "card": "Photo card",
-      "split": "Top half"
+      "split": "Top half",
+      "band": "Top band",
+      "side": "Side card",
+      "corner": "Round inset",
+      "window": "Window",
+      "leak": "Light leak",
+      "circle": "Circle",
+      "editorial": "Magazine",
+      "object": "Grid paper",
+      "mono": "Black & white"
     },
     "errors": {
       "unsupported_type": "Unsupported format (JPG, PNG, WebP, MP4, MOV, WebM).",

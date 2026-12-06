@@ -642,7 +642,16 @@
     "layouts": {
       "full": "Skrini nzima",
       "card": "Kadi ya picha",
-      "split": "Nusu ya juu"
+      "split": "Nusu ya juu",
+      "band": "Utepe wa juu",
+      "side": "Kadi ya pembeni",
+      "corner": "Duara dogo",
+      "window": "Dirisha",
+      "leak": "Mwako wa mwanga",
+      "circle": "Duara",
+      "editorial": "Jarida",
+      "object": "Karatasi ya miraba",
+      "mono": "Nyeusi na nyeupe"
     },
     "errors": {
       "unsupported_type": "Muundo hautumiki (JPG, PNG, WebP, MP4, MOV, WebM).",

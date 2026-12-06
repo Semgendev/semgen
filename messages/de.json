@@ -642,7 +642,16 @@
     "layouts": {
       "full": "Vollbild",
       "card": "Fotokarte",
-      "split": "Obere Hälfte"
+      "split": "Obere Hälfte",
+      "band": "Oberes Band",
+      "side": "Seitenkarte",
+      "corner": "Rundes Bild",
+      "window": "Fenster",
+      "leak": "Lichtblitz",
+      "circle": "Kreis",
+      "editorial": "Magazin",
+      "object": "Karopapier",
+      "mono": "Schwarzweiß"
     },
     "errors": {
       "unsupported_type": "Format nicht unterstützt (JPG, PNG, WebP, MP4, MOV, WebM).",

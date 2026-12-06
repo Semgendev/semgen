@@ -642,7 +642,16 @@
     "layouts": {
       "full": "Ecrã inteiro",
       "card": "Cartão de foto",
-      "split": "Metade de cima"
+      "split": "Metade de cima",
+      "band": "Faixa superior",
+      "side": "Cartão lateral",
+      "corner": "Medalhão",
+      "window": "Janela",
+      "leak": "Flash de luz",
+      "circle": "Círculo",
+      "editorial": "Revista",
+      "object": "Papel quadriculado",
+      "mono": "Preto e branco"
     },
     "errors": {
       "unsupported_type": "Formato não suportado (JPG, PNG, WebP, MP4, MOV, WebM).",

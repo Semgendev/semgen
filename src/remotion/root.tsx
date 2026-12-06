@@ -15,7 +15,7 @@ import { Watermark } from "../features/captions/remotion/watermark";
 import { EditedVideo } from "../features/edit/remotion/edited-video";
 import { previewSoundUrl } from "../features/edit/sounds";
 import { brollPlacementSchema } from "../features/broll/plan";
-import { BrollLayer } from "../features/broll/remotion/broll-layer";
+import { BrollLayer, CaptionVeil } from "../features/broll/remotion/broll-layer";
 import { resolveSceneLuma } from "../features/captions/readable";
 import { resolveFaceTrack } from "../features/reframe/track";
 
@@ -36,6 +36,11 @@ function ExportVideo(props: ExportProps) {
     const parsed = brollPlacementSchema.array().safeParse(props.broll?.placements);
     return parsed.success ? parsed.data : [];
   }, [props.broll?.placements]);
+  // the words the text layouts of the b-roll write themselves (none when the video goes out alone)
+  const spokenWords = useMemo(
+    () => (props.captions === "none" ? [] : pages.flatMap((page) => page.words)),
+    [props.captions, pages],
+  );
   return (
     <AbsoluteFill>
       <EditedVideo
@@ -50,17 +55,20 @@ function ExportVideo(props: ExportProps) {
           placements={placements}
           sources={props.broll.sources}
           segments={edit?.segments}
+          words={spokenWords}
         />
       ) : null}
       {props.captions === "none" ? null : (
-        <CaptionLayer
-          pages={pages}
-          style={style}
-          moves={moves}
-          segments={edit?.segments}
-          face={track && props.source ? { track, source: props.source } : null}
-          scene={scene}
-        />
+        <CaptionVeil placements={placements} segments={edit?.segments}>
+          <CaptionLayer
+            pages={pages}
+            style={style}
+            moves={moves}
+            segments={edit?.segments}
+            face={track && props.source ? { track, source: props.source } : null}
+            scene={scene}
+          />
+        </CaptionVeil>
       )}
       {props.watermark ? <Watermark width={props.width} height={props.height} /> : null}
     </AbsoluteFill>

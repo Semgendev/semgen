@@ -642,7 +642,16 @@
     "layouts": {
       "full": "Pantalla completa",
       "card": "Tarjeta foto",
-      "split": "Mitad superior"
+      "split": "Mitad superior",
+      "band": "Banda superior",
+      "side": "Tarjeta lateral",
+      "corner": "Medallón",
+      "window": "Ventana",
+      "leak": "Destello de luz",
+      "circle": "Círculo",
+      "editorial": "Revista",
+      "object": "Papel cuadriculado",
+      "mono": "Blanco y negro"
     },
     "errors": {
       "unsupported_type": "Formato no compatible (JPG, PNG, WebP, MP4, MOV, WebM).",

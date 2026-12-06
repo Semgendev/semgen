@@ -642,7 +642,16 @@
     "layouts": {
       "full": "Tam ekran",
       "card": "Fotoğraf kartı",
-      "split": "Üst yarı"
+      "split": "Üst yarı",
+      "band": "Üst bant",
+      "side": "Yan kart",
+      "corner": "Madalyon",
+      "window": "Pencere",
+      "leak": "Işık parlaması",
+      "circle": "Daire",
+      "editorial": "Dergi",
+      "object": "Kareli kâğıt",
+      "mono": "Siyah beyaz"
     },
     "errors": {
       "unsupported_type": "Desteklenmeyen biçim (JPG, PNG, WebP, MP4, MOV, WebM).",
