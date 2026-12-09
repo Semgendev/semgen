@@ -213,7 +213,11 @@
     "share": "Teilen",
     "shareSoon": "Bald verfügbar: Schicke den Link deines Projekts an jemanden.",
     "closeEditor": "Schließen und zu meinen Projekten zurück",
-    "soon": "Bald"
+    "soon": "Bald",
+    "tabUpload": "Video hochladen",
+    "tabClips": "Clipping",
+    "clipsButton": "Clipping",
+    "modeLabel": "Was möchtest du tun?"
   },
   "appearance": {
     "breadcrumb": "Einstellungen",

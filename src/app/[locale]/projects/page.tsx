@@ -29,9 +29,18 @@ async function ProjectsContent({ locale }: { locale: string }) {
         <CardContent className="flex flex-col items-center gap-4 py-12 text-center">
           <Film className="text-text-3 size-10" aria-hidden />
           <p className="text-text-2 max-w-sm">{t("emptyList")}</p>
-          <Link href="/projects/new" className={buttonVariants()}>
-            {t("newProject")}
-          </Link>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Link href="/projects/new" className={buttonVariants()}>
+              {t("newProject")}
+            </Link>
+            <Link
+              href="/projects/new?mode=clips"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              <Scissors aria-hidden />
+              {t("clipsButton")}
+            </Link>
+          </div>
         </CardContent>
       </Card>
     );
@@ -97,9 +106,15 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-4 sm:p-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold sm:text-3xl">{t("listTitle")}</h1>
-        <Link href="/projects/new" className={buttonVariants()}>
-          {t("newProject")}
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/projects/new?mode=clips" className={buttonVariants({ variant: "outline" })}>
+            <Scissors aria-hidden />
+            {t("clipsButton")}
+          </Link>
+          <Link href="/projects/new" className={buttonVariants()}>
+            {t("newProject")}
+          </Link>
+        </div>
       </header>
       <Suspense fallback={<Skeleton className="h-48 w-full" />}>
         <ProjectsContent locale={locale} />

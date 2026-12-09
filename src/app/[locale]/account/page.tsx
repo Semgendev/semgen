@@ -1,3 +1,4 @@
+import { Scissors } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -31,6 +32,10 @@ async function AccountContent({ locale }: { locale: string }) {
         </Link>
         <Link href="/projects/new" className={buttonVariants({ variant: "default" })}>
           {tp("newProject")}
+        </Link>
+        <Link href="/projects/new?mode=clips" className={buttonVariants({ variant: "default" })}>
+          <Scissors aria-hidden />
+          {tp("clipsButton")}
         </Link>
         <Link href="/account/credits" className={buttonVariants({ variant: "outline" })}>
           {tc("viewHistory")}

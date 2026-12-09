@@ -213,7 +213,11 @@
     "share": "Condividi",
     "shareSoon": "Presto: invia il link del tuo progetto a qualcuno.",
     "closeEditor": "Chiudi e torna ai miei progetti",
-    "soon": "Presto"
+    "soon": "Presto",
+    "tabUpload": "Carica un video",
+    "tabClips": "Clipping",
+    "clipsButton": "Clipping",
+    "modeLabel": "Cosa vuoi fare?"
   },
   "appearance": {
     "breadcrumb": "Impostazioni",

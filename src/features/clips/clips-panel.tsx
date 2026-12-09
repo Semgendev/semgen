@@ -140,7 +140,7 @@ export function ClipsPanel({
       ) : null}
 
       {clipping.step === "ready" || clipping.step === "failed" ? (
-        <Link href="/projects/new" className={cn(buttonVariants({ variant: "outline" }), "self-start")}>
+        <Link href="/projects/new?mode=clips" className={cn(buttonVariants({ variant: "outline" }), "self-start")}>
           {t("again")}
         </Link>
       ) : null}

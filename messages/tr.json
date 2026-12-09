@@ -213,7 +213,11 @@
     "share": "Paylaş",
     "shareSoon": "Çok yakında: projenin bağlantısını birine gönder.",
     "closeEditor": "Kapat ve projelerime dön",
-    "soon": "Yakında"
+    "soon": "Yakında",
+    "tabUpload": "Video yükle",
+    "tabClips": "Clipping",
+    "clipsButton": "Clipping",
+    "modeLabel": "Ne yapmak istiyorsun?"
   },
   "appearance": {
     "breadcrumb": "Ayarlar",

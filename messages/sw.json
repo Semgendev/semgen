@@ -213,7 +213,11 @@
     "share": "Shiriki",
     "shareSoon": "Hivi karibuni: tuma kiungo cha mradi wako kwa mtu.",
     "closeEditor": "Funga urudi kwenye miradi yangu",
-    "soon": "Hivi karibuni"
+    "soon": "Hivi karibuni",
+    "tabUpload": "Pakia video",
+    "tabClips": "Clipping",
+    "clipsButton": "Clipping",
+    "modeLabel": "Unataka kufanya nini?"
   },
   "appearance": {
     "breadcrumb": "Mipangilio",

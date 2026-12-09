@@ -213,7 +213,11 @@
     "share": "शेयर करें",
     "shareSoon": "जल्द आ रहा है: अपने प्रोजेक्ट का लिंक किसी को भेजें।",
     "closeEditor": "बंद करें और मेरे प्रोजेक्ट पर लौटें",
-    "soon": "जल्द ही"
+    "soon": "जल्द ही",
+    "tabUpload": "वीडियो अपलोड करें",
+    "tabClips": "Clipping",
+    "clipsButton": "Clipping",
+    "modeLabel": "आप क्या करना चाहते हैं?"
   },
   "appearance": {
     "breadcrumb": "सेटिंग्स",
