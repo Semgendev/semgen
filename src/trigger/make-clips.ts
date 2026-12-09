@@ -27,6 +27,11 @@ import { createAssemblyAiProvider } from "@/features/transcription/providers/ass
 import type { TranscriptionProvider, TranscriptWord } from "@/features/transcription/types";
 import { AnthropicError, complete } from "@/lib/anthropic";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import {
+  downloadYoutubeAudio,
+  downloadYoutubeSection,
+  YoutubeError,
+} from "@/features/clips/youtube";
 
 const payloadSchema = z.object({ jobId: z.uuid() });
 
@@ -134,16 +139,21 @@ export const makeClips = task({
       const link = directDownloadUrl(clipping.url);
       if (!link) throw new JobError("unsupported_link");
 
-      // 1. the long video
+      // 1. the long video (YouTube: its sound only for now, the moments are fetched at step 5)
       await save({ step: "downloading" });
-      const sourcePath = join(workDir, "source");
+      const isYoutube = link.source === "youtube";
+      let sourcePath = join(workDir, "source");
       try {
-        await downloadVideo(link.url, sourcePath);
+        if (isYoutube) sourcePath = await downloadYoutubeAudio(link.url, workDir);
+        else await downloadVideo(link.url, sourcePath);
       } catch (caught) {
-        throw new JobError(caught instanceof DownloadError ? caught.code : "unreachable");
+        if (caught instanceof DownloadError || caught instanceof YoutubeError) {
+          throw new JobError(caught.code);
+        }
+        throw new JobError("unreachable");
       }
       const media = await probeMedia(sourcePath).catch(() => null);
-      if (!media || !media.width) throw new JobError("not_a_video");
+      if (!media || (!isYoutube && !media.width)) throw new JobError("not_a_video");
       if (media.durationSeconds > MAX_SOURCE_SECONDS) throw new JobError("too_long");
       if (!media.hasAudio) throw new JobError("no_audio");
       await save({ durationS: media.durationSeconds });
@@ -240,10 +250,23 @@ export const makeClips = task({
         if (insertError || !inserted) throw new JobError("unknown");
         const clipId = z.uuid().parse(inserted.id);
         const clipPath = join(workDir, `clip-${index}.mp4`);
-        await runFfmpeg(cutArgs(sourcePath, clipPath, moment.start, moment.end, 20));
-        if ((await stat(clipPath)).size > MAX_CLIP_BYTES) {
-          await runFfmpeg(cutArgs(sourcePath, clipPath, moment.start, moment.end, 27));
+        // YouTube: only this moment is downloaded, then cut like the others (from 0)
+        let input = sourcePath;
+        let [from, to] = [moment.start, moment.end];
+        if (isYoutube) {
+          try {
+            input = await downloadYoutubeSection(link.url, workDir, `yt-${index}`, from, to);
+          } catch (caught) {
+            await supabase.from("projects").update({ status: "failed" }).eq("id", clipId);
+            throw new JobError(caught instanceof YoutubeError ? caught.code : "unreachable");
+          }
+          [from, to] = [0, moment.end - moment.start];
         }
+        await runFfmpeg(cutArgs(input, clipPath, from, to, 20));
+        if ((await stat(clipPath)).size > MAX_CLIP_BYTES) {
+          await runFfmpeg(cutArgs(input, clipPath, from, to, 27));
+        }
+        if (input !== sourcePath) await rm(input, { force: true });
         const size = (await stat(clipPath)).size;
         const info = await probeMedia(clipPath);
         const key = `${job.user_id}/${clipId}/source.mp4`;

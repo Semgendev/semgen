@@ -50,3 +50,5 @@
 - MIT / ISC : conserver la mention de copyright et le texte de la licence dans le code copié.
 - OFL : usage commercial permis ; interdit de revendre la police seule.
 - Remotion : licence payante si l'équipe dépasse 3 personnes.
+| yt-dlp (paquet pip, sans les exécutables tout-en-un qui contiennent du code GPL) | dernière version à chaque déploiement Trigger (testé 2026.12.06) | Unlicense (domaine public) — vérifié avec `pip show` le 2026-12-09 | https://github.com/yt-dlp/yt-dlp | 2026-12-09 | `trigger.config.ts` (image du serveur), `src/features/clips/youtube.ts` |
+| yt-dlp-ejs (résolution des défis du lecteur YouTube, exécutée par Node) | dernière version à chaque déploiement | Unlicense (contient meriyah ISC + astring MIT) | https://github.com/yt-dlp/ejs | 2026-12-09 | `trigger.config.ts` |

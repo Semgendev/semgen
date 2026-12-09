@@ -43,6 +43,7 @@ export function ClipsPanel({
   const knownErrors = [
     "unsupported_link",
     "not_public",
+    "youtube_blocked",
     "too_large",
     "too_long",
     "no_audio",

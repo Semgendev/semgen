@@ -10,6 +10,7 @@ import {
   sentencesOf,
   wordsOfMoment,
 } from "@/features/clips/plan";
+import { youtubeErrorCode } from "@/features/clips/youtube";
 
 // 40 sentences of 3 words, one every 4 s (each sentence lasts 3 s)
 const words = Array.from({ length: 40 }, (_, sentence) =>
@@ -23,19 +24,46 @@ const sentences = sentencesOf(words);
 
 describe("clipping", () => {
   it("turns a shared Drive or Dropbox link into the file itself, refuses anything else", () => {
-    expect(directDownloadUrl("https://drive.google.com/file/d/1AbCdEfGhIjKlMn/view?usp=sharing")).toEqual({
+    expect(
+      directDownloadUrl("https://drive.google.com/file/d/1AbCdEfGhIjKlMn/view?usp=sharing"),
+    ).toEqual({
       url: "https://drive.usercontent.google.com/download?id=1AbCdEfGhIjKlMn&export=download&confirm=t",
       source: "drive",
     });
-    expect(directDownloadUrl("https://drive.google.com/open?id=1AbCdEfGhIjKlMn")?.source).toBe("drive");
-    expect(directDownloadUrl("https://www.dropbox.com/scl/fi/abc/podcast.mp4?rlkey=x&dl=0")?.url).toBe(
-      "https://www.dropbox.com/scl/fi/abc/podcast.mp4?rlkey=x&dl=1",
+    expect(directDownloadUrl("https://drive.google.com/open?id=1AbCdEfGhIjKlMn")?.source).toBe(
+      "drive",
     );
+    expect(
+      directDownloadUrl("https://www.dropbox.com/scl/fi/abc/podcast.mp4?rlkey=x&dl=0")?.url,
+    ).toBe("https://www.dropbox.com/scl/fi/abc/podcast.mp4?rlkey=x&dl=1");
     expect(directDownloadUrl("https://www.youtube.com/watch?v=abc")).toBeNull();
     expect(directDownloadUrl("http://drive.google.com/file/d/1AbCdEfGhIjKlMn/view")).toBeNull();
-    expect(directDownloadUrl("https://user:pw@drive.google.com/file/d/1AbCdEfGhIjKlMn/view")).toBeNull();
+    expect(
+      directDownloadUrl("https://user:pw@drive.google.com/file/d/1AbCdEfGhIjKlMn/view"),
+    ).toBeNull();
     expect(directDownloadUrl("https://169.254.169.254/latest/meta-data")).toBeNull();
     expect(directDownloadUrl("not a link")).toBeNull();
+  });
+
+  it("keeps only the id of a YouTube link and rebuilds the address", () => {
+    const watch = { url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", source: "youtube" };
+    expect(directDownloadUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s&list=PL1")).toEqual(
+      watch,
+    );
+    expect(directDownloadUrl("https://youtu.be/dQw4w9WgXcQ?si=abc")).toEqual(watch);
+    expect(directDownloadUrl("https://m.youtube.com/watch?v=dQw4w9WgXcQ")).toEqual(watch);
+    expect(directDownloadUrl("https://www.youtube.com/shorts/dQw4w9WgXcQ")).toEqual(watch);
+    expect(directDownloadUrl("https://www.youtube.com/live/dQw4w9WgXcQ")).toEqual(watch);
+    expect(directDownloadUrl("https://www.youtube.com/watch?v=--exec=rm")).toBeNull();
+    expect(directDownloadUrl("https://www.youtube.com/playlist?list=PL123")).toBeNull();
+    expect(directDownloadUrl("https://evil-youtube.com/watch?v=dQw4w9WgXcQ")).toBeNull();
+  });
+
+  it("turns what yt-dlp says into a reason the user can act on", () => {
+    expect(youtubeErrorCode("ERROR: Sign in to confirm you're not a bot")).toBe("youtube_blocked");
+    expect(youtubeErrorCode("ERROR: [youtube] x: Private video")).toBe("not_public");
+    expect(youtubeErrorCode("ERROR: Sign in to confirm your age")).toBe("not_public");
+    expect(youtubeErrorCode("ERROR: unable to download webpage")).toBe("unreachable");
   });
 
   it("only ever reaches Google and Dropbox hosts (redirects included)", () => {
@@ -47,7 +75,11 @@ describe("clipping", () => {
   });
 
   it("accepts 1 to 10 clips of a listed length only", () => {
-    const ok = { url: "https://drive.google.com/file/d/1AbCdEfGhIjKlMn/view", count: 5, lengthS: 30 };
+    const ok = {
+      url: "https://drive.google.com/file/d/1AbCdEfGhIjKlMn/view",
+      count: 5,
+      lengthS: 30,
+    };
     expect(clipRequestSchema.safeParse(ok).success).toBe(true);
     expect(clipRequestSchema.safeParse({ ...ok, count: 11 }).success).toBe(false);
     expect(clipRequestSchema.safeParse({ ...ok, lengthS: 31 }).success).toBe(false);

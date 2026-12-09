@@ -68,7 +68,7 @@ export function ClipForm() {
             type="url"
             inputMode="url"
             autoComplete="off"
-            placeholder="https://drive.google.com/file/d/…"
+            placeholder="https://youtube.com/watch?v=…"
             value={url}
             onChange={(event) => {
               setUrl(event.target.value);
@@ -82,6 +82,7 @@ export function ClipForm() {
         <p id="clip-url-help" className={cn("text-sm", supported ? "text-text-2" : "text-danger")}>
           {supported ? t("linkHelp") : t("errors.unsupported_link")}
         </p>
+        <p className="text-text-3 text-xs">{t("rightsHelp")}</p>
       </div>
 
       <div className="flex flex-col gap-2">

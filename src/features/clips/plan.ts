@@ -78,12 +78,10 @@ const ALLOWED_SUFFIXES = [".googleusercontent.com", ".dropboxusercontent.com"];
 
 export function isAllowedHost(hostname: string): boolean {
   const host = hostname.toLowerCase();
-  return (
-    ALLOWED_HOSTS.includes(host) || ALLOWED_SUFFIXES.some((suffix) => host.endsWith(suffix))
-  );
+  return ALLOWED_HOSTS.includes(host) || ALLOWED_SUFFIXES.some((suffix) => host.endsWith(suffix));
 }
 
-export type LinkSource = "drive" | "dropbox";
+export type LinkSource = "drive" | "dropbox" | "youtube";
 
 // The link the user pasted → the address that gives the file itself, or null (not supported).
 export function directDownloadUrl(raw: string): { url: string; source: LinkSource } | null {
@@ -95,6 +93,17 @@ export function directDownloadUrl(raw: string): { url: string; source: LinkSourc
   }
   if (link.protocol !== "https:" || link.username || link.password || link.port) return null;
   const host = link.hostname.toLowerCase();
+  // YouTube: only the video id is kept, the address is rebuilt (yt-dlp never sees what was pasted)
+  if (["www.youtube.com", "youtube.com", "m.youtube.com", "youtu.be"].includes(host)) {
+    const id =
+      host === "youtu.be"
+        ? link.pathname.slice(1).split("/")[0]
+        : link.pathname === "/watch"
+          ? link.searchParams.get("v")
+          : /^\/(shorts|live|embed)\/([\w-]{11})/.exec(link.pathname)?.[2];
+    if (!id || !/^[\w-]{11}$/.test(id)) return null;
+    return { url: `https://www.youtube.com/watch?v=${id}`, source: "youtube" };
+  }
   if (host === "drive.google.com" || host === "docs.google.com") {
     // /file/d/<id>/view, /open?id=<id>, /uc?id=<id>
     const id = /\/file\/d\/([\w-]{10,})/.exec(link.pathname)?.[1] ?? link.searchParams.get("id");

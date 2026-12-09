@@ -667,7 +667,8 @@
     "formTitle": "Des clips à partir d'un lien",
     "formSubtitle": "Colle le lien d'une longue vidéo : l'IA trouve les meilleurs moments, les découpe et prépare les sous-titres de chaque clip.",
     "link": "Lien de la vidéo",
-    "linkHelp": "Google Drive ou Dropbox, partagé avec « Tous les utilisateurs disposant du lien ». Jusqu'à 2 heures.",
+    "linkHelp": "YouTube, Google Drive ou Dropbox (partagé avec « Tous les utilisateurs disposant du lien »). Jusqu'à 2 heures.",
+    "rightsHelp": "Utilise seulement des vidéos qui t'appartiennent ou que tu as le droit de réutiliser.",
     "count": "Nombre de clips",
     "fewer": "Un clip de moins",
     "more": "Un clip de plus",
@@ -688,8 +689,8 @@
     "waitHelp": "Tu peux fermer cette page : les clips apparaîtront ici et dans tes projets.",
     "again": "Faire d'autres clips",
     "errors": {
-      "unsupported_link": "Ce lien n'est pas pris en charge. Colle un lien Google Drive ou Dropbox.",
-      "not_public": "La vidéo n'est pas accessible. Partage-la avec « Tous les utilisateurs disposant du lien », puis réessaie.",
+      "unsupported_link": "Ce lien n'est pas pris en charge. Colle un lien YouTube, Google Drive ou Dropbox.",
+      "not_public": "La vidéo n'est pas accessible (privée, réservée aux membres, limitée par l'âge ou lien non partagé). Vérifie-la, puis réessaie.",
       "too_large": "Vidéo trop lourde (4 Go au maximum).",
       "too_long": "Vidéo trop longue (2 heures au maximum).",
       "no_audio": "Cette vidéo n'a pas de son : impossible de trouver les meilleurs moments.",
@@ -700,7 +701,8 @@
       "unauthorized": "Connecte-toi pour créer des clips.",
       "already_running": "Des clips sont déjà en cours de préparation. Attends qu'ils soient prêts.",
       "daily_limit": "Tu as atteint la limite du jour (5 demandes de clips).",
-      "unknown": "Une erreur est survenue. Réessaie."
+      "unknown": "Une erreur est survenue. Réessaie.",
+      "youtube_blocked": "YouTube a refusé le téléchargement pour le moment. Réessaie plus tard, ou envoie la vidéo par Google Drive."
     }
   }
 }
