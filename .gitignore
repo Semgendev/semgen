@@ -29,3 +29,4 @@ npm-debug.log*
 
 # Result videos for Ashanti (local only)
 /VIDEOS-RESULTATS/
+public/_dev/

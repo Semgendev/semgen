@@ -16,6 +16,19 @@ export function isBrowserSafe(info: MediaInfo, sourceKey: string): boolean {
   return !isHdr(info);
 }
 
+// A phone on a mobile network plays at most about this much without stopping (bits per second).
+export const PREVIEW_MAX_BITRATE = 3_500_000;
+
+// True when the source itself is light enough to be played in the editor on a phone. A phone video
+// is often 1080p at 15–20 Mb/s: played as is, it stalls, repeats its first half second and loses
+// the sound at the cuts (Ashanti, 2026-12-09). The export never reads the preview: no quality lost.
+export function isLightForPhones(info: MediaInfo, sizeBytes: number | null): boolean {
+  const shortSide = Math.min(info.width ?? 0, info.height ?? 0);
+  if (shortSide > PREVIEW_SHORT_SIDE) return false;
+  if (sizeBytes === null || info.durationSeconds <= 0) return true;
+  return (sizeBytes * 8) / info.durationSeconds <= PREVIEW_MAX_BITRATE;
+}
+
 export function isHdr(info: MediaInfo): boolean {
   return info.colorTransfer !== null && HDR_TRANSFERS.has(info.colorTransfer);
 }

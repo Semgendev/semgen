@@ -156,21 +156,46 @@ export function EditedVideo({
       />
     );
   } else {
-    videos = segments.map((segment, index) => {
+    const spanOf = (index: number) => {
+      const segment = segments[index]!;
       const from = Math.round((segment.outStart / 1000) * fps);
       const next = segments[index + 1];
       const end = next
         ? Math.round((next.outStart / 1000) * fps)
         : Math.round(((segment.outStart + segment.srcEnd - segment.srcStart) / 1000) * fps);
-      const length = Math.max(1, end - from);
+      return { from, length: Math.max(1, end - from) };
+    };
+    // The preview plays the cuts with 2 video elements only, used in turn: the one on screen and the
+    // next segment's, already loaded and sought. A phone browser may refuse the sound of a newly made
+    // element (Remotion then mutes it for good) and makes each new one load again: one per segment
+    // gave silent stretches and captions frozen at every cut. The export renders frames, one each.
+    let shown: number[];
+    if (pauseWhenBuffering) {
+      let current = segments.findIndex((_, index) => {
+        const { from, length } = spanOf(index);
+        return frame < from + length;
+      });
+      if (current < 0) current = segments.length - 1;
+      // always slot 0 then slot 1 in the page: a <video> moved in the page is paused by the browser
+      shown = [current, current + 1]
+        .filter((index) => index < segments.length)
+        .sort((a, b) => (a % 2) - (b % 2));
+    } else {
+      shown = segments.map((_, index) => index);
+    }
+    videos = shown.map((index) => {
+      const segment = segments[index]!;
+      const { from, length } = spanOf(index);
       // 2-frame fades at every cut: no click in the sound
       const volume = (f: number) => Math.max(0, Math.min(1, (f + 1) / 2, (length - f) / 2));
       return (
         <Sequence
-          key={`${segment.srcStart}-${segment.srcEnd}`}
+          // preview: the same 2 slots (React keeps their <video>); export: one per segment
+          key={pauseWhenBuffering ? `slot-${index % 2}` : `${segment.srcStart}-${segment.srcEnd}`}
           from={from}
           durationInFrames={length}
-          premountFor={Math.round(PREMOUNT_S * fps)}
+          // preview: the next segment stays mounted (hidden, sought to its start) until its turn
+          premountFor={pauseWhenBuffering ? Math.max(1, from) : Math.round(PREMOUNT_S * fps)}
         >
           <VideoLayers
             src={src}
