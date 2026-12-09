@@ -562,6 +562,8 @@
     "magicHelp": "Cuts silences, hesitations and bad takes, then adds zooms, transitions and sounds. Fine-tune everything below.",
     "magicButton": "Edit my video in 1 click",
     "needsText": "Transcribe the video first: the edit is based on the words.",
+    "magicWaiting": "Editing as soon as the text is ready…",
+    "magicTranscribesFirst": "The transcription starts first (1 credit per minute), then the edit happens by itself.",
     "saving": "Saving…",
     "saved": "Saved",
     "saveFailed": "Could not save. Try again.",

@@ -25,7 +25,7 @@ const OPEN_SHARE = 0.56;
 const MAX_SHARE = 0.8;
 // a move shorter than this is a tap (a tab), not a drag
 const DRAG_START_PX = 6;
-const SNAP_MS = 260;
+const SNAP_MS = 200;
 
 const PHONE = "(max-width: 1023px)";
 
@@ -175,6 +175,7 @@ export function StudioDrawer({
 
   return (
     <div
+      data-studio-drawer
       className={cn(
         "max-lg:bg-surface/80 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:h-(--sheet-h,5.5rem) max-lg:rounded-b-none max-lg:border-x-0 max-lg:border-b-0 max-lg:pb-[env(safe-area-inset-bottom)] max-lg:shadow-[0_-8px_30px_-12px_var(--overlay)] max-lg:backdrop-blur-xl",
         className,

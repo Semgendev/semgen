@@ -562,6 +562,8 @@
     "magicHelp": "Taglia silenzi, esitazioni e riprese sbagliate, poi aggiunge zoom, transizioni e suoni. Poi regoli tutto qui sotto.",
     "magicButton": "Monta il mio video in 1 clic",
     "needsText": "Prima trascrivi il video: il montaggio si basa sulle parole.",
+    "magicWaiting": "Montaggio appena il testo è pronto…",
+    "magicTranscribesFirst": "Prima parte la trascrizione (1 credito al minuto), poi il montaggio si fa da solo.",
     "saving": "Salvataggio…",
     "saved": "Salvato",
     "saveFailed": "Salvataggio non riuscito. Riprova.",

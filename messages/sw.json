@@ -562,6 +562,8 @@
     "magicHelp": "Hukata ukimya, kusita na marudio mabaya, kisha huongeza zoom, mipito na sauti. Rekebisha kila kitu hapa chini.",
     "magicButton": "Hariri video yangu kwa mbofyo 1",
     "needsText": "Kwanza nakili video kwa maandishi: uhariri unategemea maneno.",
+    "magicWaiting": "Uhariri utafanyika maandishi yakiwa tayari…",
+    "magicTranscribesFirst": "Unukuzi huanza kwanza (salio 1 kwa dakika), kisha uhariri hufanyika wenyewe.",
     "saving": "Inahifadhi…",
     "saved": "Imehifadhiwa",
     "saveFailed": "Imeshindwa kuhifadhi. Jaribu tena.",

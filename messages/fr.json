@@ -562,6 +562,8 @@
     "magicHelp": "Coupe les blancs, les hésitations et les prises ratées, puis ajoute zooms, transitions et sons. Tout se règle ensuite ci-dessous.",
     "magicButton": "Monter ma vidéo en 1 clic",
     "needsText": "Transcris d’abord la vidéo : le montage s’appuie sur les mots.",
+    "magicWaiting": "Montage prévu dès que le texte est prêt…",
+    "magicTranscribesFirst": "La transcription est lancée d’abord (1 crédit par minute), puis le montage se fait tout seul.",
     "saving": "Enregistrement…",
     "saved": "Enregistré",
     "saveFailed": "Échec de l’enregistrement. Réessaie.",
@@ -605,13 +607,13 @@
     "transitions": {
       "off": "Aucune",
       "auto": "Variées (auto)",
-      "punch": "Punch",
+      "punch": "Coup de poing",
       "flash": "Flash",
       "blur": "Flou",
       "whip": "Glissé rapide",
-      "glitch": "Glitch"
+      "glitch": "Bug numérique"
     },
-    "soundTitle": "Sound design",
+    "soundTitle": "Effets sonores",
     "soundHelp": "Des sons discrets suivent les transitions, les zooms et l’arrivée des textes.",
     "soundToggle": "Ajouter des effets sonores",
     "soundVolume": "Volume des effets",

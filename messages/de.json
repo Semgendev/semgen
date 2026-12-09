@@ -562,6 +562,8 @@
     "magicHelp": "Schneidet Pausen, Füllwörter und misslungene Takes heraus und fügt Zooms, Übergänge und Sounds hinzu. Unten lässt sich alles anpassen.",
     "magicButton": "Mein Video mit 1 Klick schneiden",
     "needsText": "Transkribiere zuerst das Video: Der Schnitt basiert auf den Wörtern.",
+    "magicWaiting": "Schnitt, sobald der Text fertig ist…",
+    "magicTranscribesFirst": "Zuerst startet die Transkription (1 Credit pro Minute), dann schneidet sich das Video von selbst.",
     "saving": "Wird gespeichert…",
     "saved": "Gespeichert",
     "saveFailed": "Speichern fehlgeschlagen. Versuch es noch einmal.",

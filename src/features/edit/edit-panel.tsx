@@ -45,6 +45,7 @@ export function EditPanel({
   words,
   durationMs,
   saveState,
+  onMagicWithoutText,
 }: {
   plan: EditPlan;
   onChange: (plan: EditPlan) => void;
@@ -52,6 +53,9 @@ export function EditPanel({
   words: WordTiming[];
   durationMs: number;
   saveState: "idle" | "saving" | "saved" | "error";
+  // no transcript yet: the one-click edit starts the transcription, then edits when the text is
+  // there (null while that is under way); without it, the button waits for the text
+  onMagicWithoutText?: (() => void) | null;
 }) {
   const t = useTranslations("edit");
   const player = usePlayerControls();
@@ -59,6 +63,7 @@ export function EditPanel({
   const summary = useMemo(() => summarize(plan, durationMs), [plan, durationMs]);
   const analyzed = plan.analyzed || plan.cuts.length > 0;
   const canAnalyze = words.length > 0 && durationMs > 0;
+  const magicFirstTranscribes = !canAnalyze && onMagicWithoutText !== undefined;
 
   function listen(cut: EditCut) {
     player.seek(Math.max(0, cut.start - LISTEN_BEFORE_MS), true);
@@ -79,14 +84,22 @@ export function EditPanel({
         </div>
         <Button
           type="button"
-          disabled={!canAnalyze}
-          onClick={() => onChange(magicEdit(plan, words, durationMs))}
+          disabled={magicFirstTranscribes ? !onMagicWithoutText : !canAnalyze}
+          onClick={() =>
+            magicFirstTranscribes
+              ? onMagicWithoutText?.()
+              : onChange(magicEdit(plan, words, durationMs))
+          }
           className="min-h-11"
         >
           <Wand2 className="size-4" aria-hidden="true" />
-          {t("magicButton")}
+          {magicFirstTranscribes && !onMagicWithoutText ? t("magicWaiting") : t("magicButton")}
         </Button>
-        {!canAnalyze ? <p className="text-text-3 text-xs">{t("needsText")}</p> : null}
+        {!canAnalyze ? (
+          <p className="text-text-3 text-xs">
+            {magicFirstTranscribes ? t("magicTranscribesFirst") : t("needsText")}
+          </p>
+        ) : null}
         <p aria-live="polite" className="text-text-3 min-h-4 text-xs">
           {saveState === "saving"
             ? t("saving")

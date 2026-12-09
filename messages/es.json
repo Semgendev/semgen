@@ -562,6 +562,8 @@
     "magicHelp": "Corta los silencios, las dudas y las tomas fallidas, y añade zooms, transiciones y sonidos. Luego ajústalo todo abajo.",
     "magicButton": "Editar mi vídeo en 1 clic",
     "needsText": "Primero transcribe el vídeo: la edición se basa en las palabras.",
+    "magicWaiting": "Montaje en cuanto el texto esté listo…",
+    "magicTranscribesFirst": "Primero se inicia la transcripción (1 crédito por minuto) y luego el montaje se hace solo.",
     "saving": "Guardando…",
     "saved": "Guardado",
     "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",

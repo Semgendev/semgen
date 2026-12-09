@@ -35,7 +35,8 @@ export const MIN_PUNCH_GAP_MS = 2500;
 // A cut shorter than this is a plain jump cut (hidden by the zoom), not a transition.
 export const TRANSITION_MIN_CUT_MS = 700;
 export const TRANSITION_MIN_GAP_MS = 3000;
-export const TRANSITION_MS = 280;
+// quick: Ashanti found them too slow (2026-12-09)
+export const TRANSITION_MS = 180;
 // Sounds closer than this would blur into one another: the later one is dropped.
 const SOUND_GAP_MS = 140;
 
@@ -213,7 +214,7 @@ const ZOOM = {
 const PUSH_MS = 6000;
 const PUNCH_IN_MS = 110;
 const PUNCH_HOLD_MS = 350;
-const PUNCH_OUT_MS = 600;
+const PUNCH_OUT_MS = 420;
 export const MAX_ZOOM = 1.35;
 
 const easeOut = (x: number) => 1 - (1 - x) ** 3;

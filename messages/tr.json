@@ -562,6 +562,8 @@
     "magicHelp": "Sessizlikleri, duraksamaları ve kötü çekimleri keser; ardından zoom, geçiş ve ses ekler. Her şeyi aşağıdan ayarla.",
     "magicButton": "Videomu 1 tıkla kurgula",
     "needsText": "Önce videoyu yazıya dök: kurgu kelimelere dayanır.",
+    "magicWaiting": "Metin hazır olur olmaz kurgu yapılacak…",
+    "magicTranscribesFirst": "Önce transkripsiyon başlar (dakika başına 1 kredi), ardından kurgu kendiliğinden yapılır.",
     "saving": "Kaydediliyor…",
     "saved": "Kaydedildi",
     "saveFailed": "Kaydedilemedi. Tekrar dene.",

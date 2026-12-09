@@ -15,6 +15,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   useTransition,
   type ReactNode,
 } from "react";
@@ -26,8 +27,11 @@ import { saveCustomColors } from "@/features/preferences/actions";
 import { MAX_CUSTOM_COLORS } from "@/features/preferences/schemas";
 
 import { usePlayerControls } from "@/features/projects/player";
+import { useRouter } from "@/i18n/routing";
 import { setEditPlan } from "@/features/edit/actions";
 import { EditPanel } from "@/features/edit/edit-panel";
+import { magicEdit } from "@/features/edit/plan-ops";
+import { startTranscription } from "@/features/transcription/actions";
 import type { EditPlan } from "@/features/edit/plan";
 import type { TranscriptWord } from "@/features/transcription/types";
 
@@ -103,6 +107,9 @@ type StudioLook = {
 
 const NO_BROLL_URLS: BrollUrls = {};
 const BROLL_POLL_MS = 2500;
+
+// sessionStorage sends no event in the same tab: the component re-reads it after its own writes
+const noSubscribe = () => () => {};
 
 export function CaptionStudio({
   projectId,
@@ -194,6 +201,39 @@ export function CaptionStudio({
       window.removeEventListener("resize", measure);
     };
   }, []);
+  // On a phone, with the drawer closed, swiping up anywhere opens it on the current tool instead of
+  // scrolling the page into an empty space (Ashanti, 2026-12-09). The drawer's own handle, a text
+  // being moved on the video and swipes down are left alone.
+  useEffect(() => {
+    if (drawerOpen || picked) return;
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    let start: { x: number; y: number } | null = null;
+    const onStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      const inDrawer =
+        event.target instanceof Element && event.target.closest("[data-studio-drawer]");
+      start =
+        touch && event.touches.length === 1 && !inDrawer
+          ? { x: touch.clientX, y: touch.clientY }
+          : null;
+    };
+    const onMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!start || !touch) return;
+      const dy = touch.clientY - start.y;
+      if (dy < -24 && Math.abs(dy) > Math.abs(touch.clientX - start.x)) {
+        event.preventDefault();
+        start = null;
+        setDrawerOpen(true);
+      }
+    };
+    window.addEventListener("touchstart", onStart, { passive: true });
+    window.addEventListener("touchmove", onMove, { passive: false });
+    return () => {
+      window.removeEventListener("touchstart", onStart);
+      window.removeEventListener("touchmove", onMove);
+    };
+  }, [drawerOpen, picked]);
   // an animation was just chosen: the settings preview plays it once (id changes at every click)
   const [replay, setReplay] = useState<{ id: number; mode: "once" | "stop" } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -285,6 +325,45 @@ export function CaptionStudio({
     recordStep(true);
     saveEdit(next, SAVE_DELAY_MS);
   }
+  // "Edit my video in 1 click" before any transcript: the transcription is started, and the edit is
+  // made as soon as the words arrive (kept across a reload of the page, per project)
+  const magicKey = `semgen:magic-after-text:${projectId}`;
+  const [, setMagicVersion] = useState(0);
+  const magicPending = useSyncExternalStore(
+    noSubscribe,
+    () => window.sessionStorage.getItem(magicKey) !== null,
+    () => false,
+  );
+  const setMagicPending = (on: boolean) => {
+    if (on) window.sessionStorage.setItem(magicKey, "1");
+    else window.sessionStorage.removeItem(magicKey);
+    setMagicVersion((version) => version + 1);
+  };
+  const router = useRouter();
+  function magicAfterText() {
+    setMagicPending(true);
+    void startTranscription(projectId, null).then((result) => {
+      // already running counts too: the edit waits for it
+      if (!result.ok && result.code !== "already_running") {
+        setMagicPending(false);
+        setTab("transcription");
+      }
+      router.refresh();
+    });
+  }
+  function applyMagicEdit() {
+    setMagicPending(false);
+    changeEdit(magicEdit(editPlan, sourceWords, durationMs));
+    setTab("edit");
+  }
+  useEffect(() => {
+    if (!magicPending || sourceWords.length === 0 || durationMs <= 0) return;
+    // right after this render (the words just arrived), not inside it
+    const timer = window.setTimeout(applyMagicEdit, 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the words arrive
+  }, [magicPending, sourceWords]);
+
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // the change waiting for its save (they are grouped a moment after the last one)
@@ -896,6 +975,9 @@ export function CaptionStudio({
                 words={sourceWords}
                 durationMs={durationMs}
                 saveState={editSave}
+                onMagicWithoutText={
+                  transcriptionSlot === null ? undefined : magicPending ? null : magicAfterText
+                }
               />
               <div className="border-border mt-6 border-t pt-5">
                 <BrollPanel
