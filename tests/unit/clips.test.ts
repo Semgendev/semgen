@@ -10,7 +10,7 @@ import {
   sentencesOf,
   wordsOfMoment,
 } from "@/features/clips/plan";
-import { youtubeErrorCode } from "@/features/clips/youtube";
+import { PLAYER_CLIENTS, runYtdlp, YoutubeError, youtubeErrorCode } from "@/features/clips/youtube";
 
 // 40 sentences of 3 words, one every 4 s (each sentence lasts 3 s)
 const words = Array.from({ length: 40 }, (_, sentence) =>
@@ -122,5 +122,39 @@ describe("clipping", () => {
 
   it("falls back on nothing for an unknown request", () => {
     expect(resolveClipping({ v: 2 })).toBeNull();
+  });
+});
+
+describe("YouTube players fallback", () => {
+  it("tries the next player when YouTube refuses one", async () => {
+    const tried: (string | null)[] = [];
+    await runYtdlp([], async (_args, client) => {
+      tried.push(client);
+      if (tried.length < 2) throw new YoutubeError("youtube_blocked");
+    });
+    expect(tried).toEqual(PLAYER_CLIENTS.slice(0, 2));
+  });
+
+  it("stops at once on a private video and reports the last refusal", async () => {
+    let calls = 0;
+    await expect(
+      runYtdlp([], async () => {
+        calls += 1;
+        throw new YoutubeError("not_public");
+      }),
+    ).rejects.toMatchObject({ code: "not_public" });
+    expect(calls).toBe(1);
+    await expect(
+      runYtdlp([], async () => {
+        throw new YoutubeError("youtube_blocked", "Sign in to confirm you're not a bot");
+      }),
+    ).rejects.toMatchObject({ code: "youtube_blocked" });
+  });
+});
+
+describe("youtubeErrorCode", () => {
+  it("does not take a missing format for a private video", () => {
+    expect(youtubeErrorCode("ERROR: Requested format is not available.")).toBe("unreachable");
+    expect(youtubeErrorCode("ERROR: This video is not available")).toBe("not_public");
   });
 });

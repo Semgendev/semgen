@@ -147,6 +147,8 @@ export const makeClips = task({
         if (isYoutube) sourcePath = await downloadYoutubeAudio(link.url, workDir);
         else await downloadVideo(link.url, sourcePath);
       } catch (caught) {
+        if (caught instanceof YoutubeError)
+          logger.warn("YouTube download failed", { error: caught.message });
         if (caught instanceof DownloadError || caught instanceof YoutubeError) {
           throw new JobError(caught.code);
         }
@@ -168,7 +170,9 @@ export const makeClips = task({
       });
       if (reserveError) {
         throw new JobError(
-          reserveError.message.includes("insufficient_credits") ? "insufficient_credits" : "unknown",
+          reserveError.message.includes("insufficient_credits")
+            ? "insufficient_credits"
+            : "unknown",
         );
       }
       creditsReserved = cost;
@@ -177,8 +181,19 @@ export const makeClips = task({
       await save({ step: "transcribing" });
       const audioPath = join(workDir, "audio.m4a");
       await runFfmpeg([
-        "-y", "-i", sourcePath, "-vn", "-ac", "1", "-ar", "16000",
-        "-c:a", "aac", "-b:a", "32k", audioPath,
+        "-y",
+        "-i",
+        sourcePath,
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "32k",
+        audioPath,
       ]);
       const { error: audioError } = await supabase.storage
         .from("videos")
@@ -221,7 +236,13 @@ export const makeClips = task({
           });
           moments = answer.truncated
             ? null
-            : parseClipsAnswer(answer.text, sentences, clipping.count, clipping.lengthS, durationMs);
+            : parseClipsAnswer(
+                answer.text,
+                sentences,
+                clipping.count,
+                clipping.lengthS,
+                durationMs,
+              );
           if (moments && moments.length === 0) moments = null;
         } catch (caught) {
           logger.warn("Clip choice failed", { attempt, error: String(caught) });
@@ -257,6 +278,7 @@ export const makeClips = task({
           try {
             input = await downloadYoutubeSection(link.url, workDir, `yt-${index}`, from, to);
           } catch (caught) {
+            logger.warn("YouTube section failed", { error: String(caught) });
             await supabase.from("projects").update({ status: "failed" }).eq("id", clipId);
             throw new JobError(caught instanceof YoutubeError ? caught.code : "unreachable");
           }
@@ -314,9 +336,17 @@ export const makeClips = task({
           tasks.trigger("create-working-copy", { projectId: clipId }),
           tasks.trigger("track-faces", { projectId: clipId }),
           transcript ? tasks.trigger("pick-key-words", { transcriptId: transcript.id }) : null,
-        ]).catch((cause: unknown) => logger.warn("Clip follow-up not started", { cause: String(cause) }));
+        ]).catch((cause: unknown) =>
+          logger.warn("Clip follow-up not started", { cause: String(cause) }),
+        );
 
-        made.push({ projectId: clipId, start: moment.start, end: moment.end, title, score: moment.score });
+        made.push({
+          projectId: clipId,
+          start: moment.start,
+          end: moment.end,
+          title,
+          score: moment.score,
+        });
         await save({ clips: made });
         await updateJob({ progress: Math.round(68 + (30 * (index + 1)) / moments.length) });
       }
@@ -324,9 +354,17 @@ export const makeClips = task({
       await save({ step: "ready" });
       await supabase
         .from("projects")
-        .update({ status: "ready", detected_language: result.language, duration_s: media.durationSeconds })
+        .update({
+          status: "ready",
+          detected_language: result.language,
+          duration_s: media.durationSeconds,
+        })
         .eq("id", job.project_id);
-      await updateJob({ status: "succeeded", progress: 100, finished_at: new Date().toISOString() });
+      await updateJob({
+        status: "succeeded",
+        progress: 100,
+        finished_at: new Date().toISOString(),
+      });
       return { clips: made.length, credits: cost };
     } catch (caught) {
       const code = caught instanceof JobError ? caught.code : "unknown";
@@ -338,7 +376,11 @@ export const makeClips = task({
       await supabase.storage.from("videos").remove([audioKey]);
       await save({ step: "failed" });
       await supabase.from("projects").update({ status: "failed" }).eq("id", job.project_id);
-      await updateJob({ status: "failed", error_code: code, finished_at: new Date().toISOString() });
+      await updateJob({
+        status: "failed",
+        error_code: code,
+        finished_at: new Date().toISOString(),
+      });
       return { failed: true, code };
     } finally {
       await rm(workDir, { recursive: true, force: true });
