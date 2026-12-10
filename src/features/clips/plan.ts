@@ -165,6 +165,20 @@ const answerSchema = z.object({
 export type ClipMoment = { start: number; end: number; title: string; score: number };
 
 // a clip starts a hair before its first word and breathes a little after its last one
+// Price of clipping (Ashanti's decision, 2026-12-10): the whole video is analysed, but only the
+// chosen clips are paid, with the usual rule: 1 credit per started minute of each clip.
+export function clipsCost(moments: readonly { start: number; end: number }[]): number {
+  return moments.reduce(
+    (sum, moment) => sum + Math.max(1, Math.ceil((moment.end - moment.start) / 60_000)),
+    0,
+  );
+}
+
+// checked before the (paid) transcription: at least 1 credit per clip asked
+export function clipsMinimumCost(count: number): number {
+  return Math.max(1, count);
+}
+
 export const CLIP_LEAD_MS = 150;
 export const CLIP_TAIL_MS = 400;
 

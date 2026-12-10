@@ -10,6 +10,7 @@ import {
   sentencesOf,
   wordsOfMoment,
 } from "@/features/clips/plan";
+import { clipsCost, clipsMinimumCost } from "@/features/clips/plan";
 import { PLAYER_CLIENTS, runYtdlp, YoutubeError, youtubeErrorCode } from "@/features/clips/youtube";
 
 // 40 sentences of 3 words, one every 4 s (each sentence lasts 3 s)
@@ -156,5 +157,19 @@ describe("youtubeErrorCode", () => {
   it("does not take a missing format for a private video", () => {
     expect(youtubeErrorCode("ERROR: Requested format is not available.")).toBe("unreachable");
     expect(youtubeErrorCode("ERROR: This video is not available")).toBe("not_public");
+  });
+});
+
+describe("clipping price", () => {
+  it("charges only the chosen clips, 1 credit per started minute of each", () => {
+    expect(
+      clipsCost([
+        { start: 0, end: 30_000 },
+        { start: 100_000, end: 130_000 },
+        { start: 500_000, end: 590_000 },
+      ]),
+    ).toBe(4);
+    expect(clipsCost([])).toBe(0);
+    expect(clipsMinimumCost(3)).toBe(3);
   });
 });

@@ -9,6 +9,8 @@ import { downloadVideo, DownloadError } from "@/features/clips/download";
 import {
   CLIPS_MODEL,
   CLIPS_SYSTEM,
+  clipsCost,
+  clipsMinimumCost,
   clipsUserPrompt,
   directDownloadUrl,
   evenMoments,
@@ -22,7 +24,7 @@ import {
 } from "@/features/clips/plan";
 import { runFfmpeg } from "@/features/media/ffmpeg";
 import { probeMedia } from "@/features/media/probe";
-import { buildSegments, transcriptionCost } from "@/features/transcription/logic";
+import { buildSegments } from "@/features/transcription/logic";
 import { createAssemblyAiProvider } from "@/features/transcription/providers/assemblyai";
 import type { TranscriptionProvider, TranscriptWord } from "@/features/transcription/types";
 import { AnthropicError, complete } from "@/lib/anthropic";
@@ -161,21 +163,15 @@ export const makeClips = task({
       await save({ durationS: media.durationSeconds });
       await updateJob({ progress: 15 });
 
-      // 2. credits: the usual rule, 1 per started minute of what is transcribed
-      const cost = transcriptionCost(media.durationSeconds);
-      const { error: reserveError } = await supabase.rpc("reserve_credits", {
-        p_user_id: job.user_id,
-        p_job_id: jobId,
-        p_amount: cost,
-      });
-      if (reserveError) {
-        throw new JobError(
-          reserveError.message.includes("insufficient_credits")
-            ? "insufficient_credits"
-            : "unknown",
-        );
-      }
-      creditsReserved = cost;
+      // 2. credits: only the chosen clips are paid (taken at step 4); here, just make sure the
+      // balance can pay for them before the transcription costs anything
+      const { data: ledger, error: ledgerError } = await supabase
+        .from("credit_ledger")
+        .select("delta")
+        .eq("user_id", job.user_id);
+      if (ledgerError) throw new JobError("unknown");
+      const balance = (ledger ?? []).reduce((sum, row) => sum + Number(row.delta), 0);
+      if (balance < clipsMinimumCost(clipping.count)) throw new JobError("insufficient_credits");
 
       // 3. the sound alone (small: 2 h ≈ 29 MB), sent to the transcription
       await save({ step: "transcribing" });
@@ -251,6 +247,22 @@ export const makeClips = task({
       }
       moments ??= evenMoments(sentences, clipping.count, clipping.lengthS);
       if (moments.length === 0) throw new JobError("no_moment");
+
+      // the price, now known: 1 credit per started minute of each chosen clip
+      const cost = clipsCost(moments);
+      const { error: reserveError } = await supabase.rpc("reserve_credits", {
+        p_user_id: job.user_id,
+        p_job_id: jobId,
+        p_amount: cost,
+      });
+      if (reserveError) {
+        throw new JobError(
+          reserveError.message.includes("insufficient_credits")
+            ? "insufficient_credits"
+            : "unknown",
+        );
+      }
+      creditsReserved = cost;
       await updateJob({ progress: 68 });
 
       // 5. one project per moment: its video, its captions, then the usual background steps

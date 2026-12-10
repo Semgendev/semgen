@@ -34,6 +34,7 @@
 | Sous-titres animés (transcription + export) | 1 / minute |
 | Traduction des sous-titres | 1 / minute / langue |
 | Montage automatique | 1 / minute |
+| Clipping depuis un lien (décision 2026-12-10) | 1 / minute commencée de chaque clip retenu ; analyse de la vidéo longue offerte (≈ 0,15–0,40 $ absorbés par vidéo de 1–2 h, 5 demandes/jour max) |
 | Doublage | 20 / minute / langue |
 | Recadrage automatique (suivi du sujet) | +1 / minute / format |
 | Recadrage manuel | gratuit |
