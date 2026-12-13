@@ -404,7 +404,8 @@
       "right": "A la derecha",
       "reset": "Volver a su sitio",
       "apart": "Mantener este bloque aparte",
-      "done": "Listo"
+      "done": "Listo",
+      "more": "Más opciones"
     },
     "player": {
       "play": "Reproducir el vídeo",

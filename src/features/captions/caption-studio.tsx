@@ -50,7 +50,7 @@ import {
 } from "./caption-words";
 import { CaptionPlayer } from "./caption-player";
 import { applyColors, type CaptionColors } from "./colors";
-import { MovePanel } from "./move-panel";
+import { MovePanel, MoveScopeBar } from "./move-panel";
 import {
   blockKey,
   isHidden,
@@ -163,10 +163,11 @@ export function CaptionStudio({
   const [colorWord, setColorWord] = useState<number | null>(null);
   // a double tap changes the word, or its whole caption
   const [wordScope, setWordScope] = useState<WordScope>("word");
-  // "this block only" is chosen by default, each time another text is picked
-  const [scope, setScope] = useState<{ id: string; all: boolean }>({ id: "", all: false });
+  // "every block" is chosen by default (all the captions follow the one moved, as in CapCut), each
+  // time another text is picked; "this block only" is one tap away at the top of the move window
+  const [scope, setScope] = useState<{ id: string; all: boolean }>({ id: "", all: true });
   const pickedId = picked ? `${picked.key}|${picked.element}` : "";
-  const everyBlock = scope.id === pickedId && scope.all;
+  const everyBlock = scope.id === pickedId ? scope.all : true;
   const setEveryBlock = (all: boolean) => setScope({ id: pickedId, all });
   // the moves as they were when the drag started (the drag gives a distance from there)
   const dragBase = useRef<StyleMoves | undefined | null>(null);
@@ -176,7 +177,10 @@ export function CaptionStudio({
   const studio = useRef<HTMLDivElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pickedBefore, setPickedBefore] = useState(false);
-  const panelOpen = picked !== null || colorWord !== null;
+  // A word's colour opens the drawer. A text picked to be moved does not on a phone: the video stays
+  // big (a smaller video made the text hard to see) and a bar above it gives the choice "every
+  // block / this block only"; its button opens the drawer with the other controls.
+  const panelOpen = colorWord !== null;
   if (panelOpen !== pickedBefore) {
     setPickedBefore(panelOpen);
     if (panelOpen) setDrawerOpen(true);
@@ -1041,6 +1045,17 @@ export function CaptionStudio({
       >
         {/* on a phone the name takes room above the video: it is shown on a computer only */}
         <div className="w-full shrink-0 max-lg:hidden">{titleSlot}</div>
+        {picked && pickedInfo && colorWord === null ? (
+          <div className="w-full lg:hidden">
+            <MoveScopeBar
+              kind={pickedInfo.kind}
+              everyBlock={everyBlock}
+              apart={isApart(styleMoves, picked.key)}
+              onEveryBlock={setEveryBlock}
+              onMore={() => setDrawerOpen(true)}
+            />
+          </div>
+        ) : null}
         <CaptionPlayer
           src={src}
           style={current}

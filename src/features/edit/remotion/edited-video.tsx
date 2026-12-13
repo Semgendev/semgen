@@ -59,6 +59,11 @@ function VideoLayers({
   // inside a segment the frame counts from the segment's start: the source moment adds its trim
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
+  // Preview: Remotion adds "#t=<start>,<end>" to the address of each segment's video. The 2 reused
+  // <video> elements would then get a new address at every cut, and the browser loads the whole
+  // file again (blank picture, then the player jumps back: a word heard several times). An address
+  // that already has a "#" is left as it is, so it never changes. The export renders frames: untouched.
+  const shownSrc = pauseWhenBuffering && !src.includes("#") ? `${src}#t=0` : src;
   const crop =
     reframe && !blur
       ? cropAround(
@@ -72,7 +77,7 @@ function VideoLayers({
       {blur ? (
         <AbsoluteFill>
           <OffthreadVideo
-            src={src}
+            src={shownSrc}
             muted
             trimBefore={trimBefore}
             style={{
@@ -94,7 +99,7 @@ function VideoLayers({
         }
       >
         <OffthreadVideo
-          src={src}
+          src={shownSrc}
           trimBefore={trimBefore}
           volume={volume}
           pauseWhenBuffering={pauseWhenBuffering}

@@ -7,6 +7,7 @@ import {
   ArrowUp,
   Combine,
   RotateCcw,
+  SlidersHorizontal,
   SquareSplitHorizontal,
   Trash2,
   X,
@@ -186,7 +187,8 @@ function Toggle({
   );
 }
 
-// "Apply to this block only" / "Apply to every block": one is always chosen (the first, by default).
+// "Every block" / "This block only": a two-way switch at the very top of the move window, so the
+// choice is seen at once. Every block is chosen by default (they all follow the one moved).
 function Scope({
   all,
   disabled,
@@ -196,11 +198,15 @@ function Scope({
   all: boolean;
   disabled: boolean;
   onChange: (all: boolean) => void;
+  // [this one only, every one]
   labels: [string, string];
 }) {
   return (
-    <div role="radiogroup" className="flex flex-col gap-2">
-      {([false, true] as const).map((value, index) => {
+    <div
+      role="radiogroup"
+      className="bg-surface-2 border-border grid grid-cols-2 gap-1 rounded-2xl border p-1"
+    >
+      {([true, false] as const).map((value) => {
         const checked = (disabled ? false : all) === value;
         return (
           <button
@@ -211,25 +217,65 @@ function Scope({
             disabled={disabled && value}
             onClick={() => onChange(value)}
             className={cn(
-              "focus-visible:ring-focus flex min-h-11 items-center gap-3 rounded-xl border px-3 text-start text-sm transition-colors outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50",
+              "focus-visible:ring-focus min-h-11 rounded-xl px-2 text-center text-sm leading-tight transition-colors outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50",
               checked
-                ? "border-brand bg-brand/10 text-text font-semibold"
-                : "border-border text-text-2 hover:border-brand-border hover:text-text",
+                ? "bg-brand text-on-brand font-semibold shadow-sm"
+                : "text-text-2 hover:text-text",
             )}
           >
-            <span
-              aria-hidden="true"
-              className={cn(
-                "flex size-4 shrink-0 items-center justify-center rounded-full border",
-                checked ? "border-brand" : "border-border",
-              )}
-            >
-              {checked ? <span className="bg-brand size-2 rounded-full" /> : null}
-            </span>
-            {labels[index]}
+            {value ? labels[1] : labels[0]}
           </button>
         );
       })}
+    </div>
+  );
+}
+
+// The scope labels of the picked text: [this one only, every one].
+function useScopeLabels(kind: "block" | PartId): [string, string] {
+  const t = useTranslations("captions.move");
+  return kind === "block"
+    ? [t("scopeOneBlock"), t("scopeAllBlocks")]
+    : kind === "text"
+      ? [t("scopeOneText"), t("scopeAllTexts")]
+      : [t("scopeOneKeyWord"), t("scopeAllKeyWords")];
+}
+
+// On a phone, touching a text keeps the video big: only this bar shows, above the video, with the
+// choice "every block / this block only" and a button for the other controls (the drawer).
+export function MoveScopeBar({
+  kind,
+  everyBlock,
+  apart,
+  onEveryBlock,
+  onMore,
+}: {
+  kind: "block" | PartId;
+  everyBlock: boolean;
+  apart: boolean;
+  onEveryBlock: (everyBlock: boolean) => void;
+  onMore: () => void;
+}) {
+  const t = useTranslations("captions.move");
+  return (
+    <div data-move-scope-bar className="flex w-full shrink-0 items-center gap-2 px-1 pb-1.5">
+      <div className="min-w-0 flex-1">
+        <Scope
+          all={everyBlock}
+          disabled={apart}
+          onChange={onEveryBlock}
+          labels={useScopeLabels(kind)}
+        />
+      </div>
+      <button
+        type="button"
+        onClick={onMore}
+        aria-label={t("more")}
+        title={t("more")}
+        className="bg-surface border-border text-text hover:text-brand focus-visible:ring-focus flex size-11 shrink-0 items-center justify-center rounded-full border shadow-sm outline-none focus-visible:ring-2"
+      >
+        <SlidersHorizontal className="size-5" aria-hidden="true" />
+      </button>
     </div>
   );
 }
@@ -306,6 +352,7 @@ export function MovePanel({
   onDone: () => void;
 }) {
   const t = useTranslations("captions.move");
+  const scopeLabels = useScopeLabels(kind);
 
   // Arrow keys move the text while the panel is open (Shift = bigger steps), Escape closes it.
   const shift = useRef(onShift);
@@ -380,6 +427,8 @@ export function MovePanel({
         </button>
       </div>
 
+      <Scope all={everyBlock} disabled={apart} onChange={onEveryBlock} labels={scopeLabels} />
+
       {kind !== "block" ? (
         <div role="group" aria-label={t("titleBlock")} className="grid grid-cols-2 gap-2">
           {(
@@ -430,21 +479,7 @@ export function MovePanel({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Scope
-          all={everyBlock}
-          disabled={apart}
-          onChange={onEveryBlock}
-          labels={
-            kind === "block"
-              ? [t("scopeOneBlock"), t("scopeAllBlocks")]
-              : kind === "text"
-                ? [t("scopeOneText"), t("scopeAllTexts")]
-                : [t("scopeOneKeyWord"), t("scopeAllKeyWords")]
-          }
-        />
-        {showApart ? <Toggle checked={apart} onChange={onApart} label={t("apart")} /> : null}
-      </div>
+      {showApart ? <Toggle checked={apart} onChange={onApart} label={t("apart")} /> : null}
     </section>
   );
 }

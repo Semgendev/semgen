@@ -2,6 +2,7 @@ import { composedStyle } from "../compose";
 import {
   useMemo,
   useRef,
+  useState,
   type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
@@ -138,8 +139,9 @@ function pickable(
     pointerEvents: !shown || (exclusive && editor.selected && !selected) ? "none" : "auto",
     cursor: selected ? "grab" : "default",
     touchAction: "none",
-    outline: selected ? `${Math.max(2, height * 0.003)}px dashed var(--color-brand)` : undefined,
-    outlineOffset: selected ? `${height * 0.008}px` : undefined,
+    // a plain frame (not dashed): seen on any video, away from the words so it never covers them
+    outline: selected ? `${Math.max(2, height * 0.003)}px solid var(--color-brand)` : undefined,
+    outlineOffset: selected ? `${height * 0.01}px` : undefined,
   };
 }
 
@@ -1658,7 +1660,64 @@ type Drag = {
   dx: number;
   dy: number;
   frame: number | null;
+  // centre of the dragged text when the drag started, in % of the frame (for the centre guides)
+  centerX: number | null;
+  centerY: number | null;
+  // which centre line the text is held on
+  snapX: boolean;
+  snapY: boolean;
 };
+
+// The text "sticks" to the centre lines of the video when it comes this close (in % of the frame):
+// it is held there a little, then goes on if the finger keeps going.
+export const SNAP_PCT = 1.6;
+
+// The move of the dragged text, held on the centre lines when it is close to them.
+export function snapToCenter(
+  centerX: number | null,
+  centerY: number | null,
+  dx: number,
+  dy: number,
+): { dx: number; dy: number; snapX: boolean; snapY: boolean } {
+  const snapX = centerX !== null && Math.abs(centerX + dx - 50) < SNAP_PCT;
+  const snapY = centerY !== null && Math.abs(centerY + dy - 50) < SNAP_PCT;
+  return {
+    dx: snapX && centerX !== null ? 50 - centerX : dx,
+    dy: snapY && centerY !== null ? 50 - centerY : dy,
+    snapX,
+    snapY,
+  };
+}
+
+// The centre lines drawn over the whole video while a dragged text is held on them.
+function CenterGuides({ x, y, thick }: { x: boolean; y: boolean; thick: number }) {
+  if (!x && !y) return null;
+  const line: CSSProperties = {
+    position: "absolute",
+    pointerEvents: "none",
+    backgroundColor: "var(--color-brand)",
+    boxShadow: "0 0 0 1px var(--color-surface)",
+    opacity: 0.95,
+  };
+  return (
+    <>
+      {x ? (
+        <div
+          aria-hidden
+          data-center-guide="x"
+          style={{ ...line, top: 0, bottom: 0, left: "50%", width: thick, marginLeft: -thick / 2 }}
+        />
+      ) : null}
+      {y ? (
+        <div
+          aria-hidden
+          data-center-guide="y"
+          style={{ ...line, left: 0, right: 0, top: "50%", height: thick, marginTop: -thick / 2 }}
+        />
+      ) : null}
+    </>
+  );
+}
 
 function elementOf(target: HTMLElement | null): { key: string; element: ElementId } | null {
   const [key, element] = target?.dataset.captionElement?.split("|") ?? [];
@@ -1687,6 +1746,17 @@ function targetOf(event: PointerEvent | MouseEvent | KeyboardEvent): HTMLElement
   return event.target instanceof Element
     ? event.target.closest<HTMLElement>("[data-caption-element]")
     : null;
+}
+
+// The moment a touched caption is drawn at: after its last word came in (all lit), before it leaves.
+export function settledMs(
+  page: Pick<CaptionPage, "start" | "end" | "words">,
+  timeMs: number,
+): number {
+  const lastStart = page.words.at(-1)?.start ?? page.start;
+  const latest = Math.max(page.start, page.end - 1);
+  const settled = Math.min(latest, lastStart + 600);
+  return Math.min(latest, Math.max(timeMs, settled));
 }
 
 // The current caption, plus the previous one while it is leaving: they cross over smoothly.
@@ -1743,6 +1813,7 @@ export function CaptionLayer({
   useFontsVersion();
   const root = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
+  const [guides, setGuides] = useState({ x: false, y: false });
   const lastTap = useRef<{ start: number; at: number } | null>(null);
 
   const blocks = visiblePageIndices(pages, timeMs, exitMs(style)).map((index) => {
@@ -1767,13 +1838,17 @@ export function CaptionLayer({
     // every colour checked against the video behind the caption (its card), while it is on screen
     const until = page.card ? (pages[page.card.last]?.end ?? page.end) : page.end;
     const placed = readableStyle(moved, sceneLumaAt(scene, since, until, y));
+    // the text touched to be moved is shown settled (every word lit, nothing leaving): it stays
+    // fully readable while it is moved, whatever moment of its animation the video is paused on
+    const first = page.card ? (pages[page.card.first] ?? page) : page;
+    const touched = editor?.selected?.key === blockKey(first);
     return (
       <PageBlock
         key={index}
         page={page}
         cardPages={page.card ? pages.slice(page.card.first, page.card.last + 1) : undefined}
         style={placed}
-        timeMs={timeMs}
+        timeMs={touched ? settledMs(page, timeMs) : timeMs}
         width={width}
         height={height}
         fps={fps}
@@ -1802,15 +1877,20 @@ export function CaptionLayer({
       </>
     );
 
-  // in % of the frame as it is shown on screen
+  // in % of the frame as it is shown on screen, held on the centre lines when close to them
   const delta = (event: PointerEvent, start: Drag) => {
     const rect = root.current?.getBoundingClientRect();
-    if (!rect || rect.width === 0 || rect.height === 0) return { dx: 0, dy: 0 };
-    return {
-      dx: ((event.clientX - start.x) / rect.width) * 100,
-      dy: ((event.clientY - start.y) / rect.height) * 100,
-    };
+    if (!rect || rect.width === 0 || rect.height === 0)
+      return { dx: 0, dy: 0, snapX: false, snapY: false };
+    return snapToCenter(
+      start.centerX,
+      start.centerY,
+      ((event.clientX - start.x) / rect.width) * 100,
+      ((event.clientY - start.y) / rect.height) * 100,
+    );
   };
+  const showGuides = (x: boolean, y: boolean) =>
+    setGuides((was) => (was.x === x && was.y === y ? was : { x, y }));
 
   return (
     <AbsoluteFill
@@ -1851,6 +1931,9 @@ export function CaptionLayer({
         event.stopPropagation();
         event.preventDefault();
         target.setPointerCapture(event.pointerId);
+        const frameBox = root.current?.getBoundingClientRect();
+        const textBox = target.getBoundingClientRect();
+        const measured = frameBox && frameBox.width > 0 && frameBox.height > 0;
         drag.current = {
           ...picked,
           x: event.clientX,
@@ -1859,6 +1942,14 @@ export function CaptionLayer({
           dx: 0,
           dy: 0,
           frame: null,
+          centerX: measured
+            ? ((textBox.left + textBox.width / 2 - frameBox.left) / frameBox.width) * 100
+            : null,
+          centerY: measured
+            ? ((textBox.top + textBox.height / 2 - frameBox.top) / frameBox.height) * 100
+            : null,
+          snapX: false,
+          snapY: false,
         };
         editor.onPick(picked.key, picked.element);
       }}
@@ -1869,7 +1960,12 @@ export function CaptionLayer({
           Math.hypot(event.clientX - current.x, event.clientY - current.y) >= DRAG_THRESHOLD_PX;
         if (!current.moved && !far) return;
         current.moved = true;
-        Object.assign(current, delta(event, current));
+        const next = delta(event, current);
+        // a short buzz on a phone when the text catches a centre line
+        if ((next.snapX && !current.snapX) || (next.snapY && !current.snapY))
+          navigator.vibrate?.(8);
+        Object.assign(current, next);
+        showGuides(next.snapX, next.snapY);
         // at most one redraw per screen refresh, however fast the pointer reports
         if (current.frame !== null) return;
         current.frame = requestAnimationFrame(() => {
@@ -1880,6 +1976,7 @@ export function CaptionLayer({
       onPointerUp={(event) => {
         const current = drag.current;
         drag.current = null;
+        showGuides(false, false);
         if (!current?.moved) return;
         if (current.frame !== null) cancelAnimationFrame(current.frame);
         const { dx, dy } = delta(event, current);
@@ -1888,6 +1985,7 @@ export function CaptionLayer({
       onPointerCancel={() => {
         const current = drag.current;
         drag.current = null;
+        showGuides(false, false);
         if (!current?.moved) return;
         if (current.frame !== null) cancelAnimationFrame(current.frame);
         // the text stays where it was last shown
@@ -1920,6 +2018,12 @@ export function CaptionLayer({
     >
       {shade}
       {blocks}
+      {/* about 2 screen pixels once the video is shown smaller than its real size */}
+      <CenterGuides
+        x={guides.x}
+        y={guides.y}
+        thick={Math.max(2, Math.min(width, height) * 0.005)}
+      />
     </AbsoluteFill>
   );
 }

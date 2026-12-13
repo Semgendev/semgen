@@ -404,7 +404,8 @@
       "right": "Right",
       "reset": "Put back in place",
       "apart": "Keep this block apart",
-      "done": "Done"
+      "done": "Done",
+      "more": "More options"
     },
     "player": {
       "play": "Play video",
