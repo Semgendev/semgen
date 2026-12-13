@@ -89,3 +89,93 @@ vérifiée ou générés, mixés ≈ −18 à −12 dB sous la voix.
    Lucide (MIT) pour les icônes d'interface.
 4. **Styles de sous-titres** A1–A8 (polices déjà présentes).
 5. **Sons d'effet** : bibliothèque à licence vérifiée, posée selon les règles tirées de l'étude.
+
+## D-bis. Règles « son selon le sens » (2026-12-13, dans le produit : `src/features/edit/sound-rules.ts`)
+
+Retour d'Ashanti : un son se place pour **ce qu'il illustre**, jamais « à chaque changement de plan ». Exemple : un texte qui s'écrit = clavier ; ce n'est pas parce qu'un plan change qu'un whoosh est justifié.
+
+| Événement | Son | Pourquoi |
+|---|---|---|
+| Transition fouettée / flou | whoosh | le mouvement est rapide |
+| Transition flash | déclencheur photo | un flash = un appareil photo |
+| Transition glitch | glitch | bug numérique |
+| Coup de zoom (punch) | impact | seulement s'il accompagne une transition « punch » |
+| B-roll plein écran / bandeau / à côté | whoosh | l'image glisse |
+| B-roll carte photo / noir et blanc | déclencheur | une photo |
+| B-roll magazine / papier quadrillé | papier | une page |
+| B-roll médaillon / cercle | pop | un objet apparaît |
+| B-roll fenêtre | clic | une fenêtre s'ouvre |
+| B-roll « light leak » | souffle | une lumière monte |
+| Mot clé « argent, prix, payer, vendre, facture, $, FCFA… » | pièces / caisse | le sens du mot |
+| Mot clé « temps, heure, jour, tard, attendre, ans… » | horloge | le sens du mot |
+| Mot clé « peur, stress, cœur… » | battement de cœur | le sens du mot |
+| Mot clé « photo, caméra, selfie » | déclencheur | le sens du mot |
+| Mot clé « idée, astuce, conseil, secret, message » | ding | le sens du mot |
+| Mot clé « écrire, texte, email, clavier » / sous-titre « machine à écrire » | clavier | le texte s'écrit |
+| Mot clé « jamais, fini, énorme, incroyable, mort » | boom grave | l'insistance |
+| Sous-titre « slam » / « split » / « flicker » | impact / glitch | le mouvement du texte |
+| Sous-titre qui apparaît en fondu, monte, etc. | **aucun son** | rien à illustrer |
+
+Ordre de priorité quand deux sons se touchent (moins de 450 ms) : transition > b-roll > sens du mot > entrée de sous-titre. Au plus ~10 sons par minute. Bibliothèque : 16 familles × 3 variantes, toutes **CC0** (Freesound, usage commercial permis) — `public/sfx/CREDITS.md`, script `scripts/fetch-sfx.mjs`. Achat d'une banque payante plus tard (décision d'Ashanti).
+
+## F. Bibliothèque COMPLÈTE des styles d'animation (à ne jamais écarter)
+
+Demande d'Ashanti (13/12) : garder **toutes** les façons d'animer vues dans ses références, chez le monteur étudié et sur Pinterest. ✅ = codé (démo v2 `src/features/motion/remotion/fr-demo.tsx` ou produit), 🔜 = à coder.
+
+### F1. Entrées de mots / sous-titres
+- ✅ Flou → net + monte + grossit légèrement (7 images, courbe « expo out »).
+- ✅ Mot clé en serif italique dans une **pastille orange qui s'ouvre de gauche à droite** (A2 version Braise).
+- ✅ Bloc **toujours centré** ; lignes décalées symétriquement à l'intérieur (règle d'Ashanti).
+- ✅ Sortie du bloc : flou + fondu + légère montée (5 images).
+- ✅ Gros titre qui se révèle du centre vers les bords (masque) + lettres qui se resserrent.
+- ✅ Gros titre « tampon » (slam : échelle 1,7 → 1 en 4 images), empilé deux fois sur une répétition.
+- ✅ Texte rempli d'un dégradé (orange Braise).
+- ✅ Chiffre qui défile (compteur, ralentit à la fin) ; pulsation quand le chiffre est répété ; soulignement dessiné.
+- 🔜 Machine à écrire lettre par lettre avec curseur (+ son clavier).
+- 🔜 Mot qui pousse les autres (typo cinétique empilée, A7).
+- 🔜 Lettres une par une avec rebond (« riseLetters »), vague, rotation 3D d'une ligne (flip), split RVB, néon qui clignote.
+- 🔜 Mot barré puis remplacé (prix barré → nouveau prix).
+- 🔜 Texte qui suit un tracé (arc, cercle autour d'un objet).
+- 🔜 Texte en contour qui défile en fond (grand mot « DROPSHIPPING » derrière).
+- 🔜 Mot surligné au marqueur (trait qui se dessine), mot entouré à la main, flèche dessinée.
+- 🔜 Emoji / icône qui remplace un mot.
+
+### F2. Caméra et vidéo de la personne
+- ✅ Jump-zoom à chaque phrase + poussée lente continue.
+- ✅ Coup de zoom (punch) avec léger dépassement (4 images).
+- ✅ Noir et blanc + vignette sur les phrases dramatiques.
+- ✅ Cadre qui **rétrécit par paliers** sur une répétition (C3), fond noir, coins arrondis.
+- ✅ **Vidéo de base floutée + assombrie** pendant qu'un panneau en verre passe devant (idée d'Ashanti).
+- 🔜 Photo / vidéo **posée sur le visage** pendant que la vidéo de base devient floue (idée d'Ashanti).
+- 🔜 Recadrage gauche / droite (la personne décalée, l'info de l'autre côté).
+- 🔜 Ralenti / accéléré (speed ramp), arrêt sur image + contour blanc (« freeze frame » détouré).
+- 🔜 Secousse de caméra (shake) sur un impact, flou de mouvement sur un zoom rapide (whip zoom).
+- 🔜 Écran partagé (2 ou 3 bandes), effet miroir, caméscope (« PLAY ▸ » + date).
+- 🔜 Lumière / light leak, grain de pellicule, aberration chromatique sur un glitch.
+
+### F3. Derrière la personne (détourage, MODNet)
+- ✅ Grand titre **derrière la tête** (le haut du crâne passe devant).
+- ✅ Cartes en verre (icône 3D + mot) qui naissent derrière la tête, flottent, puis s'envolent.
+- ✅ Objet 3D qui sonne (réveil qui vibre) à côté de la tête.
+- 🔜 B-roll (photo / vidéo) **en fond derrière la tête** : le décor est remplacé, la personne reste devant.
+- 🔜 Drapeau / carte arrondie derrière la tête qui change sur le mot (C2).
+- 🔜 « ? » 3D de part et d'autre + anneau lumineux (C2-bis).
+- 🔜 Contour lumineux autour de la personne (halo), personne en couleur sur fond noir et blanc.
+
+### F4. Pages et panneaux
+- ✅ Page papier chaude avec champ de points (les jours d'une vie) qui se remplit en vague, compteur géant en dégradé.
+- ✅ Panneau sombre en verre : grille de jours qui s'allument un par un, un jour « particulier » qui grossit avec un anneau, puis les jours qui deviennent gris (« perdue »), sablier qui se retourne.
+- ✅ Calendrier qui défile de plus en plus vite puis s'envole avec une **traînée** (images fantômes).
+- ✅ Pastille en verre avec un âge qui défile (30 → 80).
+- ✅ Démo v1 : compteur HUD, pastille « Étape », épingles + trajet, page menthe, objets flottants.
+- 🔜 B1–B14 complets dans le produit (voir section B), cartes en verre qui glissent (B10), frise 01-02-03 (B11), interface (B12), carte 3D (B13).
+- 🔜 Liste à puces qui se coche une à une (✓ + son clic), graphique en barres / courbe qui monte, camembert.
+- 🔜 Comparaison avant / après (2 colonnes, ✗ / ✓), citation encadrée, notification de téléphone.
+
+### F5. Transitions
+- ✅ Révélation de page par le bas (masque arrondi), sortie vers le haut.
+- 🔜 Whip (glisse floue), zoom à travers un objet, iris (cercle), volet, morph de forme, flash blanc, glitch, encre / papier qui se déchire, match cut sur un mouvement.
+
+### F6. Son (voir D et D-bis)
+- ✅ Démo v2 : pops (cartes), impact (titre), déclencheur (cadre qui rétrécit), montée (avant la page), tics (compteur), papier (calendrier), whoosh (envol), horloge (jours qui passent), boom (perdue / fini), tampons, ding (réveil), battement de cœur (« trop tard »).
+- ✅ Produit : règles D-bis, 16 familles de sons.

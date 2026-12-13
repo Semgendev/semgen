@@ -24,6 +24,17 @@ const TYPES = {
   glitch: { ids: [832726, 834162, 458065], maxS: 0.7, meanDb: -21, rise: false },
   tick: { ids: [380137, 641243, 883620], maxS: 0.25, meanDb: -22, rise: false },
   swell: { ids: [774635, 418724, 811715], maxS: 1.3, meanDb: -23, rise: true },
+  // 2026-12-13: sounds that MEAN something (see docs/features/motion-catalogue-v3.md, section D)
+  type: { ids: [813214, 690655, 539146], maxS: 0.7, meanDb: -25, rise: false },
+  click: { ids: [678248, 213004, 153093], maxS: 0.2, meanDb: -22, rise: false },
+  paper: { ids: [147285, 667396, 484968], maxS: 0.7, meanDb: -23, rise: false },
+  clock: { ids: [418896, 667397, 507715], maxS: 1.2, meanDb: -23, rise: false },
+  shutter: { ids: [862287, 676375, 271010], maxS: 0.5, meanDb: -21, rise: false },
+  riser: { ids: [859482, 754566, 757896], maxS: 2.0, meanDb: -23, rise: true },
+  boom: { ids: [882994, 825964, 879272], maxS: 2.2, meanDb: -17, rise: false },
+  ding: { ids: [878254, 877873, 495650], maxS: 0.9, meanDb: -22, rise: false },
+  cash: { ids: [209578, 223341, 529261], maxS: 1.2, meanDb: -21, rise: false },
+  heartbeat: { ids: [784658, 877805, 384662], maxS: 1.6, meanDb: -18, rise: false },
 };
 
 function ffmpeg(args) {

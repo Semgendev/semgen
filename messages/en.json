@@ -226,6 +226,10 @@
     "palette": "Palette",
     "paletteHint": "The visual identity of your workspace.",
     "palettes": {
+      "braise": {
+        "name": "Ember",
+        "mood": "Warm and bright"
+      },
       "cobalt": {
         "name": "Cobalt & Gold",
         "mood": "Professional and trusted"

@@ -46,3 +46,29 @@ export const FILM_FLASH_EDGE = "rgb(255 170 90 / 0)";
 // cards and objects
 export const CARD_SHADOW = "0 1.2em 3em rgb(0 0 0 / 0.35)";
 export const OBJECT_SHADOW = "drop-shadow(0 0.6em 1.2em rgb(0 0 0 / 0.35))";
+
+// v2 demo (2026-12-13): Braise oranges, frosted glass on a light wall, warm paper page, captions.
+export const EMBER = "#FF5E1A";
+export const EMBER_LIGHT = "#FF8A4C";
+export const EMBER_AMBER = "#FFB37A";
+export const EMBER_DEEP = "#D1440A";
+export const EMBER_PILL = "linear-gradient(100deg, #D1440A 0%, #FF5E1A 55%, #FF8A4C 100%)";
+export const EMBER_PILL_GLOW = "0 0.12em 0.6em rgb(255 94 26 / 0.45)";
+export const EMBER_TEXT_FILL = "linear-gradient(180deg, #FF8A4C 0%, #FF5E1A 45%, #C73E08 100%)";
+export const WHITE = "#FFFFFF";
+export const TITLE_INK = "#16110E";
+export const CAPTION_SHADOW = "0 0.04em 0.45em rgb(0 0 0 / 0.6), 0 0 0.1em rgb(0 0 0 / 0.35)";
+export const BOTTOM_SHADE = "linear-gradient(to top, rgb(12 8 6 / 0.62) 0%, rgb(12 8 6 / 0.35) 35%, rgb(12 8 6 / 0) 100%)";
+export const GLASS_FILL = "linear-gradient(160deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.58))";
+export const GLASS_EDGE = "rgb(255 255 255 / 0.9)";
+export const GLASS_DROP = "0 1.1em 2.6em rgb(40 22 10 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.95)";
+export const GLASS_DARK_FILL = "linear-gradient(160deg, rgb(28 20 15 / 0.72), rgb(14 10 8 / 0.62))";
+export const GLASS_DARK_EDGE = "rgb(255 255 255 / 0.16)";
+export const PAPER_BG = "#F7F1EA";
+export const PAPER_INK = "#1A120D";
+export const PAPER_INK_SOFT = "rgb(26 18 13 / 0.62)";
+export const PAPER_DOT = "rgb(26 18 13 / 0.1)";
+export const DAY_ON = "#FF5E1A";
+export const DAY_OFF = "rgb(255 255 255 / 0.16)";
+export const DAY_LOST = "rgb(150 140 132 / 0.55)";
+export const VIGNETTE = "radial-gradient(ellipse at 50% 42%, rgb(0 0 0 / 0) 45%, rgb(0 0 0 / 0.6) 100%)";

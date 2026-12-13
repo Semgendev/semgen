@@ -226,6 +226,10 @@
     "palette": "Palette",
     "paletteHint": "L’identité visuelle de ton espace de travail.",
     "palettes": {
+      "braise": {
+        "name": "Braise",
+        "mood": "Chaleureuse et lumineuse"
+      },
       "cobalt": {
         "name": "Cobalt & Or",
         "mood": "Pro et fiable"

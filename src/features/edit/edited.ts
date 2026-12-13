@@ -1,3 +1,4 @@
+import type { BrollPlacement } from "../broll/plan";
 import type { CaptionPage } from "../captions/paginate";
 import { entranceOf } from "../captions/motion";
 import type { CaptionStyle } from "../captions/style";
@@ -18,6 +19,7 @@ export function editedTimeline({
   durationMs,
   pages,
   style,
+  broll = [],
 }: {
   // projects.edit_plan as stored (checked here)
   editPlan: unknown;
@@ -25,6 +27,8 @@ export function editedTimeline({
   // the captions, in the time of the source video
   pages: CaptionPage[];
   style: Pick<CaptionStyle, "animation" | "seed">;
+  // the b-roll shown (source time), for its sounds
+  broll?: readonly Pick<BrollPlacement, "start" | "layout">[];
 }): EditedTimeline | null {
   const plan = resolveEditPlan(editPlan);
   if (!hasEdit(plan) || durationMs <= 0) return null;
@@ -36,6 +40,7 @@ export function editedTimeline({
         plan,
         segments,
         pages: pages.map((page) => ({ ...page, entrance: entranceOf(page, style) })),
+        broll: [...broll],
       })
     : null;
   if (!motion && isUncut(segments, durationMs)) return null;

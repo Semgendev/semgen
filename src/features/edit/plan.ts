@@ -50,10 +50,9 @@ export const editPlanSchema = z.object({
 });
 export type EditPlan = z.infer<typeof editPlanSchema>;
 
-// Sound design is switched off everywhere (panel, preview, export) until it is redone properly
-// from Ashanti's reference videos (2026-12-05: the first version was not good enough). The stored
-// choice is kept, so nothing is lost when it comes back.
-export const SOUND_DESIGN_ENABLED = false;
+// Sound design: back on 2026-12-13, redone with meaning-driven rules (sound-rules.ts). Kept as a
+// switch to turn it off everywhere (panel, preview, export) at once if needed.
+export const SOUND_DESIGN_ENABLED = true;
 
 export const EMPTY_EDIT_PLAN: EditPlan = editPlanSchema.parse({});
 

@@ -2,9 +2,61 @@
    Source of truth: tokens.json (same values). Dark mode = class .dark (next-themes); palette =
    data-palette on <html> (or on any element, for previews). Never write a raw colour in a component. */
 
-/* Cobalt & Or — clair */
-[data-palette="cobalt"],
+/* Braise (orange of Kairo, D27) — clair — default */
+[data-palette="braise"],
 :root:not([data-palette]) {
+  --bg: #fffbf8;
+  --surface: #ffffff;
+  --surface-2: #fff3eb;
+  --border: #f3e3d8;
+  --border-strong: #8c7a6e;
+  --text: #1a120d;
+  --text-2: #5a4a40;
+  --text-3: #6e5d52;
+  --brand: #d1440a;
+  --on-brand: #ffffff;
+  --brand-text: #b93a08;
+  --brand-border: #d1440a;
+  --spark: #ffb37a;
+  --on-spark: #1a120d;
+  --spark-text: #9a3412;
+  --focus: #d1440a;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b42318;
+  --info: #0369a1;
+  color-scheme: light;
+}
+
+/* Braise — sombre */
+.dark[data-palette="braise"],
+.dark [data-palette="braise"],
+:root:not([data-palette]).dark {
+  --bg: #0b0807;
+  --surface: #14100d;
+  --surface-2: #1c1612;
+  --border: #2c231d;
+  --border-strong: #6e5f55;
+  --text: #f7f2ee;
+  --text-2: #b5a89f;
+  --text-3: #978b82;
+  --brand: #d1440a;
+  --on-brand: #ffffff;
+  --brand-text: #ff8a4c;
+  --brand-border: #ff5e1a;
+  --spark: #ffb37a;
+  --on-spark: #0b0807;
+  --spark-text: #ffb37a;
+  --focus: #ff8a4c;
+  --success: #4ade80;
+  --warning: #fb923c;
+  --danger: #f87171;
+  --info: #7dd3fc;
+  color-scheme: dark;
+}
+
+/* Cobalt & Or — clair */
+[data-palette="cobalt"] {
   --bg: #f7f8fa;
   --surface: #ffffff;
   --surface-2: #f0f2f6;
@@ -30,8 +82,7 @@
 
 /* Cobalt & Or — sombre */
 .dark[data-palette="cobalt"],
-.dark [data-palette="cobalt"],
-:root:not([data-palette]).dark {
+.dark [data-palette="cobalt"] {
   --bg: #0a0b10;
   --surface: #11131a;
   --surface-2: #181b24;

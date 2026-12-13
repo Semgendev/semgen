@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { brollPlacementSchema, type BrollPlacement } from "../../broll/plan";
 import { editedTimeline, type EditedTimeline } from "../../edit/edited";
 import { resolveEditPlan } from "../../edit/plan";
 import { withTextMotion } from "../../edit/text-motion";
@@ -69,7 +70,7 @@ export type ExportProps = z.input<typeof exportPropsSchema>;
 
 export function exportCaptions(
   props: Pick<ExportProps, "words" | "captionStyle"> &
-    Partial<Pick<ExportProps, "editPlan" | "durationS">>,
+    Partial<Pick<ExportProps, "editPlan" | "durationS" | "broll">>,
 ): {
   style: CaptionStyle;
   pages: CaptionPage[];
@@ -85,6 +86,7 @@ export function exportCaptions(
         durationMs: Math.round(props.durationS * 1000),
         pages,
         style,
+        broll: shownBroll(props.broll),
       })
     : null;
   return { style, pages, moves: moves[presetId], edit };
@@ -105,4 +107,14 @@ export function sameShape(
 ): boolean {
   if (!source) return true;
   return Math.abs(frame.width / frame.height - source.width / source.height) < 0.01;
+}
+
+// The b-roll that will really show (a placement whose media has a link), for its sounds: the same
+// list in the preview and the export, so the same sounds.
+export function shownBroll(
+  broll: { placements: unknown; sources: Readonly<Record<string, unknown>> } | null | undefined,
+): BrollPlacement[] {
+  if (!broll) return [];
+  const parsed = brollPlacementSchema.array().safeParse(broll.placements);
+  return parsed.success ? parsed.data.filter((p) => broll.sources[p.media]) : [];
 }

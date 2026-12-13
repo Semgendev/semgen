@@ -141,15 +141,15 @@ describe("sounds", () => {
       start,
       end: start + 800,
       words: [{ text: "mot", start, end: start + 800, emphasis: false }],
-      entrance: "pop" as const,
+      entrance: "typewriter" as const,
     }));
     const motion = buildMotionPlan({
       plan: { zoom: "off", transitions: "off", sound: { on: true, volume: 1 } },
       segments: keptSegments([], 4000),
       pages: pages as never,
     });
-    const pops = motion.sounds.filter((sound) => sound.sound === "pop");
-    expect(pops.length).toBe(4);
+    const pops = motion.sounds.filter((sound) => sound.sound === "type");
+    expect(pops.length).toBe(3);
     for (let i = 1; i < pops.length; i += 1) {
       expect(pops[i]!.variant).not.toBe(pops[i - 1]!.variant);
     }

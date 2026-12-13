@@ -1,7 +1,16 @@
 import type { CaptionPage } from "../captions/paginate";
 import type { AnimationIn } from "../captions/style";
 import { SOUND_DESIGN_ENABLED, type EditPlan, type TransitionMode, type ZoomMode } from "./plan";
+import type { BrollLayout } from "../broll/plan";
 import { SFX_MANIFEST } from "./sfx-manifest";
+import {
+  BROLL_SOUND,
+  ENTRANCE_SOUND,
+  meaningSound,
+  pickSounds,
+  type SoundId,
+  type WantedSound,
+} from "./sound-rules";
 import { toOutput, type KeptSegment } from "./timeline";
 
 // Everything the edited video does on top of the plain video, worked out once for the whole video
@@ -11,8 +20,7 @@ import { toOutput, type KeptSegment } from "./timeline";
 export const TRANSITION_KINDS = ["punch", "flash", "blur", "whip", "glitch"] as const;
 export type TransitionKind = (typeof TRANSITION_KINDS)[number];
 
-export const SOUND_IDS = ["pop", "whoosh", "hit", "glitch", "tick", "swell"] as const;
-export type SoundId = (typeof SOUND_IDS)[number];
+export { SOUND_IDS, type SoundId } from "./sound-rules";
 
 export type Shot = { start: number; end: number; index: number; afterCut: boolean };
 export type TransitionEvent = { at: number; kind: TransitionKind };
@@ -37,44 +45,17 @@ export const TRANSITION_MIN_CUT_MS = 700;
 export const TRANSITION_MIN_GAP_MS = 3000;
 // quick: Ashanti found them too slow (2026-12-09)
 export const TRANSITION_MS = 180;
-// Sounds closer than this would blur into one another: the later one is dropped.
-const SOUND_GAP_MS = 140;
 
 const SENTENCE_END = /[.!?…。！？]$/;
 const AUTO_ORDER: TransitionKind[] = ["punch", "whip", "flash", "punch", "blur", "glitch"];
 
-// Each kind of entrance has a sound that moves like it.
-const ENTRANCE_SOUND: Partial<Record<AnimationIn, SoundId>> = {
-  pop: "pop",
-  slam: "hit",
-  track: "pop",
-  split: "glitch",
-  flicker: "glitch",
-  whip: "whoosh",
-  fly: "whoosh",
-  typewriter: "tick",
-  fade: "swell",
-  blur: "swell",
-  blurRise: "swell",
-  focus: "swell",
-  rack: "swell",
-  drift: "swell",
-  ink: "swell",
-  converge: "swell",
-  spread: "swell",
-  breathe: "swell",
-  rise: "pop",
-  riseLetters: "pop",
-  mask: "whoosh",
-  echo: "whoosh",
-};
-
-const TRANSITION_SOUND: Record<TransitionKind, SoundId> = {
-  punch: "hit",
-  flash: "whoosh",
-  blur: "whoosh",
-  whip: "whoosh",
-  glitch: "glitch",
+// Each transition sounds like the way it moves (a flash is a camera flash).
+const TRANSITION_SOUND: Record<TransitionKind, { sound: SoundId; volume: number }> = {
+  punch: { sound: "hit", volume: 0.6 },
+  flash: { sound: "shutter", volume: 0.7 },
+  blur: { sound: "whoosh", volume: 0.45 },
+  whip: { sound: "whoosh", volume: 0.7 },
+  glitch: { sound: "glitch", volume: 0.6 },
 };
 
 type PageInput = Pick<CaptionPage, "start" | "end" | "words"> & { entrance?: AnimationIn };
@@ -97,11 +78,14 @@ export function buildMotionPlan({
   plan,
   segments,
   pages,
+  broll = [],
 }: {
   plan: Pick<EditPlan, "zoom" | "transitions" | "sound">;
   segments: KeptSegment[];
   // the captions, in the time of the source video (as the caption engine makes them)
   pages: PageInput[];
+  // the b-roll shown (source time): each one sounds like what it shows
+  broll?: { start: number; layout: BrollLayout }[];
 }): MotionPlan {
   const last = segments.at(-1);
   const durationMs = last ? last.outStart + (last.srcEnd - last.srcStart) : 0;
@@ -159,30 +143,44 @@ export function buildMotionPlan({
     }
   }
 
-  // Sounds: transitions, punches and caption entrances, quieter in that order.
+  // Sounds, only where they mean something (sound-rules.ts): transitions, b-roll, key words that
+  // mean a sound, captions typed letter by letter. Never one per caption or per cut.
   const sounds: SoundEvent[] = [];
   if (SOUND_DESIGN_ENABLED && plan.sound.on) {
     const volume = plan.sound.volume;
-    const wanted: Omit<SoundEvent, "variant">[] = [
+    const kept = (srcMs: number) => segments.some((seg) => srcMs >= seg.srcStart && srcMs < seg.srcEnd);
+    const wanted: WantedSound[] = [
       ...transitions.map((t) => ({
         at: t.at,
-        sound: TRANSITION_SOUND[t.kind],
-        volume: 0.7 * volume,
+        sound: TRANSITION_SOUND[t.kind].sound,
+        volume: TRANSITION_SOUND[t.kind].volume * volume,
+        reason: "transition" as const,
       })),
-      ...punches.map((at) => ({ at, sound: "hit" as const, volume: 0.45 * volume })),
-      ...pages.map((page) => ({
-        at: toOutput(segments, page.start),
-        sound: ENTRANCE_SOUND[page.entrance ?? "pop"] ?? "pop",
-        volume: 0.22 * volume,
-      })),
-    ]
-      .filter((s) => s.at < durationMs && s.volume > 0)
-      // the loudest first, so that a quieter sound is the one dropped when two meet
-      .sort((a, b) => b.volume - a.volume);
-    for (const sound of wanted) {
-      if (sounds.every((s) => Math.abs(s.at - sound.at) >= SOUND_GAP_MS)) {
-        sounds.push({ ...sound, variant: 0 });
-      }
+      ...broll
+        .filter((b) => kept(b.start))
+        .map((b) => ({
+          at: toOutput(segments, b.start),
+          sound: BROLL_SOUND[b.layout],
+          volume: 0.6 * volume,
+          reason: "broll" as const,
+        })),
+      ...pages.flatMap((page) =>
+        page.words.flatMap((word) => {
+          const sound = word.emphasis && kept(word.start) ? meaningSound(word.text) : null;
+          return sound
+            ? [{ at: toOutput(segments, word.start), sound, volume: 0.5 * volume, reason: "meaning" as const }]
+            : [];
+        }),
+      ),
+      ...pages.flatMap((page) => {
+        const sound = page.entrance ? ENTRANCE_SOUND[page.entrance] : undefined;
+        return sound && kept(page.start)
+          ? [{ at: toOutput(segments, page.start), sound, volume: 0.3 * volume, reason: "entrance" as const }]
+          : [];
+      }),
+    ];
+    for (const sound of pickSounds(wanted, durationMs)) {
+      sounds.push({ at: sound.at, sound: sound.sound, volume: sound.volume, variant: 0 });
     }
     sounds.sort((a, b) => a.at - b.at);
     // the recordings of a sound take turns, so that the same one is never heard twice in a row

@@ -10,17 +10,18 @@ import {
 } from "@/features/appearance/palette";
 
 describe("palette", () => {
-  it("accepts the three palettes and falls back to cobalt otherwise", () => {
+  it("accepts the four palettes and falls back to braise (D25) otherwise", () => {
     expect(parsePalette("teal")).toBe("teal");
     expect(parsePalette("etincelle")).toBe("etincelle");
-    expect(parsePalette("pink")).toBe("cobalt");
-    expect(parsePalette(undefined)).toBe("cobalt");
+    expect(parsePalette("pink")).toBe("braise");
+    expect(parsePalette("cobalt")).toBe("cobalt");
+    expect(parsePalette(undefined)).toBe("braise");
   });
 
   it("reads the palette from a cookie header", () => {
     expect(readPaletteCookie("a=1; sg-palette=teal; b=2")).toBe("teal");
-    expect(readPaletteCookie("sg-palette=evil<script>")).toBe("cobalt");
-    expect(readPaletteCookie("")).toBe("cobalt");
+    expect(readPaletteCookie("sg-palette=evil<script>")).toBe("braise");
+    expect(readPaletteCookie("")).toBe("braise");
     expect(paletteCookie("teal")).toContain("sg-palette=teal; Path=/");
   });
 
@@ -29,7 +30,7 @@ describe("palette", () => {
     for (const path of ["/fr/projects", "/settings/appearance", "/french"]) {
       expect(isLandingPath(path)).toBe(false);
     }
-    expect(paletteForPath("/fr", "teal")).toBe("cobalt");
+    expect(paletteForPath("/fr", "teal")).toBe("braise");
     expect(paletteForPath("/fr/projects", "teal")).toBe("teal");
   });
 
@@ -41,6 +42,6 @@ describe("palette", () => {
 
     window.history.pushState({}, "", "/fr");
     new Function(PALETTE_SCRIPT)();
-    expect(document.documentElement.getAttribute("data-palette")).toBe("cobalt");
+    expect(document.documentElement.getAttribute("data-palette")).toBe("braise");
   });
 });

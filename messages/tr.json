@@ -226,6 +226,10 @@
     "palette": "Palet",
     "paletteHint": "Çalışma alanının görsel kimliği.",
     "palettes": {
+      "braise": {
+        "name": "Kor",
+        "mood": "Sıcak ve aydınlık"
+      },
       "cobalt": {
         "name": "Kobalt ve altın",
         "mood": "Profesyonel ve güvenilir"

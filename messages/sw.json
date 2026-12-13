@@ -226,6 +226,10 @@
     "palette": "Rangi",
     "paletteHint": "Utambulisho wa kuona wa eneo lako la kazi.",
     "palettes": {
+      "braise": {
+        "name": "Kaa",
+        "mood": "Changamfu na angavu"
+      },
       "cobalt": {
         "name": "Kobalti na dhahabu",
         "mood": "Ya kitaalamu na ya kuaminika"

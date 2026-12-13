@@ -226,6 +226,10 @@
     "palette": "Palette",
     "paletteHint": "Die visuelle Identität deines Arbeitsbereichs.",
     "palettes": {
+      "braise": {
+        "name": "Glut",
+        "mood": "Warm und hell"
+      },
       "cobalt": {
         "name": "Kobalt & Gold",
         "mood": "Professionell und vertrauenswürdig"

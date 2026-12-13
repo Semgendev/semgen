@@ -226,6 +226,10 @@
     "palette": "Paleta",
     "paletteHint": "La identidad visual de tu espacio de trabajo.",
     "palettes": {
+      "braise": {
+        "name": "Brasa",
+        "mood": "Cálida y luminosa"
+      },
       "cobalt": {
         "name": "Cobalto y oro",
         "mood": "Profesional y de confianza"

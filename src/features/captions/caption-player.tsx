@@ -1,6 +1,7 @@
 "use client";
 
 import type { BrollProps } from "../broll/remotion/broll-layer";
+import { shownBroll } from "./remotion/export-props";
 import type { SceneLuma } from "./readable";
 import { Player, type PlayerRef } from "@remotion/player";
 import { useTranslations } from "next-intl";
@@ -158,9 +159,10 @@ export function CaptionPlayer({
             durationMs: Math.round(meta.durationS * 1000),
             pages,
             style: shownStyle,
+            broll: shownBroll(broll),
           })
         : null,
-    [meta, editPlan, pages, shownStyle],
+    [meta, editPlan, pages, shownStyle, broll],
   );
   const segmentsRef = useRef(edit?.segments);
   useEffect(() => {
