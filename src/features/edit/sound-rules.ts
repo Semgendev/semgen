@@ -31,8 +31,14 @@ export const SOUND_IDS = [
 export type SoundId = (typeof SOUND_IDS)[number];
 
 // What asked for a sound, the most important first: it wins when two sounds are too close.
-export type SoundReason = "transition" | "broll" | "meaning" | "entrance";
-const PRIORITY: Record<SoundReason, number> = { transition: 4, broll: 3, meaning: 2, entrance: 1 };
+export type SoundReason = "transition" | "broll" | "motion" | "meaning" | "entrance";
+const PRIORITY: Record<SoundReason, number> = {
+  transition: 4,
+  broll: 3,
+  motion: 3,
+  meaning: 2,
+  entrance: 1,
+};
 
 export type WantedSound = { at: number; sound: SoundId; volume: number; reason: SoundReason };
 

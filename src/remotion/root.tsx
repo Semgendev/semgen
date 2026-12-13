@@ -16,6 +16,7 @@ import { EditedVideo } from "../features/edit/remotion/edited-video";
 import { previewSoundUrl } from "../features/edit/sounds";
 import { brollPlacementSchema } from "../features/broll/plan";
 import { BrollLayer, CaptionVeil } from "../features/broll/remotion/broll-layer";
+import { MotionLayer } from "../features/motion/remotion/motion-layer";
 import { resolveSceneLuma } from "../features/captions/readable";
 import { resolveFaceTrack } from "../features/reframe/track";
 
@@ -58,8 +59,9 @@ function ExportVideo(props: ExportProps) {
           words={spokenWords}
         />
       ) : null}
+      {edit && edit.blocks.length > 0 ? <MotionLayer blocks={edit.blocks} segments={edit.segments} /> : null}
       {props.captions === "none" ? null : (
-        <CaptionVeil placements={placements} segments={edit?.segments}>
+        <CaptionVeil placements={placements} segments={edit?.segments} spans={edit?.fullScreen}>
           <CaptionLayer
             pages={pages}
             style={style}

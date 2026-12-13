@@ -12,6 +12,7 @@ import {
   type WantedSound,
 } from "./sound-rules";
 import { toOutput, type KeptSegment } from "./timeline";
+import { blockSounds, type MotionBlock } from "../motion/blocks";
 
 // Everything the edited video does on top of the plain video, worked out once for the whole video
 // (output timeline, ms): the "shots" the zoom changes on, the punches on key words, the transitions
@@ -79,6 +80,7 @@ export function buildMotionPlan({
   segments,
   pages,
   broll = [],
+  blocks = [],
 }: {
   plan: Pick<EditPlan, "zoom" | "transitions" | "sound">;
   segments: KeptSegment[];
@@ -86,6 +88,8 @@ export function buildMotionPlan({
   pages: PageInput[];
   // the b-roll shown (source time): each one sounds like what it shows
   broll?: { start: number; layout: BrollLayout }[];
+  // the motion design blocks shown (source time): each one sounds like what it shows
+  blocks?: readonly MotionBlock[];
 }): MotionPlan {
   const last = segments.at(-1);
   const durationMs = last ? last.outStart + (last.srcEnd - last.srcStart) : 0;
@@ -178,6 +182,7 @@ export function buildMotionPlan({
           ? [{ at: toOutput(segments, page.start), sound, volume: 0.3 * volume, reason: "entrance" as const }]
           : [];
       }),
+      ...blockSounds(blocks, segments, volume),
     ];
     for (const sound of pickSounds(wanted, durationMs)) {
       sounds.push({ at: sound.at, sound: sound.sound, volume: sound.volume, variant: 0 });

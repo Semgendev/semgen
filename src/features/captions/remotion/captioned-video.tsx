@@ -19,6 +19,7 @@ import {
 } from "remotion";
 
 import { BrollLayer, CaptionVeil, type BrollProps } from "../../broll/remotion/broll-layer";
+import { MotionLayer } from "../../motion/remotion/motion-layer";
 import { applyWordLook } from "../word-look";
 import { readableStyle, sceneLumaAt, type SceneLuma } from "../readable";
 import type { EditedTimeline } from "../../edit/edited";
@@ -2062,7 +2063,8 @@ export function CaptionedVideo({
       {broll && broll.placements.length > 0 ? (
         <BrollLayer {...broll} segments={edit?.segments} words={spokenWords} />
       ) : null}
-      <CaptionVeil placements={broll?.placements ?? []} segments={edit?.segments}>
+      {edit && edit.blocks.length > 0 ? <MotionLayer blocks={edit.blocks} segments={edit.segments} /> : null}
+      <CaptionVeil placements={broll?.placements ?? []} segments={edit?.segments} spans={edit?.fullScreen}>
         <CaptionLayer
           pages={pages}
           style={style}

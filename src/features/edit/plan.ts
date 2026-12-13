@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { motionSchema } from "../motion/blocks";
 import { AUTO_CUT_KINDS, PACES } from "./detect";
 import { keptSegments, type KeptSegment } from "./timeline";
 
@@ -47,6 +48,9 @@ export const editPlanSchema = z.object({
     .object({ on: z.boolean(), volume: z.number().min(0).max(1) })
     .default({ on: false, volume: 0.6 }),
   textMotion: z.enum(TEXT_MOTIONS).default("style"),
+  // motion design blocks drawn over the video (src/features/motion/blocks.ts)
+  // (an unreadable value only turns the blocks off, never the rest of the edit)
+  motion: motionSchema.catch({ on: false, blocks: [] }),
 });
 export type EditPlan = z.infer<typeof editPlanSchema>;
 
@@ -77,6 +81,12 @@ export function hasEdit(plan: EditPlan): boolean {
     plan.zoom !== "off" ||
     plan.transitions !== "off" ||
     (SOUND_DESIGN_ENABLED && plan.sound.on) ||
-    plan.textMotion !== "style"
+    plan.textMotion !== "style" ||
+    hasMotion(plan)
   );
+}
+
+// Are motion design blocks shown?
+export function hasMotion(plan: Pick<EditPlan, "motion">): boolean {
+  return plan.motion.on && plan.motion.blocks.length > 0;
 }

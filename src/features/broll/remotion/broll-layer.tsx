@@ -625,10 +625,12 @@ export function captionVeil(
   placements: readonly BrollPlacement[],
   outMs: number,
   out: (sourceMs: number) => number,
+  // other parts of the video drawn over the whole picture (motion design pages), source ms
+  spans: readonly { start: number; end: number }[] = [],
 ): number {
   let shown = 1;
-  for (const one of placements) {
-    if (!ownsWords(one.layout)) continue;
+  const covered = [...placements.filter((one) => ownsWords(one.layout)), ...spans];
+  for (const one of covered) {
     const start = out(one.start);
     const end = out(one.end);
     if (outMs < start - 40 || outMs > end + 40) continue;
@@ -641,16 +643,18 @@ export function captionVeil(
 export function CaptionVeil({
   placements,
   segments,
+  spans,
   children,
 }: {
   placements: readonly BrollPlacement[];
   segments?: KeptSegment[];
+  spans?: readonly { start: number; end: number }[];
   children: ReactNode;
 }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const out = (ms: number) => (segments ? toOutput(segments, ms) : ms);
-  const shown = captionVeil(placements, (frame / fps) * 1000, out);
+  const shown = captionVeil(placements, (frame / fps) * 1000, out, spans);
   // always the same wrapper, so the captions are never remounted (dragging keeps working)
   return <AbsoluteFill style={{ opacity: shown }}>{children}</AbsoluteFill>;
 }
