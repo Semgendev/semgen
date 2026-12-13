@@ -21,6 +21,7 @@ import {
 } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useStableSignedUrl } from "@/lib/stable-url";
 import { cn } from "@/lib/utils";
 
 import { saveCustomColors } from "@/features/preferences/actions";
@@ -149,6 +150,8 @@ export function CaptionStudio({
   initialBrollUrls?: BrollUrls;
 }) {
   const t = useTranslations("captions");
+  // a refresh of the page signs the video again: the player keeps the address it already plays
+  const stableSrc = useStableSignedUrl(src);
   const words = useCaptionWords();
   const [preset, setPreset] = useState<PresetId>(initialPreset);
   const [colors, setColors] = useState<CaptionColors>(initialColors);
@@ -982,15 +985,16 @@ export function CaptionStudio({
                 onMagicWithoutText={
                   transcriptionSlot === null ? undefined : magicPending ? null : magicAfterText
                 }
+                videoSrc={stableSrc}
+                broll={
+                  <BrollPanel
+                    projectId={projectId}
+                    broll={broll}
+                    urls={brollUrls}
+                    onChange={changeBroll}
+                  />
+                }
               />
-              <div className="border-border mt-6 border-t pt-5">
-                <BrollPanel
-                  projectId={projectId}
-                  broll={broll}
-                  urls={brollUrls}
-                  onChange={changeBroll}
-                />
-              </div>
             </div>
           ) : null}
           {(tab === "transcription" && transcriptionSlot) || tab === "edit" || panelOpen ? null : (
@@ -1058,7 +1062,7 @@ export function CaptionStudio({
           </div>
         ) : null}
         <CaptionPlayer
-          src={src}
+          src={stableSrc}
           style={current}
           pages={pages}
           moves={styleMoves}

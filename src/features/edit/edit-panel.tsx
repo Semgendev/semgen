@@ -1,25 +1,24 @@
 "use client";
 
-import { Headphones, Scissors, Sparkles, Wand2 } from "lucide-react";
+import { ChevronDown, Scissors, Sparkles, Square, Volume2, Wand2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { usePlayerControls } from "@/features/projects/player";
 import type { TranscriptWord } from "@/features/transcription/types";
 
-import { AccordionSection } from "../captions/accordion-section";
+import { SectionTabs, type SectionTab } from "../captions/section-tabs";
 import { AUTO_CUT_KINDS, PACES, type Pace } from "./detect";
 import {
   SOUND_DESIGN_ENABLED,
   TEXT_MOTIONS,
   TRANSITION_MODES,
   ZOOM_MODES,
-  type EditCut,
   type EditPlan,
 } from "./plan";
+import { useCutListener } from "./use-cut-listener";
 import {
   analyze,
   cutId,
@@ -32,13 +31,14 @@ import {
 
 // The cuts shown before "show all" (a long video can have hundreds).
 const LIST_STEP = 40;
-// "listen" starts this long before the cut, to hear the join
-const LISTEN_BEFORE_MS = 1500;
+
+// the groups of the tab, side by side
+type Group = "cuts" | "zoom" | "transitions" | "sound" | "textMotion" | "broll";
 
 type WordTiming = Pick<TranscriptWord, "text" | "start" | "end">;
 
-// The "Edit" tab: the automatic cuts (each one can be turned off), the zoom, the transitions, the
-// sound design and the motion of the texts. Every change shows at once on the video.
+// The "Edit" tab: the one-click edit on top, then its parts side by side in a row of tabs (cuts,
+// zoom, transitions, sound design, motion of the texts, b-roll). Every change shows at once.
 export function EditPanel({
   plan,
   onChange,
@@ -46,6 +46,8 @@ export function EditPanel({
   durationMs,
   saveState,
   onMagicWithoutText,
+  videoSrc,
+  broll,
 }: {
   plan: EditPlan;
   onChange: (plan: EditPlan) => void;
@@ -56,30 +58,52 @@ export function EditPanel({
   // no transcript yet: the one-click edit starts the transcription, then edits when the text is
   // there (null while that is under way); without it, the button waits for the text
   onMagicWithoutText?: (() => void) | null;
+  // the video being edited: "listen" plays a removed passage from it
+  videoSrc: string;
+  // the b-roll panel, shown as the last group
+  broll?: ReactNode;
 }) {
   const t = useTranslations("edit");
-  const player = usePlayerControls();
+  const [group, setGroup] = useState<Group>("cuts");
   const [shown, setShown] = useState(LIST_STEP);
+  // the list of every cut is folded: it is opened on demand
+  const [listOpen, setListOpen] = useState(false);
+  const listener = useCutListener(videoSrc);
   const summary = useMemo(() => summarize(plan, durationMs), [plan, durationMs]);
   const analyzed = plan.analyzed || plan.cuts.length > 0;
   const canAnalyze = words.length > 0 && durationMs > 0;
   const magicFirstTranscribes = !canAnalyze && onMagicWithoutText !== undefined;
 
-  function listen(cut: EditCut) {
-    player.seek(Math.max(0, cut.start - LISTEN_BEFORE_MS), true);
-  }
-
   const seconds = (ms: number) => t("seconds", { value: (ms / 1000).toFixed(1) });
+
+  const groups: SectionTab<Group>[] = [
+    { id: "cuts", label: t("cutsTitle"), marked: summary.on > 0 },
+    { id: "zoom", label: t("zoomTab"), marked: plan.zoom !== "off" },
+    { id: "transitions", label: t("transitionsTitle"), marked: plan.transitions !== "off" },
+    ...(SOUND_DESIGN_ENABLED
+      ? [{ id: "sound" as const, label: t("soundTitle"), marked: plan.sound.on }]
+      : []),
+    { id: "textMotion", label: t("textMotionTab"), marked: plan.textMotion !== "style" },
+    ...(broll ? [{ id: "broll" as const, label: t("brollTab") }] : []),
+  ];
+  const help: Record<Group, string> = {
+    cuts: t("cutsHelp"),
+    zoom: t("zoomHelp"),
+    transitions: t("transitionsHelp"),
+    sound: t("soundHelp"),
+    textMotion: t("textMotionHelp"),
+    broll: "",
+  };
 
   return (
     <div className="flex flex-col gap-3">
       {/* one click does everything; each part can then be changed below */}
-      <div className="border-brand-border bg-brand/5 flex flex-col gap-3 rounded-2xl border p-4">
+      <div className="border-brand-border bg-brand/5 flex flex-col gap-3 rounded-2xl border p-3.5">
         <div className="flex items-start gap-3">
           <Sparkles className="text-brand mt-0.5 size-5 shrink-0" aria-hidden="true" />
           <div className="flex flex-col gap-1">
             <h2 className="text-text text-base font-semibold">{t("magicTitle")}</h2>
-            <p className="text-text-2 text-sm">{t("magicHelp")}</p>
+            <p className="text-text-2 text-sm leading-snug">{t("magicHelp")}</p>
           </div>
         </div>
         <Button
@@ -100,7 +124,8 @@ export function EditPanel({
             {magicFirstTranscribes ? t("magicTranscribesFirst") : t("needsText")}
           </p>
         ) : null}
-        <p aria-live="polite" className="text-text-3 min-h-4 text-xs">
+        {/* the saving line only takes room while there is something to say */}
+        <p aria-live="polite" className="text-text-3 text-xs empty:hidden">
           {saveState === "saving"
             ? t("saving")
             : saveState === "saved"
@@ -111,176 +136,203 @@ export function EditPanel({
         </p>
       </div>
 
-      <AccordionSection
-        title={t("cutsTitle")}
-        summary={
-          !analyzed
-            ? t("notAnalyzed")
-            : plan.cuts.length === 0
-              ? t("noCutsNeeded")
-              : t("cutsSummary", { count: summary.on, saved: seconds(summary.savedMs) })
-        }
-        help={t("cutsHelp")}
-        defaultOpen
-      >
-        <div className="flex flex-col gap-4">
-          <ChoiceGroup label={t("paceTitle")}>
-            {PACES.map((pace) => (
+      <SectionTabs tabs={groups} value={group} onChange={setGroup} label={t("groupsLabel")}>
+        {help[group] ? <p className="text-text-3 text-xs leading-snug">{help[group]}</p> : null}
+        {group === "cuts" ? (
+          <div className="flex flex-col gap-4">
+            {analyzed ? (
+              <p className="text-text-2 text-sm font-medium">
+                {plan.cuts.length === 0
+                  ? t("noCutsNeeded")
+                  : t("cutsSummary", { count: summary.on, saved: seconds(summary.savedMs) })}
+              </p>
+            ) : null}
+            <ChoiceGroup label={t("paceTitle")}>
+              {PACES.map((pace) => (
+                <Choice
+                  key={pace}
+                  chosen={plan.pace === pace}
+                  onClick={() =>
+                    onChange(
+                      analyzed && canAnalyze
+                        ? analyze(plan, words, durationMs, pace)
+                        : { ...plan, pace: pace as Pace },
+                    )
+                  }
+                >
+                  {t(`paces.${pace}`)}
+                </Choice>
+              ))}
+            </ChoiceGroup>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={!canAnalyze}
+              onClick={() => onChange(analyze(plan, words, durationMs, plan.pace))}
+              className="min-h-11"
+            >
+              <Scissors className="size-4" aria-hidden="true" />
+              {analyzed ? t("analyzeAgain") : t("analyze")}
+            </Button>
+
+            {analyzed ? (
+              <>
+                <p className="text-text-2 text-sm">
+                  {t("durationLine", {
+                    before: formatClock(durationMs),
+                    after: formatClock(summary.outputMs),
+                    saved: seconds(summary.savedMs),
+                  })}
+                </p>
+                <ul className="flex flex-col gap-2">
+                  {[...AUTO_CUT_KINDS, "manual" as const]
+                    .filter((kind) => summary.byKind[kind].total > 0)
+                    .map((kind) => {
+                      const { on, total } = summary.byKind[kind];
+                      return (
+                        <li key={kind}>
+                          <Toggle
+                            checked={on > 0}
+                            onChange={(next) => onChange(toggleKind(plan, kind, next))}
+                            label={t(`kinds.${kind}`)}
+                            detail={t("kindCount", { on, total })}
+                          />
+                        </li>
+                      );
+                    })}
+                </ul>
+
+                {plan.cuts.length > 0 ? (
+                  <div className="border-border flex flex-col rounded-xl border">
+                    <button
+                      type="button"
+                      aria-expanded={listOpen}
+                      aria-controls="edit-cut-list"
+                      onClick={() => {
+                        if (listOpen) listener.stop();
+                        setListOpen((open) => !open);
+                      }}
+                      className="focus-visible:ring-focus flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-start text-sm font-semibold outline-none focus-visible:ring-2"
+                    >
+                      {t("listTitle")}
+                      <span className="text-text-3 text-xs font-normal tabular-nums">
+                        {plan.cuts.length}
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "text-text-2 ms-auto size-4 transition-transform duration-200 motion-reduce:transition-none",
+                          listOpen && "rotate-180",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {listOpen ? (
+                      <div id="edit-cut-list" className="border-border border-t px-3 pb-2">
+                        <ul className="divide-border flex flex-col divide-y">
+                          {plan.cuts.slice(0, shown).map((cut) => {
+                            const id = cutId(cut);
+                            const playing = listener.playingId === id;
+                            return (
+                              <li key={id} className="flex items-center gap-2 py-1.5">
+                                <input
+                                  type="checkbox"
+                                  checked={cut.on}
+                                  onChange={(event) =>
+                                    onChange(toggleCut(plan, id, event.target.checked))
+                                  }
+                                  aria-label={t("cutToggle", {
+                                    kind: t(`kinds.${cut.kind}`),
+                                    at: formatClock(cut.start),
+                                  })}
+                                  className="accent-brand size-5 shrink-0 cursor-pointer"
+                                />
+                                <span
+                                  className={cn(
+                                    "min-w-0 flex-1 text-sm",
+                                    cut.on ? "text-text" : "text-text-3 line-through",
+                                  )}
+                                >
+                                  <span className="font-medium">{t(`kinds.${cut.kind}`)}</span>{" "}
+                                  <span className="text-text-3 tabular-nums">
+                                    {formatClock(cut.start)} · {seconds(cut.end - cut.start)}
+                                  </span>
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => listener.listen(id, cut)}
+                                  aria-pressed={playing}
+                                  aria-label={
+                                    playing
+                                      ? t("listenStop")
+                                      : t("listen", { at: formatClock(cut.start) })
+                                  }
+                                  title={playing ? t("listenStop") : t("listenHint")}
+                                  className={cn(
+                                    "focus-visible:ring-focus flex size-9 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-2 max-lg:size-11",
+                                    playing
+                                      ? "bg-brand text-on-brand"
+                                      : "text-text-2 hover:text-text hover:bg-surface-2",
+                                  )}
+                                >
+                                  {playing ? (
+                                    <Square className="size-3.5 fill-current" aria-hidden="true" />
+                                  ) : (
+                                    <Volume2 className="size-4" aria-hidden="true" />
+                                  )}
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        {plan.cuts.length > shown ? (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setShown(plan.cuts.length)}
+                          >
+                            {t("showAll", { count: plan.cuts.length })}
+                          </Button>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+              </>
+            ) : null}
+          </div>
+        ) : null}
+
+        {group === "zoom" ? (
+          <ChoiceGroup label={t("zoomTitle")}>
+            {ZOOM_MODES.map((zoom) => (
               <Choice
-                key={pace}
-                chosen={plan.pace === pace}
-                onClick={() =>
-                  onChange(
-                    analyzed && canAnalyze
-                      ? analyze(plan, words, durationMs, pace)
-                      : { ...plan, pace: pace as Pace },
-                  )
-                }
+                key={zoom}
+                chosen={plan.zoom === zoom}
+                onClick={() => onChange({ ...plan, zoom })}
               >
-                {t(`paces.${pace}`)}
+                {t(`zooms.${zoom}`)}
               </Choice>
             ))}
           </ChoiceGroup>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!canAnalyze}
-            onClick={() => onChange(analyze(plan, words, durationMs, plan.pace))}
-            className="min-h-11"
-          >
-            <Scissors className="size-4" aria-hidden="true" />
-            {analyzed ? t("analyzeAgain") : t("analyze")}
-          </Button>
+        ) : null}
 
-          {analyzed ? (
-            <>
-              <p className="text-text-2 text-sm">
-                {t("durationLine", {
-                  before: formatClock(durationMs),
-                  after: formatClock(summary.outputMs),
-                  saved: seconds(summary.savedMs),
-                })}
-              </p>
-              <ul className="flex flex-col gap-2">
-                {[...AUTO_CUT_KINDS, "manual" as const]
-                  .filter((kind) => summary.byKind[kind].total > 0)
-                  .map((kind) => {
-                    const { on, total } = summary.byKind[kind];
-                    return (
-                      <li key={kind}>
-                        <Toggle
-                          checked={on > 0}
-                          onChange={(next) => onChange(toggleKind(plan, kind, next))}
-                          label={t(`kinds.${kind}`)}
-                          detail={t("kindCount", { on, total })}
-                        />
-                      </li>
-                    );
-                  })}
-              </ul>
+        {group === "transitions" ? (
+          <ChoiceGroup label={t("transitionsTitle")} columns={2}>
+            {TRANSITION_MODES.map((mode) => (
+              <Choice
+                key={mode}
+                chosen={plan.transitions === mode}
+                onClick={() => onChange({ ...plan, transitions: mode })}
+              >
+                {t(`transitions.${mode}`)}
+              </Choice>
+            ))}
+          </ChoiceGroup>
+        ) : null}
 
-              <div className="flex flex-col gap-1">
-                <h4 className="text-text-2 text-xs font-semibold tracking-wide uppercase">
-                  {t("listTitle")}
-                </h4>
-                <ul className="divide-border flex flex-col divide-y">
-                  {plan.cuts.slice(0, shown).map((cut) => {
-                    const id = cutId(cut);
-                    return (
-                      <li key={id} className="flex items-center gap-2 py-1.5">
-                        <input
-                          type="checkbox"
-                          checked={cut.on}
-                          onChange={(event) => onChange(toggleCut(plan, id, event.target.checked))}
-                          aria-label={t("cutToggle", {
-                            kind: t(`kinds.${cut.kind}`),
-                            at: formatClock(cut.start),
-                          })}
-                          className="accent-brand size-5 shrink-0 cursor-pointer"
-                        />
-                        <span
-                          className={cn(
-                            "min-w-0 flex-1 text-sm",
-                            cut.on ? "text-text" : "text-text-3 line-through",
-                          )}
-                        >
-                          <span className="font-medium">{t(`kinds.${cut.kind}`)}</span>{" "}
-                          <span className="text-text-3 tabular-nums">
-                            {formatClock(cut.start)} · {seconds(cut.end - cut.start)}
-                          </span>
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => listen(cut)}
-                          aria-label={t("listen", { at: formatClock(cut.start) })}
-                          title={t("listenHint")}
-                          className="text-text-2 hover:text-text focus-visible:ring-focus flex size-9 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-2 max-lg:size-11"
-                        >
-                          <Headphones className="size-4" aria-hidden="true" />
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {plan.cuts.length > shown ? (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShown(plan.cuts.length)}
-                  >
-                    {t("showAll", { count: plan.cuts.length })}
-                  </Button>
-                ) : null}
-              </div>
-            </>
-          ) : null}
-        </div>
-      </AccordionSection>
-
-      <AccordionSection
-        title={t("zoomTitle")}
-        summary={t(`zooms.${plan.zoom}`)}
-        help={t("zoomHelp")}
-      >
-        <ChoiceGroup label={t("zoomTitle")}>
-          {ZOOM_MODES.map((zoom) => (
-            <Choice
-              key={zoom}
-              chosen={plan.zoom === zoom}
-              onClick={() => onChange({ ...plan, zoom })}
-            >
-              {t(`zooms.${zoom}`)}
-            </Choice>
-          ))}
-        </ChoiceGroup>
-      </AccordionSection>
-
-      <AccordionSection
-        title={t("transitionsTitle")}
-        summary={t(`transitions.${plan.transitions}`)}
-        help={t("transitionsHelp")}
-      >
-        <ChoiceGroup label={t("transitionsTitle")} columns={2}>
-          {TRANSITION_MODES.map((mode) => (
-            <Choice
-              key={mode}
-              chosen={plan.transitions === mode}
-              onClick={() => onChange({ ...plan, transitions: mode })}
-            >
-              {t(`transitions.${mode}`)}
-            </Choice>
-          ))}
-        </ChoiceGroup>
-      </AccordionSection>
-
-      {SOUND_DESIGN_ENABLED ? (
-        <>
-          <AccordionSection
-            title={t("soundTitle")}
-            summary={plan.sound.on ? t("on") : t("off")}
-            help={t("soundHelp")}
-          >
+        {group === "sound" && SOUND_DESIGN_ENABLED ? (
+          <>
             <div className="flex flex-col gap-3">
               <Toggle
                 checked={plan.sound.on}
@@ -311,27 +363,25 @@ export function EditPanel({
                 />
               </label>
             </div>
-          </AccordionSection>
-        </>
-      ) : null}
+          </>
+        ) : null}
 
-      <AccordionSection
-        title={t("textMotionTitle")}
-        summary={t(`textMotions.${plan.textMotion}`)}
-        help={t("textMotionHelp")}
-      >
-        <ChoiceGroup label={t("textMotionTitle")}>
-          {TEXT_MOTIONS.map((motion) => (
-            <Choice
-              key={motion}
-              chosen={plan.textMotion === motion}
-              onClick={() => onChange({ ...plan, textMotion: motion })}
-            >
-              {t(`textMotions.${motion}`)}
-            </Choice>
-          ))}
-        </ChoiceGroup>
-      </AccordionSection>
+        {group === "textMotion" ? (
+          <ChoiceGroup label={t("textMotionTitle")}>
+            {TEXT_MOTIONS.map((motion) => (
+              <Choice
+                key={motion}
+                chosen={plan.textMotion === motion}
+                onClick={() => onChange({ ...plan, textMotion: motion })}
+              >
+                {t(`textMotions.${motion}`)}
+              </Choice>
+            ))}
+          </ChoiceGroup>
+        ) : null}
+
+        {group === "broll" ? broll : null}
+      </SectionTabs>
     </div>
   );
 }

@@ -72,42 +72,20 @@ export function StylePanel<Id extends LabPresetId = PresetId>({
     >
       {settingsOpen ? (
         <>
-          <div className="border-border flex shrink-0 flex-col gap-3 border-b p-3">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => onSettingsOpenChange(false)}
-                aria-label={text.back}
-                title={text.back}
-                className="border-border text-text-2 hover:text-text hover:border-brand-border focus-visible:ring-focus flex size-8 shrink-0 items-center justify-center rounded-full border outline-none focus-visible:ring-2"
-              >
-                <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
-              </button>
-              <h2 id="caption-styles-title" className="truncate text-base font-semibold">
-                {labelOf(selected)}
-              </h2>
-              <span className="text-text-3 ms-auto text-xs font-medium">{text.settings}</span>
-              <button
-                type="button"
-                onClick={() => setLive((value) => !value)}
-                aria-pressed={live}
-                aria-label={text.livePreview}
-                title={text.livePreview}
-                className={cn(
-                  "focus-visible:ring-focus flex size-8 shrink-0 items-center justify-center rounded-full border outline-none focus-visible:ring-2",
-                  live
-                    ? "border-brand bg-brand text-on-brand"
-                    : "border-border text-text-2 hover:text-text hover:border-brand-border",
-                )}
-              >
-                {live ? (
-                  <Eye className="size-4" aria-hidden="true" />
-                ) : (
-                  <EyeOff className="size-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
+          {/* one short line: the colours and the other settings are in sight at once */}
+          <div className="border-border flex shrink-0 items-center gap-2.5 border-b px-3 py-2.5">
+            <button
+              type="button"
+              onClick={() => onSettingsOpenChange(false)}
+              aria-label={text.back}
+              title={text.back}
+              className="border-border text-text-2 hover:text-text hover:border-brand-border focus-visible:ring-focus flex size-8 shrink-0 items-center justify-center rounded-full border outline-none focus-visible:ring-2"
+            >
+              <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+            </button>
+            {/* the style in small: it plays under the pointer, with the eye, or once after a change */}
             <div
+              className="w-24 shrink-0"
               onPointerEnter={() => setPreviewHover(true)}
               onPointerLeave={() => setPreviewHover(false)}
             >
@@ -117,12 +95,39 @@ export function StylePanel<Id extends LabPresetId = PresetId>({
                 playing={live || previewHover}
                 replay={replay}
                 resume
-                // smaller on a phone: the colours, fonts and sizes below stay in sight
-                className="border-border mx-auto max-w-60 rounded-xl border max-lg:max-w-36"
+                className="border-border rounded-lg border"
               />
             </div>
+            <div className="flex min-w-0 flex-col">
+              <h2
+                id="caption-styles-title"
+                className="truncate text-base leading-tight font-semibold"
+              >
+                {labelOf(selected)}
+              </h2>
+              <span className="text-text-3 text-xs font-medium">{text.settings}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLive((value) => !value)}
+              aria-pressed={live}
+              aria-label={text.livePreview}
+              title={text.livePreview}
+              className={cn(
+                "focus-visible:ring-focus ms-auto flex size-8 shrink-0 items-center justify-center rounded-full border outline-none focus-visible:ring-2",
+                live
+                  ? "border-brand bg-brand text-on-brand"
+                  : "border-border text-text-2 hover:text-text hover:border-brand-border",
+              )}
+            >
+              {live ? (
+                <Eye className="size-4" aria-hidden="true" />
+              ) : (
+                <EyeOff className="size-4" aria-hidden="true" />
+              )}
+            </button>
           </div>
-          <div className="flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain p-4">
+          <div className="flex min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain p-3 lg:p-4">
             {settings}
           </div>
         </>

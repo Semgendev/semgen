@@ -447,7 +447,8 @@
       "display": "ملصق",
       "script": "خط يدوي",
       "mono": "أحادي المسافة"
-    }
+    },
+    "settingsGroups": "إعدادات النمط"
   },
   "export": {
     "button": "تصدير",
@@ -596,7 +597,7 @@
     "cutsSummary": "{count, plural, one {قصّة واحدة} two {قصّتان} few {# قصّات} many {# قصّة} other {# قصّة}} · {saved}",
     "notAnalyzed": "لم يُحلَّل بعد",
     "noCutsNeeded": "لا حاجة إلى قصّ",
-    "cutsHelp": "يمكن إيقاف كل قصّة. السماعة تُسمعك المقطع.",
+    "cutsHelp": "يمكن إيقاف كل قصّة. يُسمِعك مكبّر الصوت ما قُصّ فقط.",
     "paceTitle": "الإيقاع",
     "paces": {
       "gentle": "هادئ",
@@ -649,7 +650,12 @@
     "textMotions": {
       "style": "حركة النمط",
       "varied": "متنوعة"
-    }
+    },
+    "groupsLabel": "أجزاء المونتاج",
+    "zoomTab": "تكبير",
+    "textMotionTab": "الحركة",
+    "brollTab": "لقطات إضافية",
+    "listenStop": "إيقاف الاستماع"
   },
   "broll": {
     "title": "صورك ومقاطعك (b-roll)",

@@ -447,7 +447,8 @@
       "display": "Manifesto",
       "script": "Scritta a mano",
       "mono": "Mono"
-    }
+    },
+    "settingsGroups": "Impostazioni dello stile"
   },
   "export": {
     "button": "Esporta",
@@ -596,7 +597,7 @@
     "cutsSummary": "{count, plural, one {# taglio} other {# tagli}} · {saved}",
     "notAnalyzed": "Non ancora analizzato",
     "noCutsNeeded": "Nessun taglio necessario",
-    "cutsHelp": "Ogni taglio si può disattivare. Le cuffie fanno ascoltare il passaggio.",
+    "cutsHelp": "Ogni taglio si può disattivare. L’altoparlante fa ascoltare solo ciò che è tagliato.",
     "paceTitle": "Ritmo",
     "paces": {
       "gentle": "Morbido",
@@ -649,7 +650,12 @@
     "textMotions": {
       "style": "Quella dello stile",
       "varied": "Varia"
-    }
+    },
+    "groupsLabel": "Parti del montaggio",
+    "zoomTab": "Zoom",
+    "textMotionTab": "Animazione",
+    "brollTab": "B-roll",
+    "listenStop": "Interrompi l’ascolto"
   },
   "broll": {
     "title": "Le tue foto e clip (b-roll)",

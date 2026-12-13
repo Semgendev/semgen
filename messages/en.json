@@ -447,7 +447,8 @@
       "display": "Display",
       "script": "Handwritten",
       "mono": "Mono"
-    }
+    },
+    "settingsGroups": "Style settings"
   },
   "export": {
     "button": "Export",
@@ -596,7 +597,7 @@
     "cutsSummary": "{count, plural, one {# cut} other {# cuts}} · {saved}",
     "notAnalyzed": "Not analyzed yet",
     "noCutsNeeded": "No cut needed",
-    "cutsHelp": "Each cut can be turned off. The headphones play the passage.",
+    "cutsHelp": "Each cut can be turned off. The speaker plays only what is cut.",
     "paceTitle": "Pace",
     "paces": {
       "gentle": "Gentle",
@@ -617,7 +618,7 @@
     "listTitle": "All cuts",
     "cutToggle": "{kind} at {at}",
     "listen": "Listen to the cut at {at}",
-    "listenHint": "Listen to this passage",
+    "listenHint": "Hear only what is cut",
     "showAll": "Show all ({count})",
     "seconds": "{value} s",
     "zoomTitle": "Auto zoom",
@@ -649,7 +650,12 @@
     "textMotions": {
       "style": "The style's own",
       "varied": "Mixed"
-    }
+    },
+    "groupsLabel": "Edit parts",
+    "zoomTab": "Zoom",
+    "textMotionTab": "Animation",
+    "brollTab": "B-roll",
+    "listenStop": "Stop listening"
   },
   "broll": {
     "title": "Your photos and clips (b-roll)",

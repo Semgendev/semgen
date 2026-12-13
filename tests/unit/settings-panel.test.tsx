@@ -74,35 +74,34 @@ function setup(props: Partial<Parameters<typeof Harness>[0]> = {}) {
   return { spies, user: userEvent.setup() };
 }
 
-// the content of one group (folded groups stay in the page, inert: always look inside one)
-const region = (name: string) =>
-  within(screen.getByRole("region", { name: new RegExp(`^${name}`) }));
+// the content of the group shown under the row of tabs
+const region = () => within(screen.getByRole("tabpanel"));
+const section = (name: string) => screen.getByRole("tab", { name: new RegExp(`^${name}`) });
 
-const section = (name: string) => screen.getByRole("button", { name: new RegExp(`^${name}`) });
-
-describe("settings panel — groups that unfold", () => {
-  it("opens the colours first and keeps the others folded", () => {
+describe("settings panel — groups side by side", () => {
+  it("shows the colours first, the other groups as tabs in one row", () => {
     setup();
-    expect(section("Colours")).toHaveAttribute("aria-expanded", "true");
-    for (const name of ["Font", "Size", "Animation", "Position", "Outline"]) {
-      expect(section(name)).toHaveAttribute("aria-expanded", "false");
+    expect(section("Colours")).toHaveAttribute("aria-selected", "true");
+    for (const name of ["Font", "Size", "Shadow", "Animation", "Position", "Outline"]) {
+      expect(section(name)).toHaveAttribute("aria-selected", "false");
     }
+    // the text colour and the key word colour are both in sight at once
+    expect(screen.getByText("Text")).toBeInTheDocument();
+    expect(screen.getByText("Key word")).toBeInTheDocument();
   });
 
-  it("unfolds and folds a group with its header", async () => {
+  it("shows only the chosen group", async () => {
     const { user } = setup();
     await user.click(section("Animation"));
-    expect(section("Animation")).toHaveAttribute("aria-expanded", "true");
-    await user.click(section("Animation"));
-    expect(section("Animation")).toHaveAttribute("aria-expanded", "false");
+    expect(section("Animation")).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("radio", { name: "Fade" })).toBeInTheDocument();
+    expect(screen.queryByText("Key word")).toBeNull();
   });
 
-  it("shows the current choice in the header of each group", async () => {
-    const { user } = setup({ startTweaks: { position: "top", animation: "pop" } });
-    expect(section("Position").textContent).toContain("Top");
-    expect(section("Animation").textContent).toContain("Spring");
-    expect(section("Font").textContent).toContain("As designed");
-    await user.click(section("Font"));
+  it("marks the groups that hold a change", () => {
+    setup({ startTweaks: { position: "top" } });
+    expect(section("Position").querySelector("span")).not.toBeNull();
+    expect(section("Font").querySelector("span")).toBeNull();
   });
 });
 
@@ -114,13 +113,12 @@ describe("settings panel — two fonts", () => {
     await user.click(screen.getByRole("tab", { name: "Key word" }));
     await user.click(screen.getByRole("radio", { name: "Sora" }));
     expect(spies.onTweaks).toHaveBeenLastCalledWith({ fonts: { text: "anton", emphasis: "sora" } });
-    expect(section("Font").textContent).toContain("Anton · Sora");
   });
 
   it("goes back to the original font of one look only", async () => {
     const { spies, user } = setup({ startTweaks: { fonts: { text: "anton", emphasis: "sora" } } });
     await user.click(section("Font"));
-    await user.click(region("Font").getByRole("radio", { name: "As designed" }));
+    await user.click(region().getByRole("radio", { name: "As designed" }));
     expect(spies.onTweaks).toHaveBeenLastCalledWith({ fonts: { emphasis: "sora" } });
   });
 
@@ -177,9 +175,9 @@ describe("settings panel — the other groups", () => {
 
   it("has one 'As designed' tile per group, never a full-width bar", async () => {
     const { user } = setup();
-    for (const name of ["Animation", "Position", "Outline"]) await user.click(section(name));
     for (const name of ["Animation", "Position", "Outline"]) {
-      const tiles = region(name).getAllByRole("radio", { name: "As designed" });
+      await user.click(section(name));
+      const tiles = region().getAllByRole("radio", { name: "As designed" });
       expect(tiles, name).toHaveLength(1);
       expect(tiles[0]!.className).toContain("w-[calc(50%-0.25rem)]");
     }
@@ -206,7 +204,7 @@ describe("settings panel — colours", () => {
 
   it("keeps the look of round swatches, with the colour picker, and no big editor", () => {
     setupColors();
-    const group = within(screen.getByRole("region", { name: /^Colours/ }));
+    const group = within(screen.getByRole("tabpanel"));
     expect(group.getAllByRole("button", { name: "Colour #FFFFFF" }).length).toBeGreaterThan(0);
     expect(group.getAllByText("Pick a colour with the mouse").length).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();

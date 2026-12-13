@@ -6,12 +6,12 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { AccordionSection } from "./accordion-section";
 import { ColorField } from "./color-field";
 import type { CaptionColors } from "./colors";
 import { ACCENT_SWATCHES, DEFAULT_OUTLINE_COLOR, OUTLINE_SWATCHES, TEXT_SWATCHES } from "./presets";
 import { FONT_NAMES } from "./font-choices";
 import { FontPicker } from "./font-picker";
+import { SectionTabs, type SectionTab } from "./section-tabs";
 import type { FontId } from "./style";
 import {
   OUTLINE_SIZES,
@@ -155,6 +155,10 @@ function SizeSlider({
   );
 }
 
+// the groups of settings, shown one at a time under a row of tabs
+type Section =
+  "colors" | "font" | "size" | "glow" | "shadow" | "echo" | "animation" | "position" | "outline";
+
 export type SettingsPanelProps = {
   colors: CaptionColors;
   tweaks: CaptionTweaks;
@@ -192,6 +196,8 @@ export function SettingsPanel({
 }: SettingsPanelProps) {
   const t = useTranslations("captions");
   const [fontTarget, setFontTarget] = useState<"text" | "emphasis">("text");
+  // the group shown under the row of tabs: the colours first
+  const [section, setSection] = useState<Section>("colors");
   const hasColors = Boolean(colors.text || colors.accent);
   const fonts = chosenFonts(tweaks);
   const original = t("tweaks.original");
@@ -214,280 +220,280 @@ export function SettingsPanel({
     setTweaks({ font: undefined, fonts: { text: next.text, emphasis: next.emphasis } });
   }
 
-  const fontSummary =
-    fonts.text || fonts.emphasis
-      ? [
-          fonts.text ? FONT_NAMES[fonts.text] : original,
-          fonts.emphasis ? FONT_NAMES[fonts.emphasis] : original,
-        ].join(" · ")
-      : original;
-  const sizeSummary =
-    tweaks.sizes?.text || tweaks.sizes?.emphasis
-      ? `${tweaks.sizes?.text ?? SIZE_DEFAULT} % · ${tweaks.sizes?.emphasis ?? SIZE_DEFAULT} %`
-      : original;
   const outline = tweaks.outline;
+
+  const tabs: SectionTab<Section>[] = [
+    { id: "colors", label: t("colorsTitle"), marked: hasColors },
+    { id: "font", label: t("tweaks.fontTitle"), marked: Boolean(fonts.text || fonts.emphasis) },
+    {
+      id: "size",
+      label: t("tweaks.sizeTitle"),
+      marked: Boolean(tweaks.sizes?.text || tweaks.sizes?.emphasis),
+    },
+    ...(hasLight
+      ? [{ id: "glow" as const, label: t("tweaks.glowTitle"), marked: tweaks.glow !== undefined }]
+      : []),
+    { id: "shadow", label: t("tweaks.shadowTitle"), marked: tweaks.shadow !== undefined },
+    ...(hasEcho
+      ? [{ id: "echo" as const, label: t("tweaks.echoTitle"), marked: tweaks.echo !== undefined }]
+      : []),
+    { id: "animation", label: t("tweaks.animationTitle"), marked: Boolean(tweaks.animation) },
+    { id: "position", label: t("tweaks.positionTitle"), marked: Boolean(tweaks.position) },
+    { id: "outline", label: t("tweaks.outlineTitle"), marked: Boolean(outline) },
+  ];
+  // a style without light or echo: back to the colours
+  const shown: Section = tabs.some((tab) => tab.id === section) ? section : "colors";
+  const help: Record<Section, string> = {
+    colors: t("colorsHelp"),
+    font: t("tweaks.fontHelp"),
+    size: t("tweaks.sizeHelp"),
+    glow: t("tweaks.glowHelp"),
+    shadow: t("tweaks.shadowHelp"),
+    echo: t("tweaks.echoHelp"),
+    animation: t("tweaks.animationHelp"),
+    position: t("tweaks.positionHelp"),
+    outline: t("tweaks.outlineHelp"),
+  };
 
   return (
     <>
-      <AccordionSection
-        title={t("colorsTitle")}
-        summary={hasColors ? t("tweaks.changed") : original}
-        help={t("colorsHelp")}
-        defaultOpen
-      >
-        <div className="flex flex-col gap-4">
-          <ColorField
-            label={t("textColor")}
-            swatches={TEXT_SWATCHES}
-            value={colors.text}
-            custom={customColors}
-            onChange={(text) => onColors({ ...colors, text })}
-            onAddCustom={onAddCustomColor}
-            onRemoveCustom={onRemoveCustomColor}
-          />
-          <ColorField
-            label={t("accentColor")}
-            swatches={ACCENT_SWATCHES}
-            value={colors.accent}
-            custom={customColors}
-            onChange={(accent) => onColors({ ...colors, accent })}
-            onAddCustom={onAddCustomColor}
-            onRemoveCustom={onRemoveCustomColor}
-          />
-        </div>
-        {hasColors ? (
-          <button
-            type="button"
-            onClick={() => onColors({})}
-            className="text-text-2 hover:text-text focus-visible:ring-ring flex w-fit items-center gap-1.5 rounded-md text-sm outline-none focus-visible:ring-2"
-          >
-            <RotateCcw className="size-3.5" aria-hidden="true" />
-            {t("resetColors")}
-          </button>
+      <SectionTabs tabs={tabs} value={shown} onChange={setSection} label={t("settingsGroups")}>
+        <p className="text-text-3 text-xs leading-snug">{help[shown]}</p>
+        {shown === "colors" ? (
+          <>
+            <div className="flex flex-col gap-4">
+              <ColorField
+                label={t("textColor")}
+                swatches={TEXT_SWATCHES}
+                value={colors.text}
+                custom={customColors}
+                onChange={(text) => onColors({ ...colors, text })}
+                onAddCustom={onAddCustomColor}
+                onRemoveCustom={onRemoveCustomColor}
+              />
+              <ColorField
+                label={t("accentColor")}
+                swatches={ACCENT_SWATCHES}
+                value={colors.accent}
+                custom={customColors}
+                onChange={(accent) => onColors({ ...colors, accent })}
+                onAddCustom={onAddCustomColor}
+                onRemoveCustom={onRemoveCustomColor}
+              />
+            </div>
+            {hasColors ? (
+              <button
+                type="button"
+                onClick={() => onColors({})}
+                className="text-text-2 hover:text-text focus-visible:ring-ring flex w-fit items-center gap-1.5 rounded-md text-sm outline-none focus-visible:ring-2"
+              >
+                <RotateCcw className="size-3.5" aria-hidden="true" />
+                {t("resetColors")}
+              </button>
+            ) : null}
+          </>
         ) : null}
-      </AccordionSection>
-
-      <AccordionSection
-        title={t("tweaks.fontTitle")}
-        summary={fontSummary}
-        help={t("tweaks.fontHelp")}
-      >
-        <div
-          role="tablist"
-          aria-label={t("tweaks.fontTitle")}
-          className="bg-surface-2 border-border flex gap-1 rounded-xl border p-1"
-        >
-          {(["text", "emphasis"] as const).map((target) => (
-            <button
-              key={target}
-              type="button"
-              role="tab"
-              aria-selected={fontTarget === target}
-              onClick={() => setFontTarget(target)}
-              className={cn(
-                "focus-visible:ring-focus min-h-10 flex-1 rounded-lg px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2",
-                fontTarget === target
-                  ? "bg-surface text-text shadow-sm"
-                  : "text-text-2 hover:text-text",
-              )}
+        {shown === "font" ? (
+          <>
+            <div
+              role="tablist"
+              aria-label={t("tweaks.fontTitle")}
+              className="bg-surface-2 border-border flex gap-1 rounded-xl border p-1"
             >
-              {target === "text" ? t("tweaks.fontTabText") : t("tweaks.fontTabEmphasis")}
-            </button>
-          ))}
-        </div>
-        <div role="radiogroup" aria-label={t("tweaks.fontTitle")} className="flex flex-col gap-2">
-          <OriginTile
-            chosen={!fonts[fontTarget]}
-            onClick={() => setFont(fontTarget, undefined)}
-            label={original}
-          />
-          <FontPicker
-            value={fonts[fontTarget]}
-            onPick={(id) => setFont(fontTarget, id)}
-            label={t("tweaks.fontTitle")}
-          />
-        </div>
-      </AccordionSection>
-
-      <AccordionSection
-        title={t("tweaks.sizeTitle")}
-        summary={sizeSummary}
-        help={t("tweaks.sizeHelp")}
-      >
-        <SizeSlider
-          label={t("tweaks.sizeText")}
-          value={tweaks.sizes?.text}
-          originalLabel={original}
-          onChange={(text) => setTweaks({ sizes: { ...tweaks.sizes, text } })}
-        />
-        <SizeSlider
-          label={t("tweaks.sizeEmphasis")}
-          value={tweaks.sizes?.emphasis}
-          originalLabel={original}
-          onChange={(emphasis) => setTweaks({ sizes: { ...tweaks.sizes, emphasis } })}
-        />
-      </AccordionSection>
-
-      {hasLight ? (
-        <AccordionSection
-          title={t("tweaks.glowTitle")}
-          summary={tweaks.glow !== undefined ? `${tweaks.glow} %` : original}
-          help={t("tweaks.glowHelp")}
-        >
-          <SizeSlider
-            label={t("tweaks.glowLabel")}
-            value={tweaks.glow}
-            originalLabel={original}
-            min={GLOW_MIN}
-            max={GLOW_MAX}
-            step={GLOW_STEP}
-            onChange={(glow) => setTweaks({ glow })}
-          />
-        </AccordionSection>
-      ) : null}
-
-      <AccordionSection
-        title={t("tweaks.shadowTitle")}
-        summary={tweaks.shadow !== undefined ? `${tweaks.shadow} %` : original}
-        help={t("tweaks.shadowHelp")}
-      >
-        <SizeSlider
-          label={t("tweaks.shadowLabel")}
-          value={tweaks.shadow}
-          originalLabel={original}
-          min={GLOW_MIN}
-          max={GLOW_MAX}
-          step={GLOW_STEP}
-          base={hasShadow ? SIZE_DEFAULT : 0}
-          onChange={(shadow) => setTweaks({ shadow })}
-        />
-      </AccordionSection>
-
-      {hasEcho ? (
-        <AccordionSection
-          title={t("tweaks.echoTitle")}
-          summary={tweaks.echo !== undefined ? `${tweaks.echo} %` : original}
-          help={t("tweaks.echoHelp")}
-        >
-          <SizeSlider
-            label={t("tweaks.echoLabel")}
-            value={tweaks.echo}
-            originalLabel={original}
-            min={GLOW_MIN}
-            max={GLOW_MAX}
-            step={GLOW_STEP}
-            onChange={(echo) => setTweaks({ echo })}
-          />
-        </AccordionSection>
-      ) : null}
-
-      <AccordionSection
-        title={t("tweaks.animationTitle")}
-        summary={tweaks.animation ? t(`tweaks.animations.${tweaks.animation}`) : original}
-        help={t("tweaks.animationHelp")}
-      >
-        <div
-          role="radiogroup"
-          aria-label={t("tweaks.animationTitle")}
-          className="flex flex-col gap-2"
-        >
-          <OriginTile
-            chosen={!tweaks.animation}
-            onClick={() => {
-              setTweaks({ animation: undefined });
-              onReplay("once");
-            }}
-            label={original}
-          />
-          <div className="grid grid-cols-2 gap-2">
-            {TWEAK_ANIMATIONS.map((id) => (
-              <Choice
-                key={id}
-                chosen={tweaks.animation === id}
-                onClick={() => {
-                  setTweaks({ animation: id });
-                  onReplay(id === "none" ? "stop" : "once");
-                }}
-              >
-                {t(`tweaks.animations.${id}`)}
-              </Choice>
-            ))}
-          </div>
-        </div>
-      </AccordionSection>
-
-      <AccordionSection
-        title={t("tweaks.positionTitle")}
-        summary={tweaks.position ? t(`tweaks.positions.${tweaks.position}`) : original}
-        help={t("tweaks.positionHelp")}
-      >
-        <div
-          role="radiogroup"
-          aria-label={t("tweaks.positionTitle")}
-          className="flex flex-col gap-2"
-        >
-          <OriginTile
-            chosen={!tweaks.position}
-            onClick={() => setTweaks({ position: undefined })}
-            label={original}
-          />
-          <div className="grid grid-cols-3 gap-2">
-            {TWEAK_POSITIONS.map((id) => (
-              <Choice
-                key={id}
-                chosen={tweaks.position === id}
-                onClick={() => setTweaks({ position: id })}
-                className="flex-col gap-1.5 py-2 text-xs"
-              >
-                <PositionIcon position={id} />
-                {t(`tweaks.positions.${id}`)}
-              </Choice>
-            ))}
-          </div>
-        </div>
-      </AccordionSection>
-
-      <AccordionSection
-        title={t("tweaks.outlineTitle")}
-        summary={outline ? t(`tweaks.outlineSizes.${outline.size}`) : original}
-        help={t("tweaks.outlineHelp")}
-      >
-        <div
-          role="radiogroup"
-          aria-label={t("tweaks.outlineTitle")}
-          className="flex flex-col gap-2"
-        >
-          <OriginTile
-            chosen={!outline}
-            onClick={() => setTweaks({ outline: undefined })}
-            label={original}
-          />
-          <div className="grid grid-cols-2 gap-2">
-            {OUTLINE_SIZES.map((size) => (
-              <Choice
-                key={size}
-                chosen={outline?.size === size}
-                onClick={() =>
-                  setTweaks({ outline: { size, color: outline?.color ?? DEFAULT_OUTLINE_COLOR } })
-                }
-              >
-                {t(`tweaks.outlineSizes.${size}`)}
-              </Choice>
-            ))}
-          </div>
-        </div>
-        {outline && outline.size !== "none" ? (
-          <ColorField
-            label={t("tweaks.outlineColor")}
-            swatches={OUTLINE_SWATCHES}
-            value={outline.color}
-            custom={customColors}
-            onChange={(color) => setTweaks({ outline: { ...outline, color } })}
-            onAddCustom={onAddCustomColor}
-            onRemoveCustom={onRemoveCustomColor}
-          />
+              {(["text", "emphasis"] as const).map((target) => (
+                <button
+                  key={target}
+                  type="button"
+                  role="tab"
+                  aria-selected={fontTarget === target}
+                  onClick={() => setFontTarget(target)}
+                  className={cn(
+                    "focus-visible:ring-focus min-h-10 flex-1 rounded-lg px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2",
+                    fontTarget === target
+                      ? "bg-surface text-text shadow-sm"
+                      : "text-text-2 hover:text-text",
+                  )}
+                >
+                  {target === "text" ? t("tweaks.fontTabText") : t("tweaks.fontTabEmphasis")}
+                </button>
+              ))}
+            </div>
+            <div
+              role="radiogroup"
+              aria-label={t("tweaks.fontTitle")}
+              className="flex flex-col gap-2"
+            >
+              <OriginTile
+                chosen={!fonts[fontTarget]}
+                onClick={() => setFont(fontTarget, undefined)}
+                label={original}
+              />
+              <FontPicker
+                value={fonts[fontTarget]}
+                onPick={(id) => setFont(fontTarget, id)}
+                label={t("tweaks.fontTitle")}
+              />
+            </div>
+          </>
         ) : null}
-      </AccordionSection>
+        {shown === "size" ? (
+          <>
+            <SizeSlider
+              label={t("tweaks.sizeText")}
+              value={tweaks.sizes?.text}
+              originalLabel={original}
+              onChange={(text) => setTweaks({ sizes: { ...tweaks.sizes, text } })}
+            />
+            <SizeSlider
+              label={t("tweaks.sizeEmphasis")}
+              value={tweaks.sizes?.emphasis}
+              originalLabel={original}
+              onChange={(emphasis) => setTweaks({ sizes: { ...tweaks.sizes, emphasis } })}
+            />
+          </>
+        ) : null}
+        {shown === "glow" ? (
+          <>
+            <SizeSlider
+              label={t("tweaks.glowLabel")}
+              value={tweaks.glow}
+              originalLabel={original}
+              min={GLOW_MIN}
+              max={GLOW_MAX}
+              step={GLOW_STEP}
+              onChange={(glow) => setTweaks({ glow })}
+            />
+          </>
+        ) : null}
+        {shown === "shadow" ? (
+          <>
+            <SizeSlider
+              label={t("tweaks.shadowLabel")}
+              value={tweaks.shadow}
+              originalLabel={original}
+              min={GLOW_MIN}
+              max={GLOW_MAX}
+              step={GLOW_STEP}
+              base={hasShadow ? SIZE_DEFAULT : 0}
+              onChange={(shadow) => setTweaks({ shadow })}
+            />
+          </>
+        ) : null}
+        {shown === "echo" ? (
+          <>
+            <SizeSlider
+              label={t("tweaks.echoLabel")}
+              value={tweaks.echo}
+              originalLabel={original}
+              min={GLOW_MIN}
+              max={GLOW_MAX}
+              step={GLOW_STEP}
+              onChange={(echo) => setTweaks({ echo })}
+            />
+          </>
+        ) : null}
+        {shown === "animation" ? (
+          <>
+            <div
+              role="radiogroup"
+              aria-label={t("tweaks.animationTitle")}
+              className="flex flex-col gap-2"
+            >
+              <OriginTile
+                chosen={!tweaks.animation}
+                onClick={() => {
+                  setTweaks({ animation: undefined });
+                  onReplay("once");
+                }}
+                label={original}
+              />
+              <div className="grid grid-cols-2 gap-2">
+                {TWEAK_ANIMATIONS.map((id) => (
+                  <Choice
+                    key={id}
+                    chosen={tweaks.animation === id}
+                    onClick={() => {
+                      setTweaks({ animation: id });
+                      onReplay(id === "none" ? "stop" : "once");
+                    }}
+                  >
+                    {t(`tweaks.animations.${id}`)}
+                  </Choice>
+                ))}
+              </div>
+            </div>
+          </>
+        ) : null}
+        {shown === "position" ? (
+          <>
+            <div
+              role="radiogroup"
+              aria-label={t("tweaks.positionTitle")}
+              className="flex flex-col gap-2"
+            >
+              <OriginTile
+                chosen={!tweaks.position}
+                onClick={() => setTweaks({ position: undefined })}
+                label={original}
+              />
+              <div className="grid grid-cols-3 gap-2">
+                {TWEAK_POSITIONS.map((id) => (
+                  <Choice
+                    key={id}
+                    chosen={tweaks.position === id}
+                    onClick={() => setTweaks({ position: id })}
+                    className="flex-col gap-1.5 py-2 text-xs"
+                  >
+                    <PositionIcon position={id} />
+                    {t(`tweaks.positions.${id}`)}
+                  </Choice>
+                ))}
+              </div>
+            </div>
+          </>
+        ) : null}
+        {shown === "outline" ? (
+          <>
+            <div
+              role="radiogroup"
+              aria-label={t("tweaks.outlineTitle")}
+              className="flex flex-col gap-2"
+            >
+              <OriginTile
+                chosen={!outline}
+                onClick={() => setTweaks({ outline: undefined })}
+                label={original}
+              />
+              <div className="grid grid-cols-2 gap-2">
+                {OUTLINE_SIZES.map((size) => (
+                  <Choice
+                    key={size}
+                    chosen={outline?.size === size}
+                    onClick={() =>
+                      setTweaks({
+                        outline: { size, color: outline?.color ?? DEFAULT_OUTLINE_COLOR },
+                      })
+                    }
+                  >
+                    {t(`tweaks.outlineSizes.${size}`)}
+                  </Choice>
+                ))}
+              </div>
+            </div>
+            {outline && outline.size !== "none" ? (
+              <ColorField
+                label={t("tweaks.outlineColor")}
+                swatches={OUTLINE_SWATCHES}
+                value={outline.color}
+                custom={customColors}
+                onChange={(color) => setTweaks({ outline: { ...outline, color } })}
+                onAddCustom={onAddCustomColor}
+                onRemoveCustom={onRemoveCustomColor}
+              />
+            ) : null}
+          </>
+        ) : null}
+      </SectionTabs>
 
       {hasColors || hasTweaks(tweaks) ? (
         <button

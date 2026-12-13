@@ -82,7 +82,49 @@ export function ColorField({
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-text-2 text-sm">{label}</span>
+      {/* the name and the code field on one line: the swatches come right under */}
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-text-2 text-sm font-medium">{label}</span>
+        <form onSubmit={submit} className="flex items-center gap-1.5">
+          <div
+            className={cn(
+              "border-border focus-within:ring-ring flex h-8 w-28 items-center rounded-lg border font-mono text-xs focus-within:ring-2",
+              invalid && "border-danger",
+            )}
+          >
+            <span aria-hidden="true" className="text-text-3 ps-2">
+              #
+            </span>
+            <input
+              id={hexId}
+              type="text"
+              value={text}
+              placeholder="FF8800"
+              aria-label={t("code")}
+              aria-invalid={invalid}
+              aria-describedby={invalid ? `${hexId}-error` : undefined}
+              autoCapitalize="characters"
+              autoComplete="off"
+              spellCheck={false}
+              maxLength={8}
+              onChange={(event) => setText(event.target.value.replace(/^#/, ""))}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") setText("");
+              }}
+              className="placeholder:text-text-3 min-w-0 flex-1 bg-transparent px-1 uppercase outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={!parsed}
+            aria-label={t("validate")}
+            title={t("validate")}
+            className="border-border text-text-2 hover:text-brand-text hover:border-brand-border focus-visible:ring-ring flex size-8 items-center justify-center rounded-lg border outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-40"
+          >
+            <Check className="size-4" aria-hidden="true" />
+          </button>
+        </form>
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         {swatches.map((color) => swatch(color, false))}
         {custom.map((color) => swatch(color, true))}
@@ -106,45 +148,6 @@ export function ColorField({
         </label>
       </div>
 
-      <form onSubmit={submit} className="flex items-center gap-1.5">
-        <div
-          className={cn(
-            "border-border focus-within:ring-ring flex h-8 w-32 items-center rounded-lg border font-mono text-xs focus-within:ring-2",
-            invalid && "border-danger",
-          )}
-        >
-          <span aria-hidden="true" className="text-text-3 ps-2">
-            #
-          </span>
-          <input
-            id={hexId}
-            type="text"
-            value={text}
-            placeholder="FF8800"
-            aria-label={t("code")}
-            aria-invalid={invalid}
-            aria-describedby={invalid ? `${hexId}-error` : undefined}
-            autoCapitalize="characters"
-            autoComplete="off"
-            spellCheck={false}
-            maxLength={8}
-            onChange={(event) => setText(event.target.value.replace(/^#/, ""))}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") setText("");
-            }}
-            className="placeholder:text-text-3 min-w-0 flex-1 bg-transparent px-1 uppercase outline-none"
-          />
-        </div>
-        <button
-          type="submit"
-          disabled={!parsed}
-          aria-label={t("validate")}
-          title={t("validate")}
-          className="border-border text-text-2 hover:text-brand-text hover:border-brand-border focus-visible:ring-ring flex size-8 items-center justify-center rounded-lg border outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-40"
-        >
-          <Check className="size-4" aria-hidden="true" />
-        </button>
-      </form>
       {invalid ? (
         <p id={`${hexId}-error`} role="alert" className="text-danger text-xs">
           {t("invalid")}

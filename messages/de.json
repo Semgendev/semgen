@@ -447,7 +447,8 @@
       "display": "Plakat",
       "script": "Handschrift",
       "mono": "Mono"
-    }
+    },
+    "settingsGroups": "Stileinstellungen"
   },
   "export": {
     "button": "Exportieren",
@@ -596,7 +597,7 @@
     "cutsSummary": "{count, plural, one {# Schnitt} other {# Schnitte}} · {saved}",
     "notAnalyzed": "Noch nicht analysiert",
     "noCutsNeeded": "Kein Schnitt nötig",
-    "cutsHelp": "Jeder Schnitt lässt sich abschalten. Der Kopfhörer spielt die Stelle ab.",
+    "cutsHelp": "Jeder Schnitt lässt sich ausschalten. Der Lautsprecher spielt nur das Geschnittene ab.",
     "paceTitle": "Tempo",
     "paces": {
       "gentle": "Sanft",
@@ -649,7 +650,12 @@
     "textMotions": {
       "style": "Die des Stils",
       "varied": "Gemischt"
-    }
+    },
+    "groupsLabel": "Teile des Schnitts",
+    "zoomTab": "Zoom",
+    "textMotionTab": "Animation",
+    "brollTab": "B-Roll",
+    "listenStop": "Anhören beenden"
   },
   "broll": {
     "title": "Deine Fotos und Clips (B-Roll)",

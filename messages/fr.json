@@ -447,7 +447,8 @@
       "display": "Affiche",
       "script": "Manuscrite",
       "mono": "Machine"
-    }
+    },
+    "settingsGroups": "Réglages du style"
   },
   "export": {
     "button": "Exporter",
@@ -596,7 +597,7 @@
     "cutsSummary": "{count, plural, one {# coupe} other {# coupes}} · {saved}",
     "notAnalyzed": "Pas encore analysé",
     "noCutsNeeded": "Aucune coupe nécessaire",
-    "cutsHelp": "Chaque coupe peut être désactivée. Le casque fait écouter le passage.",
+    "cutsHelp": "Chaque coupe peut être désactivée. Le haut-parleur fait écouter uniquement ce qui est coupé.",
     "paceTitle": "Rythme",
     "paces": {
       "gentle": "Doux",
@@ -617,7 +618,7 @@
     "listTitle": "Toutes les coupes",
     "cutToggle": "{kind} à {at}",
     "listen": "Écouter la coupe à {at}",
-    "listenHint": "Écouter ce passage",
+    "listenHint": "Écouter uniquement ce qui est coupé",
     "showAll": "Tout afficher ({count})",
     "seconds": "{value} s",
     "zoomTitle": "Zoom automatique",
@@ -649,7 +650,12 @@
     "textMotions": {
       "style": "Celle du style",
       "varied": "Variée"
-    }
+    },
+    "groupsLabel": "Parties du montage",
+    "zoomTab": "Zoom",
+    "textMotionTab": "Animation",
+    "brollTab": "B-roll",
+    "listenStop": "Arrêter l’écoute"
   },
   "broll": {
     "title": "Tes images et vidéos (b-roll)",

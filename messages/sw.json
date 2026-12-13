@@ -447,7 +447,8 @@
       "display": "Bango",
       "script": "Mwandiko",
       "mono": "Mono"
-    }
+    },
+    "settingsGroups": "Mipangilio ya mtindo"
   },
   "export": {
     "button": "Hamisha",
@@ -596,7 +597,7 @@
     "cutsSummary": "{count, plural, one {mkato #} other {mikato #}} · {saved}",
     "notAnalyzed": "Bado haijachambuliwa",
     "noCutsNeeded": "Hakuna haja ya kukata",
-    "cutsHelp": "Kila mkato unaweza kuzimwa. Vipokea sauti vinacheza sehemu hiyo.",
+    "cutsHelp": "Kila kipande kinaweza kuzimwa. Spika hucheza kilichokatwa pekee.",
     "paceTitle": "Kasi",
     "paces": {
       "gentle": "Taratibu",
@@ -649,7 +650,12 @@
     "textMotions": {
       "style": "Ya mtindo",
       "varied": "Mchanganyiko"
-    }
+    },
+    "groupsLabel": "Sehemu za uhariri",
+    "zoomTab": "Kukuza",
+    "textMotionTab": "Uhuishaji",
+    "brollTab": "B-roll",
+    "listenStop": "Acha kusikiliza"
   },
   "broll": {
     "title": "Picha na video zako (b-roll)",

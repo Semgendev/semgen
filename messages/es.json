@@ -447,7 +447,8 @@
       "display": "Cartel",
       "script": "Manuscrita",
       "mono": "Mono"
-    }
+    },
+    "settingsGroups": "Ajustes del estilo"
   },
   "export": {
     "button": "Exportar",
@@ -596,7 +597,7 @@
     "cutsSummary": "{count, plural, one {# corte} other {# cortes}} · {saved}",
     "notAnalyzed": "Aún sin analizar",
     "noCutsNeeded": "No hace falta cortar",
-    "cutsHelp": "Cada corte se puede desactivar. Los auriculares reproducen el pasaje.",
+    "cutsHelp": "Cada corte se puede desactivar. El altavoz reproduce solo lo que se corta.",
     "paceTitle": "Ritmo",
     "paces": {
       "gentle": "Suave",
@@ -649,7 +650,12 @@
     "textMotions": {
       "style": "La del estilo",
       "varied": "Variada"
-    }
+    },
+    "groupsLabel": "Partes del montaje",
+    "zoomTab": "Zoom",
+    "textMotionTab": "Animación",
+    "brollTab": "B-roll",
+    "listenStop": "Dejar de escuchar"
   },
   "broll": {
     "title": "Tus fotos y vídeos (b-roll)",

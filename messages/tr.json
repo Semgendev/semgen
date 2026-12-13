@@ -447,7 +447,8 @@
       "display": "Afiş",
       "script": "El yazısı",
       "mono": "Mono"
-    }
+    },
+    "settingsGroups": "Stil ayarları"
   },
   "export": {
     "button": "Dışa aktar",
@@ -596,7 +597,7 @@
     "cutsSummary": "{count, plural, one {# kesim} other {# kesim}} · {saved}",
     "notAnalyzed": "Henüz analiz edilmedi",
     "noCutsNeeded": "Kesmeye gerek yok",
-    "cutsHelp": "Her kesim kapatılabilir. Kulaklık o bölümü çalar.",
+    "cutsHelp": "Her kesim kapatılabilir. Hoparlör yalnızca kesilen kısmı çalar.",
     "paceTitle": "Tempo",
     "paces": {
       "gentle": "Yumuşak",
@@ -649,7 +650,12 @@
     "textMotions": {
       "style": "Stilin kendi animasyonu",
       "varied": "Karışık"
-    }
+    },
+    "groupsLabel": "Kurgu bölümleri",
+    "zoomTab": "Zoom",
+    "textMotionTab": "Animasyon",
+    "brollTab": "B-roll",
+    "listenStop": "Dinlemeyi durdur"
   },
   "broll": {
     "title": "Fotoğrafların ve kliplerin (b-roll)",
