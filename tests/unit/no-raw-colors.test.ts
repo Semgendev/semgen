@@ -11,6 +11,7 @@ const ALLOWED = new Set([
   "styles/tokens.json",
   "features/captions/presets.ts",
   "features/edit/video-colors.ts",
+  "features/motion/remotion/motion-colors.ts",
   "features/auth/showcase-colors.ts",
 ]);
 
