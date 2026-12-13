@@ -37,3 +37,14 @@ describe("paginate with a word whose end runs long", () => {
     }
   });
 });
+
+describe("a word timed with no length", () => {
+  it("fills at once instead of breaking the frame", async () => {
+    const { fillProgress } = await import("@/features/captions/motion");
+    const page = { words: [{ text: "y", start: 5060, end: 5060 }] } as unknown as Parameters<
+      typeof fillProgress
+    >[0];
+    expect(fillProgress(page, 0, 4000)).toBe(0);
+    expect(fillProgress(page, 0, 5100)).toBe(1);
+  });
+});

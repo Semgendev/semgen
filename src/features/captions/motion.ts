@@ -471,7 +471,8 @@ export function fillProgress(page: CaptionPage, wordIndex: number, timeMs: numbe
   if (!word) return 0;
   return interpolate(
     timeMs,
-    [word.start - ACTIVE_LEAD_MS, word.end - ACTIVE_LEAD_MS],
+    // a word timed with no length ("y", 5060 → 5060) fills at once instead of breaking the frame
+    [word.start - ACTIVE_LEAD_MS, Math.max(word.end, word.start + 1) - ACTIVE_LEAD_MS],
     [0, 1],
     clamp,
   );
