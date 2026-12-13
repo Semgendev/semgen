@@ -918,5 +918,19 @@
       "rights": "Tüm hakları saklıdır.",
       "language": "Dil"
     }
+  },
+  "dashboard": {
+    "eyebrow": "Stüdyom",
+    "title": "<accent>Bugün</accent> ne oluşturuyoruz?",
+    "uploadTitle": "Video içe aktar",
+    "uploadText": "Animasyonlu altyazı, kurgu ve b-roll tek tıkla.",
+    "clipsTitle": "Bağlantıdan klip",
+    "clipsText": "Yapay zekâ uzun bir videonun en iyi anlarını bulur.",
+    "creditsTitle": "Krediler",
+    "creditsHint": "1 kredi = 1 dakika video",
+    "recent": "Son projeler",
+    "emptyTitle": "İlk projen seni bekliyor",
+    "shortcuts": "Kısayollar",
+    "signedIn": "Giriş yapıldı"
   }
 }

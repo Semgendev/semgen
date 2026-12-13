@@ -918,5 +918,19 @@
       "rights": "Haki zote zimehifadhiwa.",
       "language": "Lugha"
     }
+  },
+  "dashboard": {
+    "eyebrow": "Studio yangu",
+    "title": "Tunaunda nini <accent>leo</accent>?",
+    "uploadTitle": "Leta video",
+    "uploadText": "Manukuu yenye uhuishaji, uhariri na b-roll kwa mbofyo 1.",
+    "clipsTitle": "Klipu kutoka kiungo",
+    "clipsText": "AI hupata nyakati bora za video ndefu.",
+    "creditsTitle": "Krediti",
+    "creditsHint": "Krediti 1 = dakika 1 ya video",
+    "recent": "Miradi ya hivi karibuni",
+    "emptyTitle": "Mradi wako wa kwanza unakusubiri",
+    "shortcuts": "Njia za mkato",
+    "signedIn": "Umeingia"
   }
 }

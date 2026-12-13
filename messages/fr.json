@@ -918,5 +918,19 @@
       "rights": "Tous droits réservés.",
       "language": "Langue"
     }
+  },
+  "dashboard": {
+    "eyebrow": "Mon studio",
+    "title": "Que crée-t-on <accent>aujourd’hui</accent> ?",
+    "uploadTitle": "Importer une vidéo",
+    "uploadText": "Sous-titres animés, montage et b-roll en 1 clic.",
+    "clipsTitle": "Clipping depuis un lien",
+    "clipsText": "L’IA trouve les meilleurs moments d’une vidéo longue.",
+    "creditsTitle": "Crédits",
+    "creditsHint": "1 crédit = 1 minute de vidéo",
+    "recent": "Projets récents",
+    "emptyTitle": "Ton premier projet t’attend",
+    "shortcuts": "Raccourcis",
+    "signedIn": "Connecté"
   }
 }

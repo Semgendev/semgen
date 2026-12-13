@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { CloseEditor, OutsideEditor } from "@/components/editor-aware";
@@ -10,7 +11,7 @@ export async function AppHeader() {
   const t = await getTranslations("projects");
 
   return (
-    <header className="border-border bg-bg/90 sticky top-0 z-30 border-b backdrop-blur">
+    <header className="border-border bg-bg/75 sticky top-0 z-30 border-b backdrop-blur-xl backdrop-saturate-150">
       {/* Full width: the buttons sit near the right edge of the screen, right where the export panel
           opens. In the editor one thin line: close + undo / redo on the left, "more" + export on
           the right (theme, share, credits and profile live in the "more" menu). */}
@@ -19,9 +20,12 @@ export async function AppHeader() {
         <OutsideEditor>
           <Link
             href="/"
-            className="font-heading inline-flex min-h-11 items-center px-2 text-lg font-bold tracking-tight"
+            className="font-heading focus-visible:ring-focus inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-lg font-bold tracking-tight outline-none focus-visible:ring-2"
           >
-            SemGen
+            <span className="bg-brand text-on-brand flex size-8 items-center justify-center rounded-xl text-sm font-bold">
+              S
+            </span>
+            <span className="max-sm:sr-only">SemGen</span>
           </Link>
           <nav className="flex flex-1 items-center gap-1">
             <Link
@@ -29,6 +33,13 @@ export async function AppHeader() {
               className="text-text-2 hover:text-text hover:bg-surface-2 inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors"
             >
               {t("myProjects")}
+            </Link>
+            <Link
+              href="/projects/new"
+              className="text-text-2 hover:text-text hover:bg-surface-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors max-sm:hidden"
+            >
+              <Plus className="size-4" aria-hidden="true" />
+              {t("newProject")}
             </Link>
           </nav>
         </OutsideEditor>
