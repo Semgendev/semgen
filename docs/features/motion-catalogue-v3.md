@@ -179,3 +179,55 @@ Demande d'Ashanti (13/12) : garder **toutes** les façons d'animer vues dans ses
 ### F6. Son (voir D et D-bis)
 - ✅ Démo v2 : pops (cartes), impact (titre), déclencheur (cadre qui rétrécit), montée (avant la page), tics (compteur), papier (calendrier), whoosh (envol), horloge (jours qui passent), boom (perdue / fini), tampons, ding (réveil), battement de cœur (« trop tard »).
 - ✅ Produit : règles D-bis, 16 familles de sons.
+
+### F-Pinterest (étude du 13/12, 40 vidéos)
+
+Détail complet des recettes : `capture/etude-pinterest/RAPPORT.md` (fusion), `RAPPORT-1.md`, `RAPPORT-2.md`. 30 i/s ; % = part de la largeur L ; ressorts `{damping, stiffness, mass}` = réglages de départ.
+
+- 🔜 P1 Détourage 3 niveaux (tête / mains / corps) : texte 85-95 % L derrière la personne, recouvert 15-35 % (max 40 %), masque recalculé à chaque image, entrée translateX +20 % → 0 en 6 i `{18,190,0.7}`, sortie désaturation + flou 0→10 px en 6 i. Complète F3. (RAPPORT-2 n°1 ; text-behind 1112037, 830914)
+- 🔜 P2 Karaoké instantané : 3 mots à ~62 % hauteur, le mot dit passe texte → accent en 0 i, groupe remplacé d'un coup ; variante échelle 1,04 → 1 `{18,400,0.5}`. (RAPPORT-1 N2 ; V05)
+- 🔜 P3 Rouleau de mots : scale 1−0,06·d, opacité 1−0,28·d, flou min(6;2d) px, rotation −5°·min(d,2), ressort `{22,180,0.8}` ~6 i, flèche « → » fixe, tic de molette −18 dB. (RAPPORT-1 N1 ; V18)
+- 🔜 P4 Un mot à la fois en haut : 1 mot à 10-12 % hauteur, 6-8 % L, coupe nette 0-2 i, mot fort x1,7 + glow accent 24 px, logo en pastille qui remplace le mot `{12,260,0.7}`. Complète A5. (RAPPORT-1 N3 + RAPPORT-2 n°20 ; V12, talking-head 187)
+- 🔜 P5 Titre manuscrit + gros mot extra-gras à contour : ligne manuscrite 3,5 % L à −4°, gros mot 9-10 % L contour 2 px + ombre dure 3px 4px, lettre par lettre 1 i/lettre `{10,400,0.6}`, option tache qui précède la lettre. Complète A4. (RAPPORT-1 N6 + RAPPORT-2 n°19 ; V10, V11, 633178)
+- 🔜 P6 Piles qui pivotent à 90° et deviennent le décor : pile 1 → −90°, échelle 0,35, opacité 0,5 en 14 i `{20,120,1}` ; mots entrant de 4 directions, flou 12 px, décalage 80 ms. Complète A7. (RAPPORT-1 N5 ; V13, V15)
+- 🔜 P7 Changer un mot au milieu d'une phrase : boîte overflow hidden, sortie haut 5 i, entrée bas 7 i `cubic-bezier(0.2,0.9,0.2,1)`, largeur `{26,200,1}` ; variante retour arrière 2 i/lettre puis retape 3 i/lettre, curseur clignote /15 i. Complète F1 (machine à écrire). (RAPPORT-1 N4 ; V19)
+- 🔜 P8 Ellipse dessinée autour du mot clé : tracé SVG 12 i, ratio 2,2:1, dépassement 8 %, trait 2,5-3 % hauteur du mot, accent ou alerte rouge, halo 6 px, 1 mot sur 4 max. Complète F1 (mot entouré à la main). (RAPPORT-2 n°4 ; 730849)
+- 🔜 P9 Révélation par balayage à bord doux : masque dégradé 15 % de large, X −15 → 100 % en 12-14 i ; variante bord dur 10 i ; mot clé en MAJUSCULES balayé 6 i après. Complète B2. (RAPPORT-2 n°5 ; 1102537, 1128)
+- 🔜 P10 Transition « main devant l'objectif » : flou 0→14 px en 4 i, main/forme sombre remplit 6 i, plan B sort du flou 6 i (~12 i total), whoosh court. Complète F5. (RAPPORT-2 n°3 ; talking-head 187)
+- 🔜 P11 Mots épars autour de la personne : 3 tailles (5-6 %, 9-10 %, 18-22 % L), centre de gravité sur l'axe, décalage 4 i, entrée `scale 0,92 → 1` `{16,200,0.6}`, mot visible ~1,6 s. Complète A1 / A7. (RAPPORT-2 n°2 ; 1112037, 1087197)
+- 🔜 P12 Mot clé jaune à halo : glow `0 0 8px 70 %, 0 0 22px 35 %` qui monte 14 i, entrée +10 px, flou 6→0, scale 0,85→1 en 12 i, mots outils à 40 %. Complète A5. (RAPPORT-2 n°12 ; 671599, 331647)
+- 🔜 P13 Carte de téléphone derrière la personne + halo néon : carte ~40 % L, rayon 6 %, rotation Y 12°, halo dégradé flou 24 px à 0,8, entrée −30 % → 0 en 10 i `{16,140,1}`. Complète C2 / F3. (RAPPORT-1 N7 ; V10)
+- 🔜 P14 Fond grille néon en perspective + téléphone 3D + bulles : grille rotateX 55° à 10 %, téléphone 55 % L qui flotte ±2 %, bulles 0,6 → 1 en 8 i `{11,300,0.6}` décalées de 5 i, bulle vide flou → net 8 i, écran flou 20 px → 0 en 14 i. Complète B12. (RAPPORT-1 N8 + RAPPORT-2 n°3 ; V11, V17, 933230354045)
+- 🔜 P15 Interface qui se clique toute seule : carte qui monte 8 i, clic échelle 0,94 en 3 i puis gris 3 i, cloche ±15° x3 en 18 i, cœurs (~30, 20 i, gravité), curseur de souris. Complète B12. (RAPPORT-1 N9 ; V08, V17, 1102537)
+- 🔜 P16 Transition damier pixel : grille 6 x 4, ordre pseudo-aléatoire, 10 i, N&B → couleur ; variante titre révélé par la même grille. Complète F5. (RAPPORT-2 n°7 ; 865887)
+- 🔜 P17 Zoom radial + iris plein : sortant 1 → 1,4 en 5 i flou, entrant 1,5 → 1 en 5 i ; iris accent 0 → 150 % diagonale en 12 i, sortie 8 i. Complète F5 (whip, iris). (RAPPORT-1 N11 ; V03, V06, V15)
+- 🔜 P18 Iris + glitch en tranches : cercle 100 % → 0 en 12 i, bandes de 8-10 % L décalées ±6 % en alternance sur 6 i, reconstruction lettre par lettre 1/2 i. Complète F5. (RAPPORT-2 n°8 ; 933230354032)
+- 🔜 P19 Typo tassée → desserrée + lettres en cercle : interlettrage −25 % → 0 en 10 i, éclatement de lettres sur arcs (rayon 12 % L, 360° en 12 i, décalage 1 i, flou 6 px), recomposition 10 i. Complète F1. (RAPPORT-2 n°6 ; 933230354049)
+- 🔜 P20 Texte rempli d'une photo qui rétrécit : mot ~100 % L en `background-clip: text` sur b-roll → 20 % en 5 i, flou horizontal 12 px → 0. (RAPPORT-1 N12 ; V03)
+- 🔜 P21 Fond qui change de couleur par mot clé + taille selon l'importance : palette de 3, flash 1 i, mots x1/x2/x3, capitales italiques −10°, texture papier multiply 15 %. (RAPPORT-1 N10 ; V20, V06)
+- 🔜 P22 Compteur à rouleau (roue de chiffres) : colonne 0-9 en flou vertical 8 px sur 8 i, décalage 3 i par chiffre, dépassement `{12,180,0.8}` ; compteur monétaire 18 i + saut final. Complète F1 (compteur) / B14. (RAPPORT-2 n°9 ; 620863, 187)
+- 🔜 P23 Déchirure de papier en diagonale (volet) : polygone 12 points, 2 couches à 6 px, 10 i, ombre 8 px à 25 %, son papier. Complète F5. (RAPPORT-2 n°10 ; 620863)
+- 🔜 P24 Zoom à travers un objet (match cut) : x1 → x4 en 25 i, dézoom 30 i depuis le même point, étoiles scintillantes 8 i. Complète F5. (RAPPORT-2 n°16 ; 18647785)
+- 🔜 P25 Cadre portrait Before / After : « Before » à 42 % de « After », ombre 24 px à 25 %, le « After » se dilate x1,35 en 8 i pendant le b-roll. (RAPPORT-2 n°11 ; 671599, 865887, 187a)
+- 🔜 P26 Carrousel de cartes en perspective : 7 cartes 3:4, ~0,75 carte/s, rotateY ±12° (−9° x position), scale 1−0,06·|x|. (RAPPORT-1 N13 ; V09, V14)
+- 🔜 P27 Révélation « vitre givrée » : fond flou 40 px, fente nette 8 % de haut qui glisse en 20 i, lueur ronde 15 i, flou dissipé 10 i. (RAPPORT-2 n°13 ; 1056868)
+- 🔜 P28 Bande de vignettes en cascade : 9 vignettes (rayon 12 %, ±3°), changement toutes les 6-8 i, fondu 4 i + flou 3 px, dérive 2 % L/s. (RAPPORT-2 n°14 ; sous-titres-animés 536891)
+- 🔜 P29 Ligne qui relie deux cartes : trait 3 px en spirale 24 i, carte suivante glisse 8 i, papier crème ombre dure 6 px ±2°. Complète B6. (RAPPORT-2 n°15 ; 987132)
+- 🔜 P30 Flash coloré qui teinte la personne : calque alerte en screen/overlay qui balaie en 6 i, sur un mot négatif ou émotionnel. Complète C3 (light leak). (RAPPORT-2 n°17 ; 933230354045)
+- 🔜 P31 Carte finale « chrome » : mot géant en dégradé blanc → bleu glacé, glow 12 px à 25 %, vidéo réduite à 62 % L sur fond noir. (RAPPORT-2 n°18 ; 933230354045)
+- 🔜 P32 Phrase manuscrite qui se signe : strokeDashoffset 1 → 0 sur ~120 i, trait 2 px, glow 6 px, effacement inverse 15 i. Complète F1 (tracé). (RAPPORT-1 N14 ; V02)
+- 🔜 P33 Barre verticale + paragraphe : barre 2 px 0 → 100 % en 8 i, lignes avec flou 4 px et 100 ms de décalage, retrait 6 i. (RAPPORT-1 N15 ; V19)
+- 🔜 P34 Mini-timeline audio qui déclenche le son : forme d'onde qui glisse, ligne de lecture lumineuse, son calé sur l'image où la ligne touche le clip. (RAPPORT-1 N16 ; V16)
+- 🔜 P35 Règles de son en plus : impact d'ouverture à 0,16-0,24 s, tic −18 dB par mot (accents +10 dB), pop en rafale 8 i d'écart, objet qui tinte, option « silencieux ». Complète D-bis. (RAPPORT-2 « Sons observés » + RAPPORT-1)
+
+### F-v3 — démo v3 (2026-12-13) : ✅ codé dans `src/features/motion/remotion/fr-demo-v3.tsx` (labo, pas encore dans le produit)
+- ✅ Punch d'ouverture 12 images + tampon rouge « REPORTÉ » incliné sur le torse (B5) + boom à 0,2 s
+- ✅ Bulles de discussion + bulle « … » (B9) · ✅ liste d'excuses en pilules de verre + croix rouges tracées, rangée à 90° (A9, rangement)
+- ✅ Flash blanc 3/2/3 (B8) + N&B + ellipse dessinée à la main autour du mot (P8) · ✅ cadre qui rétrécit + glitch RVB 2 images (W2-4)
+- ✅ Notification « Rappel » qui tombe du haut + texte tapé (B9) · ✅ light leak avant la page papier (D5)
+- ✅ Calendrier qui accélère + traits de vitesse · ✅ orateur en carte en haut + typo éditoriale centrée dessous (W2-7, D1)
+- ✅ Roue de mots « demain / lundi / … » centrée avec lignes de sélection (P3) · ✅ tampons rouges devant + titres derrière la tête
+- ✅ Coupe au noir + mot rouge lumineux « fini. » (W1-10, D9) · ✅ carte de fin : vidéo rétrécie + liste barrée au marqueur (D10)
+- ✅ Sous-titres : bloc centré affiché en fantôme, mot qui s'allume quand il est dit (W2-1), mot clé serif dans une pastille braise
+- ✅ 45 sons placés selon le sens (pop, clic, whoosh, ding, tick, glitch, shutter, riser, boom, heartbeat, clock, paper, type)
+- Rendu : `COMP=FrDemoV3 node capture/demo-v3/render.mjs <sortie.mp4>` → `VIDEOS-RESULTATS/2026-12-13-motion-design-v3/03-demo-motion-design-v3.mp4`

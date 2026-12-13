@@ -72,3 +72,25 @@ export const DAY_ON = "#FF5E1A";
 export const DAY_OFF = "rgb(255 255 255 / 0.16)";
 export const DAY_LOST = "rgb(150 140 132 / 0.55)";
 export const VIGNETTE = "radial-gradient(ellipse at 50% 42%, rgb(0 0 0 / 0) 45%, rgb(0 0 0 / 0.6) 100%)";
+
+// ---- demo v3 (2026-12-13) ----
+// red ink of the "excuse" crosses and the "reporté" stamps (alarm role)
+export const STAMP_RED = "#E8352B";
+export const STAMP_RED_GLOW = "0 0 18px rgb(232 53 43 / 0.55), 0 0 42px rgb(232 53 43 / 0.35)";
+// light leak of the page transitions (screen blend): warm ember + amber
+export const LIGHT_LEAK =
+  "radial-gradient(ellipse 70% 55% at 20% 30%, rgb(255 138 76 / 0.95), transparent 70%), radial-gradient(ellipse 60% 50% at 85% 75%, rgb(255 179 122 / 0.85), transparent 70%)";
+export const FLASH_WHITE = "#FFFFFF";
+// caption words not said yet: a ghost of the white
+export const CAPTION_GHOST = "rgb(255 255 255 / 0.42)";
+// the notification card (dark glass)
+export const NOTIF_FILL = "linear-gradient(170deg, rgb(40 34 30 / 0.86), rgb(22 18 15 / 0.82))";
+export const NOTIF_EDGE = "rgb(255 255 255 / 0.14)";
+export const NOTIF_TEXT_SOFT = "rgb(255 255 255 / 0.68)";
+// the RGB split of the glitch
+export const GLITCH_CYAN = "rgb(0 229 255 / 0.85)";
+export const GLITCH_RED = "rgb(255 42 79 / 0.85)";
+// paper page with a fine design grid
+export const PAPER_GRID = "rgb(22 17 14 / 0.06)";
+export const SPEED_LINE = "rgb(255 255 255 / 0.55)";
+export const END_BG = "radial-gradient(ellipse at 50% 30%, #2A1C14 0%, #0B0806 70%)";
