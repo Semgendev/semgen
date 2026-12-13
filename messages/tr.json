@@ -369,7 +369,10 @@
       "glowLabel": "Parıltı yoğunluğu",
       "echoTitle": "Yankı",
       "echoHelp": "Anahtar kelimenin sütun oluşturan kopyaları: daha belirsiz ya da daha görünür.",
-      "echoLabel": "Kopyaların görünürlüğü"
+      "echoLabel": "Kopyaların görünürlüğü",
+      "shadowTitle": "Gölge",
+      "shadowHelp": "Metnin altındaki gölge: daha hafif, daha belirgin ya da hiç (0 %).",
+      "shadowLabel": "Gölge yoğunluğu"
     },
     "colors": {
       "swatch": "{color} rengi",
@@ -416,7 +419,8 @@
       "exitFullscreen": "Tam ekrandan çık",
       "rate": "Hızı değiştir",
       "volume": "Sesi ayarla",
-      "seek": "Videodaki konum"
+      "seek": "Videodaki konum",
+      "soundBlocked": "Sesi geri açmak için dokun"
     },
     "tabEdit": "Kurgu",
     "drawerOpen": "Paneli aç",

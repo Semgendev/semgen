@@ -105,6 +105,7 @@ function SizeSlider({
   min = SIZE_MIN,
   max = SIZE_MAX,
   step = SIZE_STEP,
+  base = SIZE_DEFAULT,
 }: {
   label: string;
   value: number | undefined;
@@ -113,8 +114,10 @@ function SizeSlider({
   min?: number;
   max?: number;
   step?: number;
+  // the value shown while nothing is changed (the style as designed)
+  base?: number;
 }) {
-  const shown = value ?? SIZE_DEFAULT;
+  const shown = value ?? base;
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between gap-2">
@@ -144,7 +147,7 @@ function SizeSlider({
         aria-label={label}
         onChange={(event) => {
           const next = Number(event.target.value);
-          onChange(next === SIZE_DEFAULT ? undefined : next);
+          onChange(next === base ? undefined : next);
         }}
         className="accent-brand h-11 w-full cursor-pointer"
       />
@@ -167,6 +170,8 @@ export type SettingsPanelProps = {
   hasLight?: boolean;
   // the key word unrolls an echo column: how visible its copies are can be changed
   hasEcho?: boolean;
+  // the style has a shadow under its text (else the shadow starts at 0 %: none)
+  hasShadow?: boolean;
 };
 
 // The settings of the chosen style, in plain words, in unfolding groups: colours, font, size,
@@ -183,6 +188,7 @@ export function SettingsPanel({
   onResetAll,
   hasLight = false,
   hasEcho = false,
+  hasShadow = false,
 }: SettingsPanelProps) {
   const t = useTranslations("captions");
   const [fontTarget, setFontTarget] = useState<"text" | "emphasis">("text");
@@ -339,6 +345,23 @@ export function SettingsPanel({
           />
         </AccordionSection>
       ) : null}
+
+      <AccordionSection
+        title={t("tweaks.shadowTitle")}
+        summary={tweaks.shadow !== undefined ? `${tweaks.shadow} %` : original}
+        help={t("tweaks.shadowHelp")}
+      >
+        <SizeSlider
+          label={t("tweaks.shadowLabel")}
+          value={tweaks.shadow}
+          originalLabel={original}
+          min={GLOW_MIN}
+          max={GLOW_MAX}
+          step={GLOW_STEP}
+          base={hasShadow ? SIZE_DEFAULT : 0}
+          onChange={(shadow) => setTweaks({ shadow })}
+        />
+      </AccordionSection>
 
       {hasEcho ? (
         <AccordionSection

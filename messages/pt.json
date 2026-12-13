@@ -369,7 +369,10 @@
       "glowLabel": "Intensidade do brilho",
       "echoTitle": "Eco",
       "echoHelp": "As cópias da palavra-chave que formam uma coluna: mais discretas ou mais visíveis.",
-      "echoLabel": "Visibilidade das cópias"
+      "echoLabel": "Visibilidade das cópias",
+      "shadowTitle": "Sombra",
+      "shadowHelp": "A sombra sob o texto: mais leve, mais forte ou nenhuma (0 %).",
+      "shadowLabel": "Intensidade da sombra"
     },
     "colors": {
       "swatch": "Cor {color}",
@@ -416,7 +419,8 @@
       "exitFullscreen": "Sair do ecrã inteiro",
       "rate": "Alterar a velocidade",
       "volume": "Alterar o volume",
-      "seek": "Posição no vídeo"
+      "seek": "Posição no vídeo",
+      "soundBlocked": "Toque para reativar o som"
     },
     "tabEdit": "Edição",
     "drawerOpen": "Abrir o painel",

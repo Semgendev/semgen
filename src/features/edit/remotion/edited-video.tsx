@@ -37,6 +37,21 @@ export type EditedVideoProps = {
   reframe?: Reframe | null;
 };
 
+// A phone browser may refuse to play a video with its sound (autoplay rules: the video that takes
+// over at a cut was not started by a touch). Remotion would then mute it for the rest of the session:
+// the person talks, nothing is heard (Ashanti, 2026-12-13). Instead it is played on without sound
+// and the preview offers to bring the sound back with one touch (caption-player.tsx).
+export const SOUND_BLOCKED_EVENT = "semgen:sound-blocked";
+
+function playWithoutSound() {
+  for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-voice]")) {
+    if (!video.paused || video.muted) continue;
+    video.muted = true;
+    void video.play().catch(() => {});
+  }
+  window.dispatchEvent(new Event(SOUND_BLOCKED_EVENT));
+}
+
 export type Reframe = { track: FaceTrack; source: { width: number; height: number } };
 
 function VideoLayers({
@@ -103,6 +118,8 @@ function VideoLayers({
           trimBefore={trimBefore}
           volume={volume}
           pauseWhenBuffering={pauseWhenBuffering}
+          data-voice="true"
+          onAutoPlayError={pauseWhenBuffering ? playWithoutSound : undefined}
           style={{
             width: "100%",
             height: "100%",

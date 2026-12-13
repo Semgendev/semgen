@@ -369,7 +369,10 @@
       "glowLabel": "Glow strength",
       "echoTitle": "Echo",
       "echoHelp": "The copies of the key word that form a column: more discreet or more visible.",
-      "echoLabel": "Visibility of the copies"
+      "echoLabel": "Visibility of the copies",
+      "shadowTitle": "Shadow",
+      "shadowHelp": "The shadow under the text: lighter, stronger, or none (0 %).",
+      "shadowLabel": "Shadow strength"
     },
     "colors": {
       "swatch": "Colour {color}",
@@ -416,7 +419,8 @@
       "exitFullscreen": "Exit full screen",
       "rate": "Change playback speed",
       "volume": "Change volume",
-      "seek": "Position in the video"
+      "seek": "Position in the video",
+      "soundBlocked": "Tap to turn the sound back on"
     },
     "tabEdit": "Edit",
     "drawerOpen": "Open the panel",

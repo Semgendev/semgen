@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { FONT_FACES } from "./fonts-data";
+import { ADDED_SHADOW } from "./presets";
 import { FONT_IDS, type AnimationIn, type CaptionStyle, type FontId, type TextLook } from "./style";
 
 // What a user can change on top of a style, beyond its two colours: the fonts, the sizes, how the
@@ -40,6 +41,9 @@ export const captionTweaksSchema = z.object({
   glow: z.number().int().min(GLOW_MIN).max(GLOW_MAX).optional(),
   // how visible the copies of an echo column are, in % of the style
   echo: z.number().int().min(GLOW_MIN).max(GLOW_MAX).optional(),
+  // how strong the shadow under the text is, in % of the style's (0 = none); on a style without a
+  // shadow, a soft one is added at this strength
+  shadow: z.number().int().min(GLOW_MIN).max(GLOW_MAX).optional(),
 });
 export type CaptionTweaks = z.infer<typeof captionTweaksSchema>;
 
@@ -64,7 +68,8 @@ export function hasTweaks(tweaks: CaptionTweaks | undefined): boolean {
     tweaks.position ||
     tweaks.outline ||
     tweaks.glow !== undefined ||
-    tweaks.echo !== undefined,
+    tweaks.echo !== undefined ||
+    tweaks.shadow !== undefined,
   );
 }
 
@@ -79,6 +84,26 @@ export function hasLight(style: CaptionStyle): boolean {
     (look) =>
       Boolean(look.deepGlow) || Boolean(look.rays) || Boolean(look.haze) || Boolean(look.glow),
   );
+}
+
+// True when the text or the key word of the style has a shadow under it.
+export function hasShadow(style: CaptionStyle): boolean {
+  return Boolean(style.base.shadow || style.emphasis.shadow);
+}
+
+function withShadow(look: TextLook, percent: number): TextLook {
+  if (percent <= 0) return { ...look, shadow: null };
+  const factor = percent / 100;
+  const shadow = look.shadow ?? ADDED_SHADOW;
+  return {
+    ...look,
+    shadow: {
+      color: scaleAlpha(shadow.color, factor),
+      // a stronger shadow also spreads and drops a little more
+      blurEm: Math.min(1, shadow.blurEm * Math.max(0.5, Math.sqrt(factor))),
+      offsetYEm: Math.max(-0.5, Math.min(0.5, shadow.offsetYEm * Math.max(0.5, Math.sqrt(factor)))),
+    },
+  };
 }
 
 // "#RRGGBBAA" (or "#RRGGBB") with its opacity multiplied.
@@ -175,6 +200,13 @@ export function applyTweaks(style: CaptionStyle, tweaks: CaptionTweaks | undefin
       ...next,
       base: withLight(next.base, tweaks.glow),
       emphasis: withLight(next.emphasis, tweaks.glow),
+    };
+  }
+  if (tweaks.shadow !== undefined) {
+    next = {
+      ...next,
+      base: withShadow(next.base, tweaks.shadow),
+      emphasis: withShadow(next.emphasis, tweaks.shadow),
     };
   }
   if (tweaks.echo !== undefined && next.emphasis.echo) {

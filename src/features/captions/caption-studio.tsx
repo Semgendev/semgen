@@ -84,7 +84,7 @@ import { SettingsPanel } from "./settings-panel";
 import { PANEL_CARD, StylePanel } from "./style-panel";
 import { StudioDrawer } from "./studio-drawer";
 import { StudioTabs, type TabId } from "./studio-tabs";
-import { applyTweaks, hasEcho, hasLight, hasTweaks, type CaptionTweaks } from "./tweaks";
+import { applyTweaks, hasEcho, hasLight, hasShadow, hasTweaks, type CaptionTweaks } from "./tweaks";
 
 // Colour pickers save a moment after the last change (a native picker fires on every move).
 const SAVE_DELAY_MS = 500;
@@ -1029,6 +1029,7 @@ export function CaptionStudio({
                     onResetAll={resetSettings}
                     hasLight={hasLight(CAPTION_PRESETS[preset])}
                     hasEcho={hasEcho(CAPTION_PRESETS[preset])}
+                    hasShadow={hasShadow(CAPTION_PRESETS[preset])}
                   />
                 }
               />

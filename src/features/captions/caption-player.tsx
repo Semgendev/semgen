@@ -4,6 +4,7 @@ import type { BrollProps } from "../broll/remotion/broll-layer";
 import { shownBroll } from "./remotion/export-props";
 import type { SceneLuma } from "./readable";
 import { Player, type PlayerRef } from "@remotion/player";
+import { VolumeX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 
@@ -25,6 +26,7 @@ import { editedTimeline } from "../edit/edited";
 import { EMPTY_EDIT_PLAN, type EditPlan } from "../edit/plan";
 import { withTextMotion } from "../edit/text-motion";
 import { toOutput, toSource } from "../edit/timeline";
+import { SOUND_BLOCKED_EVENT } from "../edit/remotion/edited-video";
 
 // 60 images per second in the preview: half the steps between two frames, so motion looks smooth.
 export const CAPTION_FPS = 60;
@@ -168,6 +170,21 @@ export function CaptionPlayer({
   useEffect(() => {
     segmentsRef.current = edit?.segments;
   }, [edit]);
+  // the phone refused the sound of a video (edited-video.tsx): a button brings it back with a touch
+  const [soundBlocked, setSoundBlocked] = useState(false);
+  useEffect(() => {
+    const onBlocked = () => setSoundBlocked(true);
+    window.addEventListener(SOUND_BLOCKED_EVENT, onBlocked);
+    return () => window.removeEventListener(SOUND_BLOCKED_EVENT, onBlocked);
+  }, []);
+  const restoreSound = () => {
+    // inside the touch: the browser lets the sound play again
+    for (const video of box.current?.querySelectorAll<HTMLVideoElement>("video[data-voice]") ??
+      []) {
+      video.muted = false;
+    }
+    setSoundBlocked(false);
+  };
   // the player's own controls only show in full screen (the timeline below does the rest)
   const [fullscreen, setFullscreen] = useState(false);
   const lastMs = useRef(-1);
@@ -336,7 +353,7 @@ export function CaptionPlayer({
       {/* The video picture: it may be made smaller (tall videos, see above). The timeline is not. */}
       <div
         data-player-picture
-        className="w-full"
+        className="relative w-full"
         style={{
           // height kept for the rest of the page (--player-room, more on a phone while a text is moved)
           maxWidth: `min(calc((100dvh - var(--player-room, 13.1rem)) * ${width / height}), ${
@@ -367,6 +384,19 @@ export function CaptionPlayer({
             aspectRatio: `${width} / ${height}`,
           }}
         />
+        {soundBlocked ? (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              restoreSound();
+            }}
+            className="bg-surface text-text border-border focus-visible:ring-focus absolute top-3 left-1/2 z-10 flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full border px-4 text-sm font-semibold shadow-lg outline-none focus-visible:ring-2"
+          >
+            <VolumeX className="text-brand size-4" aria-hidden="true" />
+            {t("soundBlocked")}
+          </button>
+        ) : null}
       </div>
       <PlayerControls
         player={player}

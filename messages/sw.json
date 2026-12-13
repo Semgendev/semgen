@@ -369,7 +369,10 @@
       "glowLabel": "Nguvu ya mng'ao",
       "echoTitle": "Mwangwi",
       "echoHelp": "Nakala za neno kuu zinazounda safu: zisionekane sana au zionekane zaidi.",
-      "echoLabel": "Kuonekana kwa nakala"
+      "echoLabel": "Kuonekana kwa nakala",
+      "shadowTitle": "Kivuli",
+      "shadowHelp": "Kivuli chini ya maandishi: chepesi, kizito, au hakuna (0 %).",
+      "shadowLabel": "Nguvu ya kivuli"
     },
     "colors": {
       "swatch": "Rangi {color}",
@@ -416,7 +419,8 @@
       "exitFullscreen": "Toka kwenye skrini nzima",
       "rate": "Badilisha kasi",
       "volume": "Badilisha sauti",
-      "seek": "Mahali kwenye video"
+      "seek": "Mahali kwenye video",
+      "soundBlocked": "Gusa ili kurudisha sauti"
     },
     "tabEdit": "Uhariri",
     "drawerOpen": "Fungua paneli",

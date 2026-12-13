@@ -117,7 +117,8 @@ export function StylePanel<Id extends LabPresetId = PresetId>({
                 playing={live || previewHover}
                 replay={replay}
                 resume
-                className="border-border mx-auto max-w-60 rounded-xl border"
+                // smaller on a phone: the colours, fonts and sizes below stay in sight
+                className="border-border mx-auto max-w-60 rounded-xl border max-lg:max-w-36"
               />
             </div>
           </div>

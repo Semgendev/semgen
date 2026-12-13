@@ -222,10 +222,19 @@ export function paginate(
   );
   const starts: number[] = [];
   merged.forEach((group, index) => {
-    const lead = (group[0]?.start ?? 0) - TEXT_LEAD_MS;
-    // never before the previous caption has finished its last word
+    const first = group[0]?.start ?? 0;
+    const lead = first - TEXT_LEAD_MS;
+    // never before the previous caption has finished its last word... but never after this
+    // caption's own first word either: a word whose end runs long (a pause counted in it, often
+    // in real transcripts) would push this caption past the next one, which then hid it
+    // (Ashanti, 2026-12-13: words of the transcript never shown)
     const previous = merged[index - 1];
-    starts.push(Math.max(0, lead, previous?.[previous.length - 1]?.end ?? 0));
+    const previousEnd = previous?.[previous.length - 1]?.end ?? 0;
+    // and always in order, a little after the previous caption
+    const before = starts[index - 1];
+    starts.push(
+      Math.max(0, lead, Math.min(previousEnd, first), before === undefined ? 0 : before + 1),
+    );
   });
 
   const kinds = style.compose
