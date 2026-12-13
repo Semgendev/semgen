@@ -19,6 +19,7 @@ import {
   Wand2,
   Wifi,
 } from "lucide-react";
+import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { Suspense, type ReactNode } from "react";
 
@@ -133,14 +134,19 @@ async function HeaderActions() {
       >
         {t("login")}
       </Link>
-      <PrimaryButton href="/login">{t("start")}</PrimaryButton>
+      <PrimaryButton href="/login?mode=signup">{t("start")}</PrimaryButton>
     </>
   );
 }
 
+// The year of the footer: read at request time (a prerendered page must not freeze the clock).
+async function CurrentYear() {
+  await connection();
+  return <>{new Date().getFullYear()}</>;
+}
+
 export async function LandingPage() {
   const t = await getTranslations("landing");
-  const year = new Date().getFullYear();
 
   const links = [
     { href: "#examples", label: t("nav.examples") },
@@ -149,7 +155,7 @@ export async function LandingPage() {
     { href: "#faq", label: t("nav.faq") },
   ];
 
-  const startFallback = <PrimaryButton href="/login">{t("nav.start")}</PrimaryButton>;
+  const startFallback = <PrimaryButton href="/login?mode=signup">{t("nav.start")}</PrimaryButton>;
 
   return (
     <div className="bg-bg text-text relative min-h-screen overflow-x-clip">
@@ -231,7 +237,7 @@ export async function LandingPage() {
               </Reveal>
               <Reveal delay={0.24}>
                 <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
-                  <PrimaryButton href="/login" large>
+                  <PrimaryButton href="/login?mode=signup" large>
                     {t("hero.ctaPrimary")}
                   </PrimaryButton>
                   <a
@@ -329,8 +335,11 @@ export async function LandingPage() {
                 delay={(i % 4) * 0.06}
                 className={`w-[70%] shrink-0 snap-center sm:w-auto ${i === 0 ? "lg:row-span-2" : ""}`}
               >
-                <article className="group border-border bg-bg h-full overflow-hidden rounded-3xl border transition-transform duration-300 hover:-translate-y-1">
-                  <div className={`overflow-hidden ${i === 0 ? "aspect-[9/16]" : "aspect-[4/5]"}`}>
+                <article className="group border-border bg-bg flex h-full flex-col overflow-hidden rounded-3xl border transition-transform duration-300 hover:-translate-y-1">
+                  {/* the tall first card: its video fills all the height left by the text */}
+                  <div
+                    className={`overflow-hidden ${i === 0 ? "aspect-[4/5] lg:aspect-auto lg:min-h-0 lg:flex-1" : "aspect-[4/5]"}`}
+                  >
                     <AutoplayVideo
                       src={withBasePath(`/landing/f-${key}.mp4`)}
                       poster={withBasePath(`/landing/f-${key}.jpg`)}
@@ -469,7 +478,7 @@ export async function LandingPage() {
             </h2>
             <p className="text-text-2 mx-auto mt-5 max-w-xl text-lg">{t("cta.subtitle")}</p>
             <div className="mt-9 flex justify-center">
-              <PrimaryButton href="/login" large>
+              <PrimaryButton href="/login?mode=signup" large>
                 {t("cta.button")}
               </PrimaryButton>
             </div>
@@ -519,7 +528,11 @@ export async function LandingPage() {
           </div>
         </div>
         <p className="text-text-3 mx-auto mt-10 max-w-6xl text-xs">
-          © {year} SemGen Studio. {t("footer.rights")}
+          ©{" "}
+          <Suspense fallback={null}>
+            <CurrentYear />
+          </Suspense>{" "}
+          SemGen Studio. {t("footer.rights")}
         </p>
       </footer>
     </div>

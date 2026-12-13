@@ -42,7 +42,19 @@
       "edit": "Edição em 1 clique"
     },
     "privacy": "Privacidade",
-    "terms": "Termos"
+    "terms": "Termos",
+    "tabLogin": "Entrar",
+    "tabSignup": "Criar conta",
+    "back": "Início",
+    "signupTitle": "Crie sua conta <accent>grátis</accent>",
+    "signupSubtitle": "10 créditos grátis para testar. Sem senha, sem cartão.",
+    "signupSubmit": "Criar minha conta",
+    "perks": [
+      "Legendas animadas e edição em 1 clique",
+      "Transcrição perfeita em 99 idiomas",
+      "Vídeo exportado idêntico à prévia"
+    ],
+    "consent": "Ao continuar, você aceita os <terms>termos</terms> e a <privacy>política de privacidade</privacy>."
   },
   "account": {
     "title": "Minha conta",

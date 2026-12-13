@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 
+import { BUTTON_GRADIENT, BUTTON_SHADOW } from "@/features/landing/landing-colors";
 import { withBasePath } from "@/lib/base-path";
 
 import { sendMagicLink, signInWithGoogle, type MagicLinkState } from "./actions";
@@ -16,6 +17,8 @@ type LoginFormProps = {
   locale: string;
   next?: string;
   linkError: boolean;
+  // the sign-up tab: same passwordless flow, its own button label
+  signup?: boolean;
 };
 
 // Google is on unless the build turns it off (a project without the Google provider set up).
@@ -27,7 +30,7 @@ function GoogleButton({ label }: { label: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="bg-text text-bg focus-visible:ring-focus flex h-12 w-full items-center justify-center gap-3 rounded-xl text-[15px] font-semibold shadow-lg transition-[transform,opacity] outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.99] disabled:opacity-60"
+      className="bg-text text-bg focus-visible:ring-focus flex h-13 w-full items-center justify-center gap-3 rounded-xl text-[15px] font-semibold shadow-lg transition-[transform,opacity] outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.99] disabled:opacity-60"
     >
       {pending ? (
         <Loader2 className="size-5 animate-spin" aria-hidden="true" />
@@ -41,7 +44,7 @@ function GoogleButton({ label }: { label: string }) {
   );
 }
 
-export function LoginForm({ locale, next, linkError }: LoginFormProps) {
+export function LoginForm({ locale, next, linkError, signup = false }: LoginFormProps) {
   const t = useTranslations("auth");
   const [state, formAction, pending] = useActionState(sendMagicLink, initialState);
   const turnstile = useRef<TurnstileInstance>(null);
@@ -101,14 +104,14 @@ export function LoginForm({ locale, next, linkError }: LoginFormProps) {
           placeholder={t("emailPlaceholder")}
           required
           maxLength={254}
-          className="glass-soft text-text placeholder:text-text-3 focus-visible:ring-focus h-12 rounded-xl px-4 text-[15px] outline-none focus-visible:ring-2"
+          className="bg-bg border-border text-text placeholder:text-text-3 focus-visible:ring-focus focus-visible:border-brand h-13 rounded-xl border px-4 text-base outline-none focus-visible:ring-2"
         />
 
         {siteKey ? (
           <Turnstile
             ref={turnstile}
             siteKey={siteKey}
-            options={{ language: locale, theme: "dark" }}
+            options={{ language: locale, theme: "auto" }}
           />
         ) : null}
 
@@ -121,10 +124,11 @@ export function LoginForm({ locale, next, linkError }: LoginFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="bg-brand text-on-brand focus-visible:ring-focus flex h-12 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold transition-[transform,opacity] outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.99] disabled:opacity-60"
+          className="text-on-brand focus-visible:ring-focus flex h-13 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold transition-[transform,opacity] outline-none hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-0 disabled:opacity-60"
+          style={{ background: BUTTON_GRADIENT, boxShadow: BUTTON_SHADOW }}
         >
           {pending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
-          {pending ? t("sending") : t("submit")}
+          {pending ? t("sending") : signup ? t("signupSubmit") : t("submit")}
         </button>
       </form>
 

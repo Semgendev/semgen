@@ -5,7 +5,7 @@ test("palette choice is applied instantly, kept after reload, and never on the l
 }) => {
   await page.goto("/fr/settings/appearance");
   const html = page.locator("html");
-  await expect(html).toHaveAttribute("data-palette", "cobalt");
+  await expect(html).toHaveAttribute("data-palette", "braise");
 
   await page.getByRole("radio", { name: /Teal & Safran/ }).click();
   await expect(html).toHaveAttribute("data-palette", "teal");
@@ -20,7 +20,7 @@ test("palette choice is applied instantly, kept after reload, and never on the l
 
   // The landing page keeps the brand identity.
   await page.goto("/fr");
-  await expect(html).toHaveAttribute("data-palette", "cobalt");
+  await expect(html).toHaveAttribute("data-palette", "braise");
 });
 
 test("dark mode and palette are independent", async ({ page }) => {

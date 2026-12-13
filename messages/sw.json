@@ -42,7 +42,19 @@
       "edit": "Uhariri kwa kubofya 1"
     },
     "privacy": "Faragha",
-    "terms": "Masharti"
+    "terms": "Masharti",
+    "tabLogin": "Ingia",
+    "tabSignup": "Fungua akaunti",
+    "back": "Nyumbani",
+    "signupTitle": "Fungua akaunti yako <accent>bure</accent>",
+    "signupSubtitle": "Krediti 10 za bure kujaribu. Bila nenosiri, bila kadi.",
+    "signupSubmit": "Fungua akaunti yangu",
+    "perks": [
+      "Manukuu yenye uhuishaji na uhariri kwa mbofyo 1",
+      "Unukuzi bila makosa kwa lugha 99",
+      "Video inayohamishwa ni sawa na onyesho"
+    ],
+    "consent": "Kwa kuendelea, unakubali <terms>masharti</terms> na <privacy>sera ya faragha</privacy>."
   },
   "account": {
     "title": "Akaunti yangu",

@@ -42,7 +42,19 @@
       "edit": "Edición en 1 clic"
     },
     "privacy": "Privacidad",
-    "terms": "Condiciones"
+    "terms": "Condiciones",
+    "tabLogin": "Iniciar sesión",
+    "tabSignup": "Crear cuenta",
+    "back": "Inicio",
+    "signupTitle": "Crea tu cuenta <accent>gratis</accent>",
+    "signupSubtitle": "10 créditos de regalo para probar. Sin contraseña ni tarjeta.",
+    "signupSubmit": "Crear mi cuenta",
+    "perks": [
+      "Subtítulos animados y edición en 1 clic",
+      "Transcripción perfecta en 99 idiomas",
+      "Vídeo exportado idéntico a la vista previa"
+    ],
+    "consent": "Al continuar, aceptas las <terms>condiciones</terms> y la <privacy>política de privacidad</privacy>."
   },
   "account": {
     "title": "Mi cuenta",

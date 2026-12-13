@@ -42,7 +42,19 @@
       "edit": "Tek tıkla kurgu"
     },
     "privacy": "Gizlilik",
-    "terms": "Koşullar"
+    "terms": "Koşullar",
+    "tabLogin": "Giriş yap",
+    "tabSignup": "Hesap oluştur",
+    "back": "Ana sayfa",
+    "signupTitle": "<accent>Ücretsiz</accent> hesabını oluştur",
+    "signupSubtitle": "Denemek için 10 ücretsiz kredi. Şifre yok, kart yok.",
+    "signupSubmit": "Hesabımı oluştur",
+    "perks": [
+      "Animasyonlu altyazılar ve tek tıkla kurgu",
+      "99 dilde hatasız transkripsiyon",
+      "Önizlemeyle birebir aynı dışa aktarım"
+    ],
+    "consent": "Devam ederek <terms>koşulları</terms> ve <privacy>gizlilik politikasını</privacy> kabul edersin."
   },
   "account": {
     "title": "Hesabım",

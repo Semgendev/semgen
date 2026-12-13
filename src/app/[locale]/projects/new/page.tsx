@@ -1,5 +1,6 @@
 import { Scissors, Upload } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { ClipForm } from "@/features/clips/clip-form";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 type Mode = "upload" | "clips";
 
-export default async function NewProjectPage({
+async function NewProjectContent({
   params,
   searchParams,
 }: {
@@ -80,5 +81,17 @@ export default async function NewProjectPage({
         </Card>
       )}
     </main>
+  );
+}
+
+// ?mode= is read inside Suspense, so the page shell can still be prerendered.
+export default function NewProjectPage(props: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ mode?: string }>;
+}) {
+  return (
+    <Suspense fallback={<main className="flex-1" />}>
+      <NewProjectContent {...props} />
+    </Suspense>
   );
 }

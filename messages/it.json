@@ -42,7 +42,19 @@
       "edit": "Montaggio in 1 clic"
     },
     "privacy": "Privacy",
-    "terms": "Termini"
+    "terms": "Termini",
+    "tabLogin": "Accedi",
+    "tabSignup": "Crea account",
+    "back": "Home",
+    "signupTitle": "Crea il tuo account <accent>gratuito</accent>",
+    "signupSubtitle": "10 crediti in regalo per provare. Senza password né carta.",
+    "signupSubmit": "Crea il mio account",
+    "perks": [
+      "Sottotitoli animati e montaggio in 1 clic",
+      "Trascrizione perfetta in 99 lingue",
+      "Video esportato identico all’anteprima"
+    ],
+    "consent": "Continuando, accetti i <terms>termini</terms> e l’<privacy>informativa sulla privacy</privacy>."
   },
   "account": {
     "title": "Il mio account",

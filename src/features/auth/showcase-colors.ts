@@ -3,7 +3,7 @@
 // and dark mode alike). Allowed by tests/unit/no-raw-colors.test.ts.
 export const SHOWCASE_COLORS = {
   word: "#FFFFFF",
-  activeWord: "#FFC857",
+  activeWord: "#FFB37A",
   shadow: "0 2px 14px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.9)",
   shade: "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
 } as const;

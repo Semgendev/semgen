@@ -25,7 +25,7 @@
     "or": "ou",
     "sentTitle": "Vérifie ta boîte mail",
     "sentBody": "Nous avons envoyé un lien de connexion à ton e-mail. Il expire vite, ouvre-le rapidement.",
-    "bonus": "Nouveau ici ? Tu reçois 10 crédits offerts dès que ton e-mail est vérifié.",
+    "bonus": "Nouveau ici ? Tu reçois 10 crédits offerts dès que ton e-mail est vérifié.",
     "linkError": "Ce lien de connexion est invalide ou a expiré. Demande-en un nouveau.",
     "errors": {
       "invalid_email": "Entre une adresse e-mail valide.",
@@ -42,7 +42,19 @@
       "edit": "Montage en 1 clic"
     },
     "privacy": "Confidentialité",
-    "terms": "Conditions"
+    "terms": "Conditions",
+    "tabLogin": "Se connecter",
+    "tabSignup": "Créer un compte",
+    "back": "Accueil",
+    "signupTitle": "Crée ton compte <accent>gratuit</accent>",
+    "signupSubtitle": "10 crédits offerts pour essayer. Sans mot de passe, sans carte bancaire.",
+    "signupSubmit": "Créer mon compte",
+    "perks": [
+      "Sous-titres animés et montage en 1 clic",
+      "Transcription sans faute dans 99 langues",
+      "Vidéo exportée identique à l’aperçu"
+    ],
+    "consent": "En continuant, tu acceptes les <terms>conditions</terms> et la <privacy>politique de confidentialité</privacy>."
   },
   "account": {
     "title": "Mon espace",
@@ -736,7 +748,7 @@
       "badge": "Nouveau · Montage motion design par l'IA",
       "title": "Tes vidéos montées comme par un pro,",
       "titleAccent": "en un clic.",
-      "subtitle": "Sous-titres animés, montage automatique, b-roll et traduction en 108 langues : SemGen transforme ta vidéo brute en contenu prêt à publier sur TikTok, Reels et Shorts.",
+      "subtitle": "Sous-titres animés, montage automatique, b-roll et traduction en 108 langues : SemGen transforme ta vidéo brute en contenu prêt à publier sur TikTok, Reels et Shorts.",
       "ctaPrimary": "Commencer gratuitement",
       "ctaSecondary": "Voir le résultat",
       "trust1": "10 crédits offerts",
@@ -751,7 +763,7 @@
     "beforeAfter": {
       "eyebrow": "Le résultat",
       "title": "Avant. Après.",
-      "subtitle": "La même vidéo : brute, puis montée par SemGen. Glisse pour comparer.",
+      "subtitle": "La même vidéo : brute, puis montée par SemGen. Glisse pour comparer.",
       "before": "Avant",
       "after": "Après",
       "handle": "Glisser pour comparer avant et après"
@@ -786,7 +798,7 @@
         },
         "repeat": {
           "title": "Effet d'insistance",
-          "text": "Noir et blanc, cadre qui se resserre : le message frappe."
+          "text": "Noir et blanc, cadre qui se resserre : le message frappe."
         },
         "page": {
           "title": "Pages graphiques",
@@ -812,15 +824,15 @@
       },
       "edit": {
         "title": "Montage automatique",
-        "text": "Silences et hésitations coupés, zooms dynamiques, transitions : le rythme tient du début à la fin."
+        "text": "Silences et hésitations coupés, zooms dynamiques, transitions : le rythme tient du début à la fin."
       },
       "broll": {
         "title": "B-roll au bon mot",
-        "text": "Ajoute tes photos et tes clips : l'IA les place sur le mot juste, avec 12 mises en page animées."
+        "text": "Ajoute tes photos et tes clips : l'IA les place sur le mot juste, avec 12 mises en page animées."
       },
       "reframe": {
         "title": "Recadrage intelligent",
-        "text": "Du 16:9 au 9:16 en un clic : le cadre suit la personne qui parle."
+        "text": "Du 16:9 au 9:16 en un clic : le cadre suit la personne qui parle."
       },
       "translate": {
         "title": "Traduction en 108 langues",
@@ -828,7 +840,7 @@
       },
       "clips": {
         "title": "Clips depuis un lien",
-        "text": "Colle un lien YouTube : l'IA trouve les meilleurs moments et en fait des clips.",
+        "text": "Colle un lien YouTube : l'IA trouve les meilleurs moments et en fait des clips.",
         "badge": "Nouveau"
       },
       "export": {
@@ -879,22 +891,22 @@
     "faq": {
       "eyebrow": "Questions",
       "title": "Questions fréquentes",
-      "q1": "C'est gratuit ?",
+      "q1": "C'est gratuit ?",
       "a1": "Tu reçois 10 crédits offerts à l'inscription, sans carte bancaire. Un crédit correspond à une minute de vidéo sous-titrée et exportée.",
-      "q2": "Quelles langues sont prises en charge ?",
+      "q2": "Quelles langues sont prises en charge ?",
       "a2": "SemGen reconnaît 99 langues parlées, traduit tes sous-titres dans 108 langues, et son interface existe en 10 langues.",
-      "q3": "Est-ce que ça marche sur téléphone ?",
+      "q3": "Est-ce que ça marche sur téléphone ?",
       "a3": "Oui. SemGen fonctionne dans le navigateur de ton téléphone, de ta tablette ou de ton ordinateur. Rien à installer.",
-      "q4": "Mes vidéos restent-elles privées ?",
+      "q4": "Mes vidéos restent-elles privées ?",
       "a4": "Oui. Toi seul as accès à tes projets, et tes fichiers sont stockés de façon sécurisée.",
-      "q5": "Quels formats puis-je exporter ?",
+      "q5": "Quels formats puis-je exporter ?",
       "a5": "Vertical 9:16 pour TikTok, Reels et Shorts, mais aussi carré et horizontal. La vidéo exportée est identique à l'aperçu.",
-      "q6": "Faut-il savoir monter des vidéos ?",
-      "a6": "Non. Un clic suffit pour un montage complet. Si tu veux, tu peux tout ajuster : texte, style, coupes, position."
+      "q6": "Faut-il savoir monter des vidéos ?",
+      "a6": "Non. Un clic suffit pour un montage complet. Si tu veux, tu peux tout ajuster : texte, style, coupes, position."
     },
     "cta": {
       "title": "Ta prochaine vidéo mérite mieux qu'un montage à la main.",
-      "subtitle": "Essaie SemGen gratuitement : 10 crédits offerts, sans carte bancaire.",
+      "subtitle": "Essaie SemGen gratuitement : 10 crédits offerts, sans carte bancaire.",
       "button": "Commencer gratuitement"
     },
     "footer": {

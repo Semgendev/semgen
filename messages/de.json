@@ -42,7 +42,19 @@
       "edit": "Schnitt mit 1 Klick"
     },
     "privacy": "Datenschutz",
-    "terms": "Nutzungsbedingungen"
+    "terms": "Nutzungsbedingungen",
+    "tabLogin": "Anmelden",
+    "tabSignup": "Konto erstellen",
+    "back": "Startseite",
+    "signupTitle": "Erstelle dein <accent>kostenloses</accent> Konto",
+    "signupSubtitle": "10 Gratis-Credits zum Testen. Ohne Passwort, ohne Kreditkarte.",
+    "signupSubmit": "Konto erstellen",
+    "perks": [
+      "Animierte Untertitel und Schnitt mit 1 Klick",
+      "Fehlerfreie Transkription in 99 Sprachen",
+      "Exportiertes Video identisch mit der Vorschau"
+    ],
+    "consent": "Mit dem Fortfahren akzeptierst du die <terms>Bedingungen</terms> und die <privacy>Datenschutzerklärung</privacy>."
   },
   "account": {
     "title": "Mein Konto",

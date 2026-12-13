@@ -42,7 +42,19 @@
       "edit": "One-click editing"
     },
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "tabLogin": "Log in",
+    "tabSignup": "Sign up",
+    "back": "Home",
+    "signupTitle": "Create your <accent>free</accent> account",
+    "signupSubtitle": "10 free credits to try it. No password, no credit card.",
+    "signupSubmit": "Create my account",
+    "perks": [
+      "Animated captions and one-click editing",
+      "Flawless transcription in 99 languages",
+      "Exported video identical to the preview"
+    ],
+    "consent": "By continuing, you accept the <terms>terms</terms> and the <privacy>privacy policy</privacy>."
   },
   "account": {
     "title": "My account",
