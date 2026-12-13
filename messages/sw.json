@@ -714,5 +714,197 @@
       "daily_limit": "Umefikia kikomo cha leo (maombi 5 ya klipu).",
       "unknown": "Hitilafu imetokea. Jaribu tena."
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "SemGen Studio — Manukuu yenye uhuishaji na uhariri wa video kwa AI",
+      "description": "Manukuu yenye uhuishaji, uhariri wa kiotomatiki, b-roll na tafsiri katika lugha 108. Geuza video ghafi kuwa maudhui tayari kwa TikTok, Reels na Shorts."
+    },
+    "nav": {
+      "features": "Vipengele",
+      "examples": "Mifano",
+      "how": "Inavyofanya kazi",
+      "faq": "Maswali",
+      "login": "Ingia",
+      "start": "Anza bure",
+      "dashboard": "Eneo langu",
+      "menu": "Menyu",
+      "close": "Funga menyu",
+      "skip": "Nenda kwenye maudhui"
+    },
+    "hero": {
+      "badge": "Mpya · Uhariri wa motion design kwa AI",
+      "title": "Video zako zimehaririwa kama na mtaalamu,",
+      "titleAccent": "kwa mbofyo mmoja.",
+      "subtitle": "Manukuu yenye uhuishaji, uhariri wa kiotomatiki, b-roll na tafsiri katika lugha 108: SemGen hugeuza video yako ghafi kuwa maudhui tayari kuchapishwa kwenye TikTok, Reels na Shorts.",
+      "ctaPrimary": "Anza bure",
+      "ctaSecondary": "Tazama matokeo",
+      "trust1": "Mikopo 10 bila malipo",
+      "trust2": "Bila kadi ya benki",
+      "trust3": "Hakuna cha kusakinisha",
+      "chipTranscription": "Unukuzi katika lugha 99",
+      "chipStyles": "Mitindo 40 yenye uhuishaji",
+      "chipEdit": "Uhariri wa kiotomatiki",
+      "chipBroll": "B-roll iliyowekwa na AI",
+      "videoLabel": "Video ya mfano iliyohaririwa kwa SemGen"
+    },
+    "beforeAfter": {
+      "eyebrow": "Matokeo",
+      "title": "Kabla. Baada.",
+      "subtitle": "Video ile ile: ghafi, kisha imehaririwa na SemGen. Telezesha ulinganishe.",
+      "before": "Kabla",
+      "after": "Baada",
+      "handle": "Telezesha kulinganisha kabla na baada"
+    },
+    "stats": {
+      "styles": "mitindo ya manukuu yenye uhuishaji",
+      "translate": "lugha za tafsiri",
+      "transcribe": "lugha zinazotambuliwa",
+      "oneClick": "kuhariri video yako",
+      "oneClickValue": "Mbofyo 1"
+    },
+    "showcase": {
+      "eyebrow": "Mifano",
+      "title": "Motion design, si manukuu tu",
+      "subtitle": "Kila sentensi inakuwa kilele. Hivi ndivyo SemGen inavyoweza.",
+      "items": {
+        "captions": {
+          "title": "Manukuu ya kihariri",
+          "text": "Neno kuu linajitokeza kwa maandishi yaliyoinama ndani ya kisanduku kinachofunguka kwa wakati unaofaa."
+        },
+        "counter": {
+          "title": "Namba zinazohesabika",
+          "text": "Kiasi kinakuwa kihesabu chenye mwanga kinachosogea."
+        },
+        "step": {
+          "title": "Hatua zilizo wazi",
+          "text": "Kila hatua inaonekana ndani ya kidonge maridadi."
+        },
+        "map": {
+          "title": "Ramani na safari",
+          "text": "Miji miwili, njia inayojichora yenyewe, na ndege inayoifuata."
+        },
+        "repeat": {
+          "title": "Athari ya msisitizo",
+          "text": "Nyeusi na nyeupe, fremu inayobana: ujumbe unaingia moja kwa moja."
+        },
+        "page": {
+          "title": "Kurasa za picha",
+          "text": "Sentensi kuu kwenye skrini nzima, na vitu vinavyoelea."
+        },
+        "object": {
+          "title": "Vitu vya 3D",
+          "text": "Kitu kinatokea kando yako kwenye neno sahihi."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Vipengele",
+      "title": "Kila kitu kwa video zinazoshika umakini",
+      "subtitle": "Zana moja, kuanzia neno la kwanza hadi faili tayari kuchapishwa.",
+      "captions": {
+        "title": "Mitindo 40 ya manukuu yenye uhuishaji",
+        "text": "Mitindo ya kiwango cha After Effects, fonti za premium na neno kuu likiangaziwa. Kila neno linafika kwa wakati sahihi."
+      },
+      "transcription": {
+        "title": "Unukuzi usio na makosa",
+        "text": "AI inatambua lugha 99 na kurekebisha makosa yenyewe. Unabadilisha neno kwa ishara moja."
+      },
+      "edit": {
+        "title": "Uhariri wa kiotomatiki",
+        "text": "Ukimya na kusita vinakatwa, kuna zoom zenye nguvu na mabadiliko laini: kasi inadumu tangu mwanzo hadi mwisho."
+      },
+      "broll": {
+        "title": "B-roll kwenye neno sahihi",
+        "text": "Ongeza picha na klipu zako: AI inaziweka kwenye neno sahihi, kwa miundo 12 yenye uhuishaji."
+      },
+      "reframe": {
+        "title": "Kupanga fremu kwa akili",
+        "text": "Kutoka 16:9 hadi 9:16 kwa mbofyo mmoja: fremu inamfuata mtu anayezungumza."
+      },
+      "translate": {
+        "title": "Tafsiri katika lugha 108",
+        "text": "Manukuu yale yale, mtindo ule ule, katika lugha ya hadhira yako. Kiarabu na Kihindi vimo."
+      },
+      "clips": {
+        "title": "Klipu kutoka kwenye kiungo",
+        "text": "Bandika kiungo cha YouTube: AI inapata nyakati bora na kuzigeuza klipu.",
+        "badge": "Mpya"
+      },
+      "export": {
+        "title": "Usafirishaji sahihi",
+        "text": "Video unayopakua ni sawa kabisa na hakikisho. Hakuna upotevu wa ubora."
+      },
+      "light": {
+        "title": "Laini hata kwenye 4G",
+        "text": "SemGen inaandaa nakala nyepesi kwa hakikisho. Asili inabaki na ubora wake wote kwa usafirishaji."
+      }
+    },
+    "how": {
+      "eyebrow": "Inavyofanya kazi",
+      "title": "Hatua tatu, dakika chache",
+      "step1": {
+        "title": "Leta video yako",
+        "text": "Kutoka kwenye simu au kompyuta yako, au bandika kiungo."
+      },
+      "step2": {
+        "title": "AI inahariri",
+        "text": "Unukuzi, usahihishaji, mtindo, ukataji, zoom na b-roll. Rekebisha chochote unachotaka."
+      },
+      "step3": {
+        "title": "Pakua na uchapishe",
+        "text": "Video tayari kwa TikTok, Reels na Shorts, katika muundo unaohitaji."
+      }
+    },
+    "audience": {
+      "eyebrow": "Kwa nani",
+      "title": "Imeundwa kwa wanaochapisha mara kwa mara",
+      "creators": {
+        "title": "Waundaji wa maudhui",
+        "text": "Chapisha zaidi, kwa mwonekano unaotofautiana."
+      },
+      "business": {
+        "title": "Wajasiriamali na biashara mtandaoni",
+        "text": "Onyesha bidhaa zako kwa video zinazouza."
+      },
+      "coaches": {
+        "title": "Wakufunzi na makocha",
+        "text": "Maelezo wazi, yenye hatua na namba zenye uhuishaji."
+      },
+      "agencies": {
+        "title": "Wakala na wahariri",
+        "text": "Wasilisha haraka bila kupunguza ubora."
+      }
+    },
+    "faq": {
+      "eyebrow": "Maswali",
+      "title": "Maswali yanayoulizwa mara kwa mara",
+      "q1": "Je, ni bure?",
+      "a1": "Unapata mikopo 10 bila malipo unapojisajili, bila kadi ya benki. Mkopo mmoja ni dakika moja ya video yenye manukuu iliyosafirishwa.",
+      "q2": "Lugha gani zinaungwa mkono?",
+      "a2": "SemGen inatambua lugha 99 zinazozungumzwa, inatafsiri manukuu yako katika lugha 108, na kiolesura chake kinapatikana katika lugha 10.",
+      "q3": "Je, inafanya kazi kwenye simu?",
+      "a3": "Ndiyo. SemGen inafanya kazi kwenye kivinjari cha simu, tableti au kompyuta yako. Hakuna cha kusakinisha.",
+      "q4": "Je, video zangu zinabaki siri?",
+      "a4": "Ndiyo. Ni wewe tu unayeweza kufikia miradi yako, na faili zako zinahifadhiwa kwa usalama.",
+      "q5": "Naweza kusafirisha miundo gani?",
+      "a5": "Wima 9:16 kwa TikTok, Reels na Shorts, pamoja na mraba na mlalo. Video iliyosafirishwa ni sawa kabisa na hakikisho.",
+      "q6": "Je, lazima nijue kuhariri video?",
+      "a6": "Hapana. Mbofyo mmoja unatosha kwa uhariri kamili. Ukitaka, unaweza kurekebisha kila kitu: maandishi, mtindo, ukataji, mahali."
+    },
+    "cta": {
+      "title": "Video yako ijayo inastahili zaidi ya uhariri wa mkono.",
+      "subtitle": "Jaribu SemGen bure: mikopo 10 bila malipo, bila kadi ya benki.",
+      "button": "Anza bure"
+    },
+    "footer": {
+      "tagline": "Studio ya uhariri wa video kwa AI kwa waundaji wa maudhui.",
+      "product": "Bidhaa",
+      "legal": "Kisheria",
+      "privacy": "Faragha",
+      "terms": "Masharti ya matumizi",
+      "rights": "Haki zote zimehifadhiwa.",
+      "language": "Lugha"
+    }
   }
 }

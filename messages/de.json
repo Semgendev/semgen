@@ -714,5 +714,197 @@
       "daily_limit": "Du hast das heutige Limit erreicht (5 Clip-Anfragen).",
       "unknown": "Etwas ist schiefgelaufen. Versuche es erneut."
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "SemGen Studio — Animierte Untertitel und KI-Videoschnitt",
+      "description": "Animierte Untertitel, automatischer Schnitt, B-Roll und Übersetzung in 108 Sprachen. Mach aus einem Rohvideo Inhalte für TikTok, Reels und Shorts."
+    },
+    "nav": {
+      "features": "Funktionen",
+      "examples": "Beispiele",
+      "how": "So funktioniert's",
+      "faq": "Fragen",
+      "login": "Anmelden",
+      "start": "Kostenlos starten",
+      "dashboard": "Mein Bereich",
+      "menu": "Menü",
+      "close": "Menü schließen",
+      "skip": "Zum Inhalt springen"
+    },
+    "hero": {
+      "badge": "Neu · Motion-Design-Schnitt mit KI",
+      "title": "Deine Videos geschnitten wie vom Profi,",
+      "titleAccent": "mit einem Klick.",
+      "subtitle": "Animierte Untertitel, automatischer Schnitt, b-roll und Übersetzung in 108 Sprachen: SemGen macht aus deinem Rohvideo Inhalte, die du direkt auf TikTok, Reels und Shorts posten kannst.",
+      "ctaPrimary": "Kostenlos starten",
+      "ctaSecondary": "Ergebnis ansehen",
+      "trust1": "10 Gratis-Credits",
+      "trust2": "Keine Kreditkarte",
+      "trust3": "Nichts zu installieren",
+      "chipTranscription": "Transkription in 99 Sprachen",
+      "chipStyles": "40 animierte Stile",
+      "chipEdit": "Automatischer Schnitt",
+      "chipBroll": "B-roll von der KI platziert",
+      "videoLabel": "Beispielvideo, mit SemGen geschnitten"
+    },
+    "beforeAfter": {
+      "eyebrow": "Das Ergebnis",
+      "title": "Vorher. Nachher.",
+      "subtitle": "Dasselbe Video: roh und danach von SemGen geschnitten. Zieh zum Vergleichen.",
+      "before": "Vorher",
+      "after": "Nachher",
+      "handle": "Ziehen, um Vorher und Nachher zu vergleichen"
+    },
+    "stats": {
+      "styles": "animierte Untertitelstile",
+      "translate": "Übersetzungssprachen",
+      "transcribe": "erkannte Sprachen",
+      "oneClick": "zum Schneiden deines Videos",
+      "oneClickValue": "1 Klick"
+    },
+    "showcase": {
+      "eyebrow": "Beispiele",
+      "title": "Motion Design, nicht nur Untertitel",
+      "subtitle": "Jeder Satz wird zum Highlight. Das kann SemGen.",
+      "items": {
+        "captions": {
+          "title": "Editoriale Untertitel",
+          "text": "Das Schlüsselwort sticht kursiv in einer Box hervor, die sich im richtigen Moment öffnet."
+        },
+        "counter": {
+          "title": "Zahlen, die zählen",
+          "text": "Ein Betrag wird zu einem leuchtenden, hochzählenden Zähler."
+        },
+        "step": {
+          "title": "Klare Schritte",
+          "text": "Jeder Schritt erscheint in einer eleganten Pille."
+        },
+        "map": {
+          "title": "Karten und Routen",
+          "text": "Zwei Städte, eine Route, die sich zeichnet, und ein Flugzeug, das ihr folgt."
+        },
+        "repeat": {
+          "title": "Betonungseffekt",
+          "text": "Schwarz-Weiß, ein Bildausschnitt, der sich verengt: Die Botschaft sitzt."
+        },
+        "page": {
+          "title": "Grafikseiten",
+          "text": "Ein Kernsatz im Vollbild, umgeben von schwebenden Objekten."
+        },
+        "object": {
+          "title": "3D-Objekte",
+          "text": "Ein Objekt entsteht neben dir, genau beim richtigen Wort."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Funktionen",
+      "title": "Alles für Videos, die fesseln",
+      "subtitle": "Ein Tool, vom ersten Wort bis zur fertigen Datei zum Posten.",
+      "captions": {
+        "title": "40 animierte Untertitelstile",
+        "text": "Stile auf After-Effects-Niveau, Premium-Schriften und das Schlüsselwort hervorgehoben. Jedes Wort kommt genau im richtigen Moment."
+      },
+      "transcription": {
+        "title": "Fehlerfreie Transkription",
+        "text": "Die KI erkennt 99 Sprachen und korrigiert Fehler von selbst. Ein Wort änderst du mit einer Geste."
+      },
+      "edit": {
+        "title": "Automatischer Schnitt",
+        "text": "Pausen und Zögern werden geschnitten, dazu dynamische Zooms und Übergänge: Das Tempo bleibt von Anfang bis Ende."
+      },
+      "broll": {
+        "title": "B-roll beim richtigen Wort",
+        "text": "Füge deine Fotos und Clips hinzu: Die KI platziert sie beim passenden Wort, mit 12 animierten Layouts."
+      },
+      "reframe": {
+        "title": "Intelligenter Bildausschnitt",
+        "text": "Von 16:9 zu 9:16 mit einem Klick: Der Ausschnitt folgt der sprechenden Person."
+      },
+      "translate": {
+        "title": "Übersetzung in 108 Sprachen",
+        "text": "Dieselben Untertitel, derselbe Stil, in der Sprache deines Publikums. Inklusive Arabisch und Hindi."
+      },
+      "clips": {
+        "title": "Clips aus einem Link",
+        "text": "Füge einen YouTube-Link ein: Die KI findet die besten Momente und macht daraus Clips.",
+        "badge": "Neu"
+      },
+      "export": {
+        "title": "Originalgetreuer Export",
+        "text": "Das heruntergeladene Video ist identisch mit der Vorschau. Kein Qualitätsverlust."
+      },
+      "light": {
+        "title": "Flüssig auch mit 4G",
+        "text": "SemGen erstellt eine leichte Kopie für die Vorschau. Das Original behält für den Export seine volle Qualität."
+      }
+    },
+    "how": {
+      "eyebrow": "So funktioniert's",
+      "title": "Drei Schritte, ein paar Minuten",
+      "step1": {
+        "title": "Video importieren",
+        "text": "Von deinem Handy oder Computer, oder füge einen Link ein."
+      },
+      "step2": {
+        "title": "Die KI schneidet",
+        "text": "Transkription, Korrektur, Stil, Schnitte, Zooms und b-roll. Passe an, was du willst."
+      },
+      "step3": {
+        "title": "Herunterladen und posten",
+        "text": "Ein Video bereit für TikTok, Reels und Shorts, im Format, das du brauchst."
+      }
+    },
+    "audience": {
+      "eyebrow": "Für wen",
+      "title": "Gemacht für alle, die oft posten",
+      "creators": {
+        "title": "Content Creator",
+        "text": "Poste mehr, mit einem Look, der auffällt."
+      },
+      "business": {
+        "title": "Unternehmer und E-Commerce",
+        "text": "Zeig deine Produkte mit Videos, die verkaufen."
+      },
+      "coaches": {
+        "title": "Trainer und Coaches",
+        "text": "Klare Erklärungen mit animierten Schritten und Zahlen."
+      },
+      "agencies": {
+        "title": "Agenturen und Cutter",
+        "text": "Liefere schneller, ohne bei der Qualität Abstriche zu machen."
+      }
+    },
+    "faq": {
+      "eyebrow": "Fragen",
+      "title": "Häufig gestellte Fragen",
+      "q1": "Ist es kostenlos?",
+      "a1": "Bei der Anmeldung bekommst du 10 Gratis-Credits, ohne Kreditkarte. Ein Credit entspricht einer Minute untertiteltem und exportiertem Video.",
+      "q2": "Welche Sprachen werden unterstützt?",
+      "a2": "SemGen erkennt 99 gesprochene Sprachen, übersetzt deine Untertitel in 108 Sprachen, und die Oberfläche gibt es in 10 Sprachen.",
+      "q3": "Funktioniert es auf dem Handy?",
+      "a3": "Ja. SemGen läuft im Browser von Handy, Tablet oder Computer. Nichts zu installieren.",
+      "q4": "Bleiben meine Videos privat?",
+      "a4": "Ja. Nur du hast Zugriff auf deine Projekte, und deine Dateien werden sicher gespeichert.",
+      "q5": "Welche Formate kann ich exportieren?",
+      "a5": "Hochkant 9:16 für TikTok, Reels und Shorts, außerdem quadratisch und quer. Das exportierte Video ist identisch mit der Vorschau.",
+      "q6": "Muss ich Videoschnitt können?",
+      "a6": "Nein. Ein Klick genügt für einen kompletten Schnitt. Wenn du willst, kannst du alles anpassen: Text, Stil, Schnitte, Position."
+    },
+    "cta": {
+      "title": "Dein nächstes Video hat mehr verdient als Schnitt von Hand.",
+      "subtitle": "Probier SemGen kostenlos aus: 10 Gratis-Credits, keine Kreditkarte.",
+      "button": "Kostenlos starten"
+    },
+    "footer": {
+      "tagline": "Das KI-Videoschnitt-Studio für Creator.",
+      "product": "Produkt",
+      "legal": "Rechtliches",
+      "privacy": "Datenschutz",
+      "terms": "Nutzungsbedingungen",
+      "rights": "Alle Rechte vorbehalten.",
+      "language": "Sprache"
+    }
   }
 }

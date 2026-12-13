@@ -714,5 +714,197 @@
       "daily_limit": "Bugünkü sınıra ulaştın (5 klip isteği).",
       "unknown": "Bir şeyler ters gitti. Tekrar dene."
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "SemGen Studio — Animasyonlu altyazılar ve yapay zekâ ile video kurgu",
+      "description": "Animasyonlu altyazılar, otomatik kurgu, b-roll ve 108 dile çeviri. Ham videonu TikTok, Reels ve Shorts için yayına hazır içeriğe dönüştür."
+    },
+    "nav": {
+      "features": "Özellikler",
+      "examples": "Örnekler",
+      "how": "Nasıl çalışır",
+      "faq": "Sorular",
+      "login": "Giriş yap",
+      "start": "Ücretsiz başla",
+      "dashboard": "Alanım",
+      "menu": "Menü",
+      "close": "Menüyü kapat",
+      "skip": "İçeriğe geç"
+    },
+    "hero": {
+      "badge": "Yeni · Yapay zekâ ile motion design kurgu",
+      "title": "Videoların profesyonel gibi kurgulanır,",
+      "titleAccent": "tek tıkla.",
+      "subtitle": "Animasyonlu altyazılar, otomatik kurgu, b-roll ve 108 dile çeviri: SemGen ham videonu TikTok, Reels ve Shorts'ta paylaşmaya hazır içeriğe dönüştürür.",
+      "ctaPrimary": "Ücretsiz başla",
+      "ctaSecondary": "Sonucu gör",
+      "trust1": "10 ücretsiz kredi",
+      "trust2": "Kredi kartı yok",
+      "trust3": "Kurulum yok",
+      "chipTranscription": "99 dilde transkripsiyon",
+      "chipStyles": "40 animasyonlu stil",
+      "chipEdit": "Otomatik kurgu",
+      "chipBroll": "Yapay zekânın yerleştirdiği b-roll",
+      "videoLabel": "SemGen ile kurgulanmış örnek video"
+    },
+    "beforeAfter": {
+      "eyebrow": "Sonuç",
+      "title": "Önce. Sonra.",
+      "subtitle": "Aynı video: önce ham, sonra SemGen ile kurgulanmış. Karşılaştırmak için kaydır.",
+      "before": "Önce",
+      "after": "Sonra",
+      "handle": "Öncesini ve sonrasını karşılaştırmak için kaydır"
+    },
+    "stats": {
+      "styles": "animasyonlu altyazı stili",
+      "translate": "çeviri dili",
+      "transcribe": "tanınan dil",
+      "oneClick": "videonu kurgulamak için",
+      "oneClickValue": "1 tık"
+    },
+    "showcase": {
+      "eyebrow": "Örnekler",
+      "title": "Sadece altyazı değil, motion design",
+      "subtitle": "Her cümle öne çıkan bir ana dönüşür. SemGen'in neler yapabildiği burada.",
+      "items": {
+        "captions": {
+          "title": "Editoryal altyazılar",
+          "text": "Anahtar kelime, tam zamanında açılan bir kutuda italik olarak öne çıkar."
+        },
+        "counter": {
+          "title": "Önemli rakamlar",
+          "text": "Bir tutar, akan parlak bir sayaca dönüşür."
+        },
+        "step": {
+          "title": "Net adımlar",
+          "text": "Her adım şık bir hap şeklinde görünür."
+        },
+        "map": {
+          "title": "Haritalar ve rotalar",
+          "text": "İki şehir, kendini çizen bir rota ve onu takip eden bir uçak."
+        },
+        "repeat": {
+          "title": "Vurgu efekti",
+          "text": "Siyah beyaz, daralan bir kadraj: mesaj tam yerini bulur."
+        },
+        "page": {
+          "title": "Grafik sayfalar",
+          "text": "Tam ekran bir anahtar cümle ve etrafında süzülen nesneler."
+        },
+        "object": {
+          "title": "3D nesneler",
+          "text": "Doğru kelimede yanında bir nesne belirir."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Özellikler",
+      "title": "Dikkat çeken videolar için her şey",
+      "subtitle": "Tek bir araç, ilk kelimeden yayına hazır dosyaya kadar.",
+      "captions": {
+        "title": "40 animasyonlu altyazı stili",
+        "text": "After Effects seviyesinde stiller, premium yazı tipleri ve vurgulanan anahtar kelime. Her kelime tam zamanında gelir."
+      },
+      "transcription": {
+        "title": "Hatasız transkripsiyon",
+        "text": "Yapay zekâ 99 dili tanır ve hataları kendi başına düzeltir. Bir kelimeyi tek hareketle değiştirirsin."
+      },
+      "edit": {
+        "title": "Otomatik kurgu",
+        "text": "Sessizlikler ve tereddütler kesilir; dinamik zoomlar ve geçişler eklenir: tempo baştan sona korunur."
+      },
+      "broll": {
+        "title": "Doğru kelimede b-roll",
+        "text": "Fotoğraflarını ve kliplerini ekle: yapay zekâ onları doğru kelimeye yerleştirir, 12 animasyonlu düzenle."
+      },
+      "reframe": {
+        "title": "Akıllı yeniden kadraj",
+        "text": "Tek tıkla 16:9'dan 9:16'ya: kadraj konuşan kişiyi takip eder."
+      },
+      "translate": {
+        "title": "108 dile çeviri",
+        "text": "Aynı altyazılar, aynı stil, kitlenin dilinde. Arapça ve Hintçe dahil."
+      },
+      "clips": {
+        "title": "Linkten klipler",
+        "text": "Bir YouTube linki yapıştır: yapay zekâ en iyi anları bulur ve klibe çevirir.",
+        "badge": "Yeni"
+      },
+      "export": {
+        "title": "Birebir dışa aktarım",
+        "text": "İndirdiğin video önizlemeyle aynıdır. Kalite kaybı yok."
+      },
+      "light": {
+        "title": "4G'de bile akıcı",
+        "text": "SemGen önizleme için hafif bir kopya hazırlar. Orijinal, dışa aktarım için tüm kalitesini korur."
+      }
+    },
+    "how": {
+      "eyebrow": "Nasıl çalışır",
+      "title": "Üç adım, birkaç dakika",
+      "step1": {
+        "title": "Videonu içe aktar",
+        "text": "Telefonundan ya da bilgisayarından, veya bir link yapıştır."
+      },
+      "step2": {
+        "title": "Kurguyu yapay zekâ yapar",
+        "text": "Transkripsiyon, düzeltme, stil, kesimler, zoomlar ve b-roll. İstediğini ayarla."
+      },
+      "step3": {
+        "title": "İndir ve paylaş",
+        "text": "TikTok, Reels ve Shorts için hazır bir video, ihtiyacın olan formatta."
+      }
+    },
+    "audience": {
+      "eyebrow": "Kimler için",
+      "title": "Sık paylaşım yapanlar için tasarlandı",
+      "creators": {
+        "title": "İçerik üreticileri",
+        "text": "Daha çok paylaş, öne çıkan bir görünümle."
+      },
+      "business": {
+        "title": "Girişimciler ve e-ticaret",
+        "text": "Ürünlerini satış yapan videolarla tanıt."
+      },
+      "coaches": {
+        "title": "Eğitmenler ve koçlar",
+        "text": "Animasyonlu adımlar ve rakamlarla net anlatımlar."
+      },
+      "agencies": {
+        "title": "Ajanslar ve kurgucular",
+        "text": "Kaliteden ödün vermeden daha hızlı teslim et."
+      }
+    },
+    "faq": {
+      "eyebrow": "Sorular",
+      "title": "Sık sorulan sorular",
+      "q1": "Ücretsiz mi?",
+      "a1": "Kayıt olunca kredi kartı gerekmeden 10 ücretsiz kredi alırsın. Bir kredi, altyazılı ve dışa aktarılmış bir dakikalık videoya denk gelir.",
+      "q2": "Hangi diller destekleniyor?",
+      "a2": "SemGen 99 konuşulan dili tanır, altyazılarını 108 dile çevirir ve arayüzü 10 dilde mevcuttur.",
+      "q3": "Telefonda çalışır mı?",
+      "a3": "Evet. SemGen telefonunun, tabletinin veya bilgisayarının tarayıcısında çalışır. Kurulum yok.",
+      "q4": "Videolarım gizli kalır mı?",
+      "a4": "Evet. Projelerine yalnızca sen erişebilirsin ve dosyaların güvenli şekilde saklanır.",
+      "q5": "Hangi formatlarda dışa aktarabilirim?",
+      "a5": "TikTok, Reels ve Shorts için dikey 9:16, ayrıca kare ve yatay. Dışa aktarılan video önizlemeyle aynıdır.",
+      "q6": "Video kurgulamayı bilmem gerekir mi?",
+      "a6": "Hayır. Tam bir kurgu için tek tık yeter. İstersen her şeyi ayarlayabilirsin: metin, stil, kesimler, konum."
+    },
+    "cta": {
+      "title": "Bir sonraki videon elle kurgudan daha iyisini hak ediyor.",
+      "subtitle": "SemGen'i ücretsiz dene: 10 ücretsiz kredi, kredi kartı yok.",
+      "button": "Ücretsiz başla"
+    },
+    "footer": {
+      "tagline": "İçerik üreticileri için yapay zekâlı video kurgu stüdyosu.",
+      "product": "Ürün",
+      "legal": "Yasal",
+      "privacy": "Gizlilik",
+      "terms": "Kullanım koşulları",
+      "rights": "Tüm hakları saklıdır.",
+      "language": "Dil"
+    }
   }
 }

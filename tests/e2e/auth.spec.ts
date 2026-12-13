@@ -18,7 +18,7 @@ test("login page is available in French", async ({ page }) => {
 
 test("the home page links to sign-in", async ({ page }) => {
   await page.goto("/en");
-  await page.getByRole("link", { name: "Sign in" }).click();
+  await page.getByRole("link", { name: "Log in", exact: true }).first().click();
 
   await expect(page).toHaveURL(/\/en\/login/);
 });

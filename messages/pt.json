@@ -714,5 +714,197 @@
       "daily_limit": "Você atingiu o limite de hoje (5 pedidos de clipes).",
       "unknown": "Algo deu errado. Tente de novo."
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "SemGen Studio — Legendas animadas e edição de vídeo com IA",
+      "description": "Legendas animadas, edição automática, b-roll e tradução para 108 idiomas. Transforme um vídeo bruto em conteúdo pronto para TikTok, Reels e Shorts."
+    },
+    "nav": {
+      "features": "Recursos",
+      "examples": "Exemplos",
+      "how": "Como funciona",
+      "faq": "Perguntas",
+      "login": "Entrar",
+      "start": "Comece grátis",
+      "dashboard": "Meu espaço",
+      "menu": "Menu",
+      "close": "Fechar menu",
+      "skip": "Ir para o conteúdo"
+    },
+    "hero": {
+      "badge": "Novo · Edição com motion design por IA",
+      "title": "Seus vídeos editados como por um profissional,",
+      "titleAccent": "com um clique.",
+      "subtitle": "Legendas animadas, edição automática, b-roll e tradução para 108 idiomas: o SemGen transforma seu vídeo bruto em conteúdo pronto para postar no TikTok, Reels e Shorts.",
+      "ctaPrimary": "Comece grátis",
+      "ctaSecondary": "Ver o resultado",
+      "trust1": "10 créditos grátis",
+      "trust2": "Sem cartão",
+      "trust3": "Nada para instalar",
+      "chipTranscription": "Transcrição em 99 idiomas",
+      "chipStyles": "40 estilos animados",
+      "chipEdit": "Edição automática",
+      "chipBroll": "B-roll colocado pela IA",
+      "videoLabel": "Vídeo de exemplo editado com o SemGen"
+    },
+    "beforeAfter": {
+      "eyebrow": "O resultado",
+      "title": "Antes. Depois.",
+      "subtitle": "O mesmo vídeo: bruto e depois editado pelo SemGen. Arraste para comparar.",
+      "before": "Antes",
+      "after": "Depois",
+      "handle": "Arraste para comparar o antes e o depois"
+    },
+    "stats": {
+      "styles": "estilos de legendas animadas",
+      "translate": "idiomas de tradução",
+      "transcribe": "idiomas reconhecidos",
+      "oneClick": "para editar seu vídeo",
+      "oneClickValue": "1 clique"
+    },
+    "showcase": {
+      "eyebrow": "Exemplos",
+      "title": "Motion design, não só legendas",
+      "subtitle": "Cada frase vira um momento de destaque. Veja o que o SemGen sabe fazer.",
+      "items": {
+        "captions": {
+          "title": "Legendas editoriais",
+          "text": "A palavra-chave aparece em itálico dentro de uma caixa que se abre na hora certa."
+        },
+        "counter": {
+          "title": "Números que contam",
+          "text": "Um valor vira um contador luminoso que vai rolando."
+        },
+        "step": {
+          "title": "Etapas claras",
+          "text": "Cada etapa aparece em uma pílula elegante."
+        },
+        "map": {
+          "title": "Mapas e trajetos",
+          "text": "Duas cidades, um trajeto que se desenha e um avião que o segue."
+        },
+        "repeat": {
+          "title": "Efeito de ênfase",
+          "text": "Preto e branco, um enquadramento que se fecha: a mensagem bate forte."
+        },
+        "page": {
+          "title": "Páginas gráficas",
+          "text": "Uma frase-chave em tela cheia, com objetos flutuando."
+        },
+        "object": {
+          "title": "Objetos 3D",
+          "text": "Um objeto surge ao seu lado na palavra certa."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Recursos",
+      "title": "Tudo para vídeos que prendem a atenção",
+      "subtitle": "Uma só ferramenta, da primeira palavra ao arquivo pronto para postar.",
+      "captions": {
+        "title": "40 estilos de legendas animadas",
+        "text": "Estilos dignos de After Effects, fontes premium e a palavra forte em destaque. Cada palavra entra na hora certa."
+      },
+      "transcription": {
+        "title": "Transcrição sem erros",
+        "text": "A IA reconhece 99 idiomas e corrige os erros sozinha. Você troca uma palavra com um gesto."
+      },
+      "edit": {
+        "title": "Edição automática",
+        "text": "Silêncios e hesitações cortados, zooms dinâmicos, transições: o ritmo se mantém do início ao fim."
+      },
+      "broll": {
+        "title": "B-roll na palavra certa",
+        "text": "Adicione suas fotos e clipes: a IA os coloca na palavra certa, com 12 layouts animados."
+      },
+      "reframe": {
+        "title": "Reenquadramento inteligente",
+        "text": "De 16:9 para 9:16 com um clique: o quadro acompanha quem está falando."
+      },
+      "translate": {
+        "title": "Tradução para 108 idiomas",
+        "text": "As mesmas legendas, o mesmo estilo, no idioma do seu público. Árabe e hindi incluídos."
+      },
+      "clips": {
+        "title": "Clipes a partir de um link",
+        "text": "Cole um link do YouTube: a IA encontra os melhores momentos e os transforma em clipes.",
+        "badge": "Novo"
+      },
+      "export": {
+        "title": "Exportação fiel",
+        "text": "O vídeo baixado é idêntico à prévia. Nenhuma perda de qualidade."
+      },
+      "light": {
+        "title": "Fluido até no 4G",
+        "text": "O SemGen prepara uma cópia leve para a prévia. O original mantém toda a qualidade para exportar."
+      }
+    },
+    "how": {
+      "eyebrow": "Como funciona",
+      "title": "Três etapas, poucos minutos",
+      "step1": {
+        "title": "Importe seu vídeo",
+        "text": "Do seu celular ou computador, ou cole um link."
+      },
+      "step2": {
+        "title": "A IA faz a edição",
+        "text": "Transcrição, correção, estilo, cortes, zooms e b-roll. Ajuste o que quiser."
+      },
+      "step3": {
+        "title": "Baixe e poste",
+        "text": "Um vídeo pronto para TikTok, Reels e Shorts, no formato de que você precisa."
+      }
+    },
+    "audience": {
+      "eyebrow": "Para quem",
+      "title": "Pensado para quem posta com frequência",
+      "creators": {
+        "title": "Criadores de conteúdo",
+        "text": "Poste mais, com um visual que se destaca."
+      },
+      "business": {
+        "title": "Empreendedores e e-commerce",
+        "text": "Apresente seus produtos com vídeos que vendem."
+      },
+      "coaches": {
+        "title": "Instrutores e coaches",
+        "text": "Explicações claras, com etapas e números animados."
+      },
+      "agencies": {
+        "title": "Agências e editores",
+        "text": "Entregue mais rápido sem abrir mão da qualidade."
+      }
+    },
+    "faq": {
+      "eyebrow": "Perguntas",
+      "title": "Perguntas frequentes",
+      "q1": "É grátis?",
+      "a1": "Você ganha 10 créditos grátis ao se cadastrar, sem cartão. Um crédito equivale a um minuto de vídeo legendado e exportado.",
+      "q2": "Quais idiomas são aceitos?",
+      "a2": "O SemGen reconhece 99 idiomas falados, traduz suas legendas para 108 idiomas e a interface está disponível em 10 idiomas.",
+      "q3": "Funciona no celular?",
+      "a3": "Sim. O SemGen funciona no navegador do seu celular, tablet ou computador. Nada para instalar.",
+      "q4": "Meus vídeos ficam privados?",
+      "a4": "Sim. Só você tem acesso aos seus projetos, e seus arquivos são armazenados com segurança.",
+      "q5": "Quais formatos posso exportar?",
+      "a5": "Vertical 9:16 para TikTok, Reels e Shorts, além de quadrado e horizontal. O vídeo exportado é idêntico à prévia.",
+      "q6": "Preciso saber editar vídeo?",
+      "a6": "Não. Um clique dá uma edição completa. Se quiser, você pode ajustar tudo: texto, estilo, cortes, posição."
+    },
+    "cta": {
+      "title": "Seu próximo vídeo merece mais do que uma edição feita à mão.",
+      "subtitle": "Experimente o SemGen grátis: 10 créditos grátis, sem cartão.",
+      "button": "Comece grátis"
+    },
+    "footer": {
+      "tagline": "O estúdio de edição de vídeo com IA para criadores.",
+      "product": "Produto",
+      "legal": "Legal",
+      "privacy": "Privacidade",
+      "terms": "Termos de uso",
+      "rights": "Todos os direitos reservados.",
+      "language": "Idioma"
+    }
   }
 }

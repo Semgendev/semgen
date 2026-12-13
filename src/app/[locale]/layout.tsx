@@ -121,7 +121,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
           <PostHogProvider>
             <ThemeProvider
               attribute="class"
-              defaultTheme="system"
+              defaultTheme="light"
               enableSystem
               disableTransitionOnChange
             >

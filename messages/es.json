@@ -714,5 +714,197 @@
       "daily_limit": "Has alcanzado el límite de hoy (5 solicitudes de clips).",
       "unknown": "Algo salió mal. Inténtalo de nuevo."
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "SemGen Studio — Subtítulos animados y edición de vídeo con IA",
+      "description": "Subtítulos animados, edición automática, b-roll y traducción a 108 idiomas. Convierte un vídeo en bruto en contenido listo para TikTok, Reels y Shorts."
+    },
+    "nav": {
+      "features": "Funciones",
+      "examples": "Ejemplos",
+      "how": "Cómo funciona",
+      "faq": "Preguntas",
+      "login": "Iniciar sesión",
+      "start": "Empieza gratis",
+      "dashboard": "Mi espacio",
+      "menu": "Menú",
+      "close": "Cerrar menú",
+      "skip": "Ir al contenido"
+    },
+    "hero": {
+      "badge": "Novedad · Edición con motion design por IA",
+      "title": "Tus vídeos editados como por un profesional,",
+      "titleAccent": "con un solo clic.",
+      "subtitle": "Subtítulos animados, edición automática, b-roll y traducción a 108 idiomas: SemGen convierte tu vídeo en bruto en contenido listo para publicar en TikTok, Reels y Shorts.",
+      "ctaPrimary": "Empieza gratis",
+      "ctaSecondary": "Ver el resultado",
+      "trust1": "10 créditos gratis",
+      "trust2": "Sin tarjeta",
+      "trust3": "Nada que instalar",
+      "chipTranscription": "Transcripción en 99 idiomas",
+      "chipStyles": "40 estilos animados",
+      "chipEdit": "Edición automática",
+      "chipBroll": "B-roll colocado por la IA",
+      "videoLabel": "Vídeo de ejemplo editado con SemGen"
+    },
+    "beforeAfter": {
+      "eyebrow": "El resultado",
+      "title": "Antes. Después.",
+      "subtitle": "El mismo vídeo: en bruto y luego editado por SemGen. Desliza para comparar.",
+      "before": "Antes",
+      "after": "Después",
+      "handle": "Desliza para comparar el antes y el después"
+    },
+    "stats": {
+      "styles": "estilos de subtítulos animados",
+      "translate": "idiomas de traducción",
+      "transcribe": "idiomas reconocidos",
+      "oneClick": "para editar tu vídeo",
+      "oneClickValue": "1 clic"
+    },
+    "showcase": {
+      "eyebrow": "Ejemplos",
+      "title": "Motion design, no solo subtítulos",
+      "subtitle": "Cada frase se convierte en un momento destacado. Esto es lo que sabe hacer SemGen.",
+      "items": {
+        "captions": {
+          "title": "Subtítulos editoriales",
+          "text": "La palabra clave resalta en cursiva dentro de una caja que se abre justo a tiempo."
+        },
+        "counter": {
+          "title": "Cifras que cuentan",
+          "text": "Una cantidad se convierte en un contador luminoso que avanza."
+        },
+        "step": {
+          "title": "Pasos claros",
+          "text": "Cada paso aparece en una píldora elegante."
+        },
+        "map": {
+          "title": "Mapas y rutas",
+          "text": "Dos ciudades, una ruta que se dibuja sola y un avión que la sigue."
+        },
+        "repeat": {
+          "title": "Efecto de énfasis",
+          "text": "Blanco y negro, un encuadre que se cierra: el mensaje golpea."
+        },
+        "page": {
+          "title": "Páginas gráficas",
+          "text": "Una frase clave a pantalla completa, con objetos flotando."
+        },
+        "object": {
+          "title": "Objetos 3D",
+          "text": "Un objeto aparece a tu lado justo en la palabra adecuada."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Funciones",
+      "title": "Todo para vídeos que mantienen la atención",
+      "subtitle": "Una sola herramienta, desde la primera palabra hasta el archivo listo para publicar.",
+      "captions": {
+        "title": "40 estilos de subtítulos animados",
+        "text": "Estilos dignos de After Effects, fuentes premium y la palabra clave destacada. Cada palabra llega justo a tiempo."
+      },
+      "transcription": {
+        "title": "Transcripción sin errores",
+        "text": "La IA reconoce 99 idiomas y corrige los fallos sola. Cambias una palabra con un gesto."
+      },
+      "edit": {
+        "title": "Edición automática",
+        "text": "Silencios y dudas eliminados, zooms dinámicos, transiciones: el ritmo se mantiene de principio a fin."
+      },
+      "broll": {
+        "title": "B-roll en la palabra justa",
+        "text": "Añade tus fotos y clips: la IA los coloca en la palabra justa, con 12 diseños animados."
+      },
+      "reframe": {
+        "title": "Reencuadre inteligente",
+        "text": "De 16:9 a 9:16 con un clic: el encuadre sigue a la persona que habla."
+      },
+      "translate": {
+        "title": "Traducción a 108 idiomas",
+        "text": "Los mismos subtítulos, el mismo estilo, en el idioma de tu público. Árabe e hindi incluidos."
+      },
+      "clips": {
+        "title": "Clips desde un enlace",
+        "text": "Pega un enlace de YouTube: la IA encuentra los mejores momentos y los convierte en clips.",
+        "badge": "Nuevo"
+      },
+      "export": {
+        "title": "Exportación fiel",
+        "text": "El vídeo descargado es idéntico a la vista previa. Sin pérdida de calidad."
+      },
+      "light": {
+        "title": "Fluido incluso con 4G",
+        "text": "SemGen prepara una copia ligera para la vista previa. El original conserva toda su calidad para exportar."
+      }
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "Tres pasos, unos minutos",
+      "step1": {
+        "title": "Importa tu vídeo",
+        "text": "Desde tu móvil o tu ordenador, o pega un enlace."
+      },
+      "step2": {
+        "title": "La IA lo edita",
+        "text": "Transcripción, corrección, estilo, cortes, zooms y b-roll. Ajusta lo que quieras."
+      },
+      "step3": {
+        "title": "Descarga y publica",
+        "text": "Un vídeo listo para TikTok, Reels y Shorts, en el formato que necesitas."
+      }
+    },
+    "audience": {
+      "eyebrow": "Para quién",
+      "title": "Pensado para quienes publican a menudo",
+      "creators": {
+        "title": "Creadores de contenido",
+        "text": "Publica más, con un acabado que destaca."
+      },
+      "business": {
+        "title": "Emprendedores y e-commerce",
+        "text": "Presenta tus productos con vídeos que venden."
+      },
+      "coaches": {
+        "title": "Formadores y coaches",
+        "text": "Explicaciones claras, con pasos y cifras animados."
+      },
+      "agencies": {
+        "title": "Agencias y editores",
+        "text": "Entrega más rápido sin sacrificar la calidad."
+      }
+    },
+    "faq": {
+      "eyebrow": "Preguntas",
+      "title": "Preguntas frecuentes",
+      "q1": "¿Es gratis?",
+      "a1": "Recibes 10 créditos gratis al registrarte, sin tarjeta. Un crédito equivale a un minuto de vídeo subtitulado y exportado.",
+      "q2": "¿Qué idiomas admite?",
+      "a2": "SemGen reconoce 99 idiomas hablados, traduce tus subtítulos a 108 idiomas y su interfaz está disponible en 10 idiomas.",
+      "q3": "¿Funciona en el móvil?",
+      "a3": "Sí. SemGen funciona en el navegador de tu móvil, tableta u ordenador. Nada que instalar.",
+      "q4": "¿Mis vídeos se mantienen privados?",
+      "a4": "Sí. Solo tú tienes acceso a tus proyectos y tus archivos se guardan de forma segura.",
+      "q5": "¿Qué formatos puedo exportar?",
+      "a5": "Vertical 9:16 para TikTok, Reels y Shorts, y también cuadrado y horizontal. El vídeo exportado es idéntico a la vista previa.",
+      "q6": "¿Hay que saber editar vídeo?",
+      "a6": "No. Un clic basta para una edición completa. Si quieres, puedes ajustarlo todo: texto, estilo, cortes, posición."
+    },
+    "cta": {
+      "title": "Tu próximo vídeo merece algo mejor que editarlo a mano.",
+      "subtitle": "Prueba SemGen gratis: 10 créditos gratis, sin tarjeta.",
+      "button": "Empieza gratis"
+    },
+    "footer": {
+      "tagline": "El estudio de edición de vídeo con IA para creadores.",
+      "product": "Producto",
+      "legal": "Legal",
+      "privacy": "Privacidad",
+      "terms": "Condiciones de uso",
+      "rights": "Todos los derechos reservados.",
+      "language": "Idioma"
+    }
   }
 }

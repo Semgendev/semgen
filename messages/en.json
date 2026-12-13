@@ -714,5 +714,197 @@
       "unknown": "Something went wrong. Try again.",
       "youtube_blocked": "YouTube refused the download for now. Try again later, or send the video through Google Drive."
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "SemGen Studio — Animated captions and AI video editing",
+      "description": "Animated captions, automatic editing, b-roll and translation into 108 languages. Turn a raw video into content ready for TikTok, Reels and Shorts."
+    },
+    "nav": {
+      "features": "Features",
+      "examples": "Examples",
+      "how": "How it works",
+      "faq": "FAQ",
+      "login": "Log in",
+      "start": "Start for free",
+      "dashboard": "My workspace",
+      "menu": "Menu",
+      "close": "Close menu",
+      "skip": "Skip to content"
+    },
+    "hero": {
+      "badge": "New · AI motion design editing",
+      "title": "Videos edited like a pro,",
+      "titleAccent": "in one click.",
+      "subtitle": "Animated captions, automatic editing, b-roll and translation into 108 languages: SemGen turns your raw video into content ready to post on TikTok, Reels and Shorts.",
+      "ctaPrimary": "Start for free",
+      "ctaSecondary": "See the result",
+      "trust1": "10 free credits",
+      "trust2": "No credit card",
+      "trust3": "Nothing to install",
+      "chipTranscription": "Transcription in 99 languages",
+      "chipStyles": "40 animated styles",
+      "chipEdit": "Automatic editing",
+      "chipBroll": "B-roll placed by AI",
+      "videoLabel": "Sample video edited with SemGen"
+    },
+    "beforeAfter": {
+      "eyebrow": "The result",
+      "title": "Before. After.",
+      "subtitle": "The same video: raw, then edited by SemGen. Drag to compare.",
+      "before": "Before",
+      "after": "After",
+      "handle": "Drag to compare before and after"
+    },
+    "stats": {
+      "styles": "animated caption styles",
+      "translate": "translation languages",
+      "transcribe": "spoken languages recognised",
+      "oneClick": "to edit your video",
+      "oneClickValue": "1 click"
+    },
+    "showcase": {
+      "eyebrow": "Examples",
+      "title": "Motion design, not just captions",
+      "subtitle": "Every sentence becomes a highlight. Here is what SemGen can do.",
+      "items": {
+        "captions": {
+          "title": "Editorial captions",
+          "text": "The key word stands out in italics, in a box that opens right on time."
+        },
+        "counter": {
+          "title": "Figures that count",
+          "text": "An amount becomes a glowing, rolling counter."
+        },
+        "step": {
+          "title": "Clear steps",
+          "text": "Each step shows up in an elegant pill."
+        },
+        "map": {
+          "title": "Maps and routes",
+          "text": "Two cities, a route that draws itself, a plane that follows it."
+        },
+        "repeat": {
+          "title": "Emphasis effect",
+          "text": "Black and white, a tightening frame: the message lands."
+        },
+        "page": {
+          "title": "Graphic pages",
+          "text": "A key sentence full screen, with floating objects."
+        },
+        "object": {
+          "title": "3D objects",
+          "text": "An object appears next to you on the right word."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything for videos that hold attention",
+      "subtitle": "One tool, from the first word to the file ready to post.",
+      "captions": {
+        "title": "40 animated caption styles",
+        "text": "After Effects–grade styles, premium fonts and the key word highlighted. Every word lands right on time."
+      },
+      "transcription": {
+        "title": "Flawless transcription",
+        "text": "The AI recognises 99 languages and fixes mistakes on its own. Change a word in one gesture."
+      },
+      "edit": {
+        "title": "Automatic editing",
+        "text": "Silences and hesitations cut, dynamic zooms, transitions: the pace holds from start to finish."
+      },
+      "broll": {
+        "title": "B-roll on the right word",
+        "text": "Add your photos and clips: the AI places them on the right word, with 12 animated layouts."
+      },
+      "reframe": {
+        "title": "Smart reframing",
+        "text": "From 16:9 to 9:16 in one click: the frame follows the person speaking."
+      },
+      "translate": {
+        "title": "Translation into 108 languages",
+        "text": "The same captions, the same style, in your audience's language. Arabic and Hindi included."
+      },
+      "clips": {
+        "title": "Clips from a link",
+        "text": "Paste a YouTube link: the AI finds the best moments and turns them into clips.",
+        "badge": "New"
+      },
+      "export": {
+        "title": "Faithful export",
+        "text": "The downloaded video is identical to the preview. No loss of quality."
+      },
+      "light": {
+        "title": "Smooth even on 4G",
+        "text": "SemGen makes a light copy for the preview. The original keeps its full quality for export."
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps, a few minutes",
+      "step1": {
+        "title": "Import your video",
+        "text": "From your phone or computer, or paste a link."
+      },
+      "step2": {
+        "title": "The AI edits it",
+        "text": "Transcription, correction, style, cuts, zooms and b-roll. Adjust anything you like."
+      },
+      "step3": {
+        "title": "Download and post",
+        "text": "A video ready for TikTok, Reels and Shorts, in the format you need."
+      }
+    },
+    "audience": {
+      "eyebrow": "Who it's for",
+      "title": "Built for people who post often",
+      "creators": {
+        "title": "Content creators",
+        "text": "Post more, with a look that stands out."
+      },
+      "business": {
+        "title": "Entrepreneurs and e-commerce",
+        "text": "Show your products with videos that sell."
+      },
+      "coaches": {
+        "title": "Trainers and coaches",
+        "text": "Clear explanations, with animated steps and figures."
+      },
+      "agencies": {
+        "title": "Agencies and editors",
+        "text": "Deliver faster without giving up quality."
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions",
+      "q1": "Is it free?",
+      "a1": "You get 10 free credits when you sign up, no credit card needed. One credit is one minute of captioned, exported video.",
+      "q2": "Which languages are supported?",
+      "a2": "SemGen recognises 99 spoken languages, translates your captions into 108 languages, and its interface is available in 10 languages.",
+      "q3": "Does it work on a phone?",
+      "a3": "Yes. SemGen runs in the browser of your phone, tablet or computer. Nothing to install.",
+      "q4": "Do my videos stay private?",
+      "a4": "Yes. Only you can access your projects, and your files are stored securely.",
+      "q5": "Which formats can I export?",
+      "a5": "Vertical 9:16 for TikTok, Reels and Shorts, plus square and landscape. The exported video is identical to the preview.",
+      "q6": "Do I need editing skills?",
+      "a6": "No. One click gives you a complete edit. If you want, you can adjust everything: text, style, cuts, position."
+    },
+    "cta": {
+      "title": "Your next video deserves better than editing by hand.",
+      "subtitle": "Try SemGen for free: 10 free credits, no credit card.",
+      "button": "Start for free"
+    },
+    "footer": {
+      "tagline": "The AI video editing studio for creators.",
+      "product": "Product",
+      "legal": "Legal",
+      "privacy": "Privacy",
+      "terms": "Terms of use",
+      "rights": "All rights reserved.",
+      "language": "Language"
+    }
   }
 }

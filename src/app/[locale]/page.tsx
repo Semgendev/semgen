@@ -1,20 +1,33 @@
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { Instrument_Serif } from "next/font/google";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { HomeHero } from "@/components/home-hero";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { UserNav } from "@/components/user-nav";
+import { LandingPage } from "@/features/landing/landing-page";
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+// The display serif of the accent words (OFL 1.1, self-hosted by Next). Loaded on this page only.
+const displaySerif = Instrument_Serif({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "landing.meta" });
+  return { title: t("title"), description: t("description") };
+}
+
+export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-8 p-6">
-      <header className="flex items-center justify-end gap-4">
-        <UserNav />
-        <ThemeToggle />
-      </header>
-      <HomeHero />
-    </main>
+    <div className={displaySerif.variable}>
+      <LandingPage />
+    </div>
   );
 }

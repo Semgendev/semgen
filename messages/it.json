@@ -714,5 +714,197 @@
       "daily_limit": "Hai raggiunto il limite di oggi (5 richieste di clip).",
       "unknown": "Qualcosa è andato storto. Riprova."
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "SemGen Studio — Sottotitoli animati e montaggio video con l'IA",
+      "description": "Sottotitoli animati, montaggio automatico, b-roll e traduzione in 108 lingue. Trasforma un video grezzo in contenuti pronti per TikTok, Reels e Shorts."
+    },
+    "nav": {
+      "features": "Funzionalità",
+      "examples": "Esempi",
+      "how": "Come funziona",
+      "faq": "Domande",
+      "login": "Accedi",
+      "start": "Inizia gratis",
+      "dashboard": "Il mio spazio",
+      "menu": "Menu",
+      "close": "Chiudi il menu",
+      "skip": "Vai al contenuto"
+    },
+    "hero": {
+      "badge": "Novità · Montaggio motion design con l'IA",
+      "title": "I tuoi video montati come da un professionista,",
+      "titleAccent": "con un clic.",
+      "subtitle": "Sottotitoli animati, montaggio automatico, b-roll e traduzione in 108 lingue: SemGen trasforma il tuo video grezzo in contenuti pronti da pubblicare su TikTok, Reels e Shorts.",
+      "ctaPrimary": "Inizia gratis",
+      "ctaSecondary": "Guarda il risultato",
+      "trust1": "10 crediti gratis",
+      "trust2": "Senza carta",
+      "trust3": "Niente da installare",
+      "chipTranscription": "Trascrizione in 99 lingue",
+      "chipStyles": "40 stili animati",
+      "chipEdit": "Montaggio automatico",
+      "chipBroll": "B-roll posizionato dall'IA",
+      "videoLabel": "Video di esempio montato con SemGen"
+    },
+    "beforeAfter": {
+      "eyebrow": "Il risultato",
+      "title": "Prima. Dopo.",
+      "subtitle": "Lo stesso video: grezzo, poi montato da SemGen. Trascina per confrontare.",
+      "before": "Prima",
+      "after": "Dopo",
+      "handle": "Trascina per confrontare prima e dopo"
+    },
+    "stats": {
+      "styles": "stili di sottotitoli animati",
+      "translate": "lingue di traduzione",
+      "transcribe": "lingue riconosciute",
+      "oneClick": "per montare il tuo video",
+      "oneClickValue": "1 clic"
+    },
+    "showcase": {
+      "eyebrow": "Esempi",
+      "title": "Motion design, non solo sottotitoli",
+      "subtitle": "Ogni frase diventa un momento forte. Ecco cosa sa fare SemGen.",
+      "items": {
+        "captions": {
+          "title": "Sottotitoli editoriali",
+          "text": "La parola chiave risalta in corsivo in un riquadro che si apre al momento giusto."
+        },
+        "counter": {
+          "title": "Numeri che contano",
+          "text": "Una cifra diventa un contatore luminoso che scorre."
+        },
+        "step": {
+          "title": "Passaggi chiari",
+          "text": "Ogni passaggio appare in una pillola elegante."
+        },
+        "map": {
+          "title": "Mappe e percorsi",
+          "text": "Due città, un percorso che si disegna e un aereo che lo segue."
+        },
+        "repeat": {
+          "title": "Effetto enfasi",
+          "text": "Bianco e nero, un'inquadratura che si stringe: il messaggio colpisce."
+        },
+        "page": {
+          "title": "Pagine grafiche",
+          "text": "Una frase chiave a schermo intero, con oggetti che fluttuano."
+        },
+        "object": {
+          "title": "Oggetti 3D",
+          "text": "Un oggetto nasce accanto a te sulla parola giusta."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Funzionalità",
+      "title": "Tutto per video che catturano l'attenzione",
+      "subtitle": "Un solo strumento, dalla prima parola al file pronto da pubblicare.",
+      "captions": {
+        "title": "40 stili di sottotitoli animati",
+        "text": "Stili degni di After Effects, font premium e parola chiave in evidenza. Ogni parola arriva al momento giusto."
+      },
+      "transcription": {
+        "title": "Trascrizione senza errori",
+        "text": "L'IA riconosce 99 lingue e corregge gli errori da sola. Cambi una parola con un gesto."
+      },
+      "edit": {
+        "title": "Montaggio automatico",
+        "text": "Silenzi ed esitazioni tagliati, zoom dinamici, transizioni: il ritmo regge dall'inizio alla fine."
+      },
+      "broll": {
+        "title": "B-roll sulla parola giusta",
+        "text": "Aggiungi le tue foto e i tuoi clip: l'IA li posiziona sulla parola giusta, con 12 layout animati."
+      },
+      "reframe": {
+        "title": "Riquadratura intelligente",
+        "text": "Da 16:9 a 9:16 con un clic: l'inquadratura segue la persona che parla."
+      },
+      "translate": {
+        "title": "Traduzione in 108 lingue",
+        "text": "Gli stessi sottotitoli, lo stesso stile, nella lingua del tuo pubblico. Arabo e hindi compresi."
+      },
+      "clips": {
+        "title": "Clip da un link",
+        "text": "Incolla un link di YouTube: l'IA trova i momenti migliori e li trasforma in clip.",
+        "badge": "Novità"
+      },
+      "export": {
+        "title": "Esportazione fedele",
+        "text": "Il video scaricato è identico all'anteprima. Nessuna perdita di qualità."
+      },
+      "light": {
+        "title": "Fluido anche in 4G",
+        "text": "SemGen prepara una copia leggera per l'anteprima. L'originale mantiene tutta la sua qualità per l'esportazione."
+      }
+    },
+    "how": {
+      "eyebrow": "Come funziona",
+      "title": "Tre passaggi, pochi minuti",
+      "step1": {
+        "title": "Importa il tuo video",
+        "text": "Dal telefono o dal computer, oppure incolla un link."
+      },
+      "step2": {
+        "title": "L'IA fa il montaggio",
+        "text": "Trascrizione, correzione, stile, tagli, zoom e b-roll. Modifica quello che vuoi."
+      },
+      "step3": {
+        "title": "Scarica e pubblica",
+        "text": "Un video pronto per TikTok, Reels e Shorts, nel formato che ti serve."
+      }
+    },
+    "audience": {
+      "eyebrow": "Per chi è",
+      "title": "Pensato per chi pubblica spesso",
+      "creators": {
+        "title": "Creatori di contenuti",
+        "text": "Pubblica di più, con un look che si distingue."
+      },
+      "business": {
+        "title": "Imprenditori ed e-commerce",
+        "text": "Presenta i tuoi prodotti con video che vendono."
+      },
+      "coaches": {
+        "title": "Formatori e coach",
+        "text": "Spiegazioni chiare, con passaggi e cifre animati."
+      },
+      "agencies": {
+        "title": "Agenzie e montatori",
+        "text": "Consegna più in fretta, senza rinunciare alla qualità."
+      }
+    },
+    "faq": {
+      "eyebrow": "Domande",
+      "title": "Domande frequenti",
+      "q1": "È gratis?",
+      "a1": "Ricevi 10 crediti gratis alla registrazione, senza carta. Un credito corrisponde a un minuto di video sottotitolato ed esportato.",
+      "q2": "Quali lingue sono supportate?",
+      "a2": "SemGen riconosce 99 lingue parlate, traduce i tuoi sottotitoli in 108 lingue e la sua interfaccia è disponibile in 10 lingue.",
+      "q3": "Funziona sul telefono?",
+      "a3": "Sì. SemGen funziona nel browser del tuo telefono, tablet o computer. Niente da installare.",
+      "q4": "I miei video restano privati?",
+      "a4": "Sì. Solo tu hai accesso ai tuoi progetti e i tuoi file sono archiviati in modo sicuro.",
+      "q5": "Quali formati posso esportare?",
+      "a5": "Verticale 9:16 per TikTok, Reels e Shorts, ma anche quadrato e orizzontale. Il video esportato è identico all'anteprima.",
+      "q6": "Bisogna saper montare video?",
+      "a6": "No. Basta un clic per un montaggio completo. Se vuoi, puoi regolare tutto: testo, stile, tagli, posizione."
+    },
+    "cta": {
+      "title": "Il tuo prossimo video merita di meglio di un montaggio a mano.",
+      "subtitle": "Prova SemGen gratis: 10 crediti gratis, senza carta.",
+      "button": "Inizia gratis"
+    },
+    "footer": {
+      "tagline": "Lo studio di montaggio video con l'IA per i creator.",
+      "product": "Prodotto",
+      "legal": "Note legali",
+      "privacy": "Privacy",
+      "terms": "Condizioni d'uso",
+      "rights": "Tutti i diritti riservati.",
+      "language": "Lingua"
+    }
   }
 }

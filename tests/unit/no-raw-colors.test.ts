@@ -12,6 +12,7 @@ const ALLOWED = new Set([
   "features/captions/presets.ts",
   "features/edit/video-colors.ts",
   "features/motion/remotion/motion-colors.ts",
+  "features/landing/landing-colors.ts",
   "features/auth/showcase-colors.ts",
 ]);
 
