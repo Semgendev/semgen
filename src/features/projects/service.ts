@@ -44,7 +44,7 @@ export const projectSummarySchema = z.object({
   // validated by features/broll/plan.ts when used
   broll: z.unknown().optional(),
   // "clips" = a clipping request (features/clips), no video of its own
-  kind: z.enum(["video", "clips"]).catch("video").optional(),
+  kind: z.enum(["video", "clips", "forge"]).catch("video").optional(),
   // validated by features/clips/plan.ts when used
   clipping: z.unknown().optional(),
   // the clipping request this project was cut from

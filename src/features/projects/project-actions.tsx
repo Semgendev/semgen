@@ -35,6 +35,8 @@ type ProjectMenuProps = {
   // when given, "Rename" calls it (inline editing of the title) instead of opening a dialog
   onRename?: () => void;
   className?: string;
+  // where "list" goes back to (ClipForge projects live under /forge)
+  listHref?: string;
 };
 
 // The "⋯" menu of a project: Rename and Delete (no Duplicate: it would copy the video file).
@@ -44,6 +46,7 @@ export function ProjectMenu({
   afterDelete,
   onRename,
   className,
+  listHref = "/projects",
 }: ProjectMenuProps) {
   const t = useTranslations("projects");
   const router = useRouter();
@@ -75,7 +78,7 @@ export function ProjectMenu({
         return;
       }
       setDeleteOpen(false);
-      if (afterDelete === "list") router.replace("/projects");
+      if (afterDelete === "list") router.replace(listHref);
       else router.refresh();
     });
   }

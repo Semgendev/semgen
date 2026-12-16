@@ -67,6 +67,7 @@ async function ProjectContent({
       getLatestTranslationJob(supabase, id),
     ]);
   if (!project) notFound();
+  if (project.kind === "forge") redirect(`/${locale}/forge/${id}`);
   // a clipping request: its progress, then its clips (each an ordinary project)
   const clipping = project.kind === "clips" ? resolveClipping(project.clipping) : null;
   if (clipping) {

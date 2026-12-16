@@ -30,7 +30,32 @@ export type CompletionRequest = {
   model?: string;
   // pictures Claude looks at before the text (public or signed URLs)
   imageUrls?: readonly string[];
+  // pictures sent inline (frames of a video), each optionally preceded by a short label
+  images?: readonly { label?: string; mediaType: "image/jpeg" | "image/png"; data: string }[];
+  // how deeply the model thinks (Opus 5.5 defaults to medium)
+  effort?: "low" | "medium" | "high" | "xhigh";
+  timeoutMs?: number;
 };
+
+type ContentPart =
+  | { type: "text"; text: string }
+  | { type: "image"; source: { type: "url"; url: string } }
+  | { type: "image"; source: { type: "base64"; media_type: string; data: string } };
+
+function userContent(request: CompletionRequest): string | ContentPart[] {
+  const parts: ContentPart[] = [];
+  for (const url of request.imageUrls ?? []) parts.push({ type: "image", source: { type: "url", url } });
+  for (const image of request.images ?? []) {
+    if (image.label) parts.push({ type: "text", text: image.label });
+    parts.push({
+      type: "image",
+      source: { type: "base64", media_type: image.mediaType, data: image.data },
+    });
+  }
+  if (parts.length === 0) return request.user;
+  parts.push({ type: "text", text: request.user });
+  return parts;
+}
 
 export async function complete(
   request: CompletionRequest,
@@ -49,22 +74,10 @@ export async function complete(
       model: request.model ?? TRANSLATION_MODEL,
       max_tokens: request.maxTokens,
       system: request.system,
-      messages: [
-        {
-          role: "user",
-          content: request.imageUrls?.length
-            ? [
-                ...request.imageUrls.map((url) => ({
-                  type: "image",
-                  source: { type: "url", url },
-                })),
-                { type: "text", text: request.user },
-              ]
-            : request.user,
-        },
-      ],
+      ...(request.effort ? { output_config: { effort: request.effort } } : {}),
+      messages: [{ role: "user", content: userContent(request) }],
     }),
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(request.timeoutMs ?? 120_000),
   });
 
   if (!response.ok) {

@@ -1,4 +1,4 @@
-import { additionalFiles, ffmpeg } from "@trigger.dev/build/extensions/core";
+import { additionalFiles, ffmpeg, syncEnvVars } from "@trigger.dev/build/extensions/core";
 import { defineConfig } from "@trigger.dev/sdk";
 
 type BuildExtension = ReturnType<typeof ffmpeg>;
@@ -33,7 +33,19 @@ export default defineConfig({
   build: {
     // Installs ffmpeg/ffprobe in the deployed worker and sets FFPROBE_PATH.
     // The face detector model (track-faces) ships next to the code, read from models/.
-    extensions: [ffmpeg(), ytdlp(), additionalFiles({ files: ["./models/*.onnx"] })],
+    // public/sfx: the CC0 sound effects that forge-produce lays on the cuts.
+    // syncEnvVars: ClipForge keys passed from the deploying machine's environment (never in files).
+    extensions: [
+      ffmpeg(),
+      ytdlp(),
+      additionalFiles({ files: ["./models/*.onnx", "./public/sfx/*.mp3"] }),
+      syncEnvVars(() =>
+        ["ELEVENLABS_API_KEY", "FREESOUND_API_KEY"].flatMap((name) => {
+          const value = process.env[name];
+          return value ? [{ name, value }] : [];
+        }),
+      ),
+    ],
     // native binaries: installed in the worker image, not bundled
     external: ["onnxruntime-node"],
   },

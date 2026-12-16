@@ -1,4 +1,4 @@
-import { ArrowRight, Coins, Scissors, Upload } from "lucide-react";
+import { ArrowRight, Coins, Scissors, Upload, Wand2 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import {
@@ -16,6 +16,7 @@ export async function StartCards({ balance }: { balance: number | null }) {
   const tc = await getTranslations("credits");
 
   return (
+    <div className="grid gap-3">
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.8fr]">
       <Link
         href="/projects/new"
@@ -82,6 +83,25 @@ export async function StartCards({ balance }: { balance: number | null }) {
               aria-hidden="true"
             />
           </span>
+        </span>
+      </Link>
+    </div>
+      <Link
+        href="/forge"
+        className="group border-border bg-surface focus-visible:ring-focus flex items-center gap-4 rounded-3xl border p-5 transition-[transform,border-color] duration-300 outline-none hover:-translate-y-1 hover:border-[var(--brand-border)] focus-visible:ring-4"
+      >
+        <span className="bg-brand text-on-brand flex size-12 shrink-0 items-center justify-center rounded-2xl">
+          <Wand2 className="size-6" aria-hidden="true" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="font-heading text-text flex items-center gap-2 text-lg font-bold tracking-tight">
+            {t("forgeTitle")}
+            <ArrowRight
+              className="text-brand-text size-5 transition-transform group-hover:translate-x-1 rtl:rotate-180"
+              aria-hidden="true"
+            />
+          </span>
+          <span className="text-text-2 mt-0.5 block text-sm">{t("forgeText")}</span>
         </span>
       </Link>
     </div>

@@ -1,4 +1,4 @@
-import { Film, Scissors } from "lucide-react";
+import { Film, Scissors, Wand2 } from "lucide-react";
 import { Instrument_Serif } from "next/font/google";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
@@ -37,11 +37,15 @@ async function ProjectGrid({ projects, urls }: { projects: Projects; urls: Video
           className="group bg-surface border-border relative flex flex-col overflow-hidden rounded-2xl border transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--brand-border)]"
         >
           <Link
-            href={`/projects/${project.id}`}
+            href={project.kind === "forge" ? `/forge/${project.id}` : `/projects/${project.id}`}
             className="focus-visible:ring-focus relative block aspect-[4/5] focus-visible:ring-2 focus-visible:outline-none"
           >
             <div className="bg-surface-2 absolute inset-0 overflow-hidden">
-              {project.kind === "clips" ? (
+              {project.kind === "forge" ? (
+                <div className="flex size-full items-center justify-center">
+                  <Wand2 className="text-brand-text size-10" aria-hidden />
+                </div>
+              ) : project.kind === "clips" ? (
                 <div className="flex size-full items-center justify-center">
                   <Scissors className="text-brand-text size-10" aria-hidden />
                 </div>

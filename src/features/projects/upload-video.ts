@@ -13,6 +13,8 @@ type UploadVideoInput = {
   extension: string;
   contentType: string;
   onProgress: (percent: number) => void;
+  // inside the project folder; default `source.<extension>`
+  fileName?: string;
 };
 
 // Resumable (TUS) upload straight from the browser to the private `videos` bucket.
@@ -40,7 +42,7 @@ export async function uploadVideo(input: UploadVideoInput): Promise<UploadHandle
       chunkSize: CHUNK_SIZE,
       metadata: {
         bucketName: "videos",
-        objectName: `${session.user.id}/${input.projectId}/source.${input.extension}`,
+        objectName: `${session.user.id}/${input.projectId}/${input.fileName ?? `source.${input.extension}`}`,
         contentType: input.contentType,
         cacheControl: "3600",
       },
