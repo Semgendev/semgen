@@ -92,7 +92,14 @@ export async function getForgeWorkspace(supabase: SupabaseClient, projectId: str
   }
 
   const narration = narrationSchema.safeParse(forge.narration).data ?? null;
-  const production = productionSchema.safeParse(forge.production ?? {}).data ?? productionSchema.parse({});
+  const savedProduction = productionSchema.safeParse(forge.production ?? {}).data ?? productionSchema.parse({});
+  // A worker that died mid-render leaves "running" behind while its job is already failed (and
+  // refunded): show it as failed so the edit can be started again.
+  const produceJob = jobs.forge_produce;
+  const production =
+    savedProduction.status === "running" && (!produceJob || produceJob.status === "failed" || produceJob.status === "cancelled")
+      ? { ...savedProduction, status: "failed" as const, errorCode: produceJob?.error_code ?? "crashed" }
+      : savedProduction;
   const outputProjectId = (forge.output_project_id as string | null) ?? null;
 
   // signed links: frames of the report, uploaded videos, narration parts, the finished video
